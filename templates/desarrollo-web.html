@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Desarrollo Web — {{ config.brand_name }}</title>
@@ -259,7 +265,7 @@
             <i class="fa-solid fa-magnifying-glass ml-4 text-mute"></i>
             <input type="text" id="catalog-search"
                    oninput="handleSearch(this.value)"
-                   placeholder="Buscar en web: landing, tienda, corporativo, GSAP, Tailwind, Flask, catálogo..."
+                   placeholder="Buscar por proyecto, categoría, e-commerce, ingeniería, automoción, funcionalidades..."
                    class="w-full bg-transparent px-4 py-3 text-sm text-paper placeholder:text-mute/60 focus:outline-none"
                    autocomplete="off">
             <button id="clear-search-btn" onclick="clearSearch()" type="button"
@@ -318,78 +324,94 @@
       <div class="mx-auto max-w-7xl px-5 md:px-8">
         
         {% if products %}
-        <div id="grid-web" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-gsap="grid">
+        <div id="grid-web" class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3" data-reveal data-gsap="grid">
           {% for p in products %}
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
+          {% set search_blob = (p.name ~ ' ' ~ p.category ~ ' ' ~ (p.project_type or '') ~ ' ' ~ (p.short_description or '') ~ ' ' ~ (p.tech_specs or '') ~ ' ' ~ ((p.tags or p.tools or []) | join(' ')) ~ ' ' ~ ((p.features or []) | join(' ')) ~ ' ' ~ ((p.highlights or []) | join(' '))) | lower %}
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
                    data-id="{{ p.id }}"
                    data-name="{{ p.name | lower }}"
                    data-category="{{ p.category | lower }}"
                    data-specs="{{ p.tech_specs | lower }}"
+                   data-search="{{ search_blob }}"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
                    onclick="openModal('{{ p.id }}')">
                 {% if p.image_src %}
-                  <img src="{{ p.image_src }}" alt="{{ p.name }}" class="thumb-img" loading="lazy">
+                  <img src="{{ p.image_src }}" alt="Captura de {{ p.name }}" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 {% else %}
-                  <div class="thumb {{ p.thumb_class or 'thumb-2' }} w-full h-full flex items-center justify-center text-4xl font-black text-white/90">
-                    <span>{{ p.icon or '</>' }}</span>
+                  <div class="w-full h-full bg-gradient-to-br from-[#081022] via-[#0f172a] to-[#0a192f] flex flex-col justify-between p-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                      </div>
+                      <span class="text-[10px] font-mono text-cyan/80 truncate max-w-[180px]">{{ (p.demo_url or '') | replace('https://', '') | replace('/', '') }}</span>
+                    </div>
+                    <div class="my-auto text-center space-y-1.5">
+                      <div class="w-10 h-10 mx-auto rounded-xl border border-cyan/30 bg-cyan/10 flex items-center justify-center text-cyan text-sm font-bold">
+                        <i class="fa-solid fa-globe"></i>
+                      </div>
+                      <p class="text-xs font-semibold text-white/90">{{ p.name }}</p>
+                      <p class="text-[10px] text-mute">Captura real lista para cargar en <code class="text-cyan/80">static/web/{{ p.slug }}/</code></p>
+                    </div>
+                    <div class="h-1 w-16 mx-auto rounded-full bg-gradient-to-r from-blue-500/40 to-cyan/50"></div>
                   </div>
                 {% endif %}
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
                   {{ p.category }}
                 </span>
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                {% if p.gallery and p.gallery | length > 1 %}
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/15 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-cyan"></i> {{ p.gallery | length }}
+                </span>
+                {% endif %}
+
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
                   onclick="openModal('{{ p.id }}')">
                 {{ p.name }}
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                {{ p.tech_specs }}
+                {{ p.short_description or p.tech_specs }}
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                {% for tool in p.tools %}
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">{{ tool }}</span>
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                {% for tag in (p.tags or p.tools or []) %}
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">{{ tag }}</span>
                 {% endfor %}
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
                       onclick="openModal('{{ p.id }}')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              {% if p.demo_url %}
+              <a href="{{ p.demo_url }}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              {% endif %}
             </div>
           </article>
           {% endfor %}
-        </div>
-        {% else %}
-        <div class="py-20 text-center max-w-lg mx-auto space-y-4">
-          <div class="h-16 w-16 mx-auto rounded-2xl bg-cyan/10 border border-cyan/30 flex items-center justify-center text-cyan text-2xl">
-            <i class="fa-solid fa-code"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-white">Catálogo Web en Preparación</h3>
-          <p class="text-mute text-sm leading-relaxed">
-            Actualmente no hay proyectos web cargados. Puedes subir tus sitios web, landing pages y e-commerce con sus fotos y fichas técnicas desde el Panel de Administración.
-          </p>
-          <div class="pt-2">
-            <a href="/admin" class="btn-pillar btn-cyan text-xs py-2.5 px-5 inline-flex items-center gap-2">
-              <i class="fa-solid fa-plus-circle"></i> Ir al Admin para agregar proyectos web
-            </a>
-          </div>
         </div>
         {% endif %}
       </div>
@@ -427,58 +449,117 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DESARROLLO WEB) -->
+  <!-- MODAL DE FICHA TÉCNICA INTERACTIVA (DESARROLLO WEB) -->
   <!-- ========================================================================= -->
-  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4 transition-all">
-    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-6 md:p-8 shadow-2xl">
+  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-7">
       
       <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/70 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-cyan/50 transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Previsualización / Screenshot del sitio -->
-      <div id="modal-image-container" class="relative aspect-[3/4] max-w-sm sm:max-w-md mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 mb-6 flex items-center justify-center">
-        <img id="modal-img" src="" alt="" class="hidden w-full h-full object-cover">
-        <div id="modal-placeholder" class="text-5xl font-black text-white/90">&lt;/&gt;</div>
+      <!-- A. PORTADA -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2 pr-10">
+          <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 text-[11px] font-semibold text-cyan uppercase tracking-wider">Desarrollo Web</span>
+          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-[11px] text-mute uppercase tracking-wider">Categoría</span>
+        </div>
+
+        <h2 id="modal-title" class="font-display text-2xl sm:text-4xl font-bold text-paper leading-tight">Nombre del Proyecto Web</h2>
+        <p id="modal-short-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl"></p>
+
+        <!-- Captura principal de gran tamaño + controles de galería -->
+        <div id="modal-image-container" class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center group">
+          <img id="modal-img" src="" alt="" class="hidden w-full h-full object-cover object-top transition-all duration-300">
+          <div id="modal-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#081022] via-[#0f172a] to-[#0a192f]">
+            <div class="w-14 h-14 rounded-2xl border border-cyan/30 bg-cyan/10 flex items-center justify-center text-cyan text-2xl mb-3">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <p id="modal-placeholder-domain" class="text-sm font-mono text-cyan"></p>
+            <p class="text-xs text-mute mt-1">Espacio listo para mostrar las capturas reales del proyecto.</p>
+          </div>
+
+          <button id="modal-prev-btn" type="button" onclick="stepGallery(-1)"
+                  class="hidden absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center" aria-label="Imagen anterior">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button id="modal-next-btn" type="button" onclick="stepGallery(1)"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center" aria-label="Siguiente imagen">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a id="modal-visit-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow transition">
+            Visitar sitio web <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" onclick="closeModal()"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-ink/60 hover:border-cyan/50 px-5 py-2.5 text-xs font-semibold text-mute hover:text-white transition">
+            Volver al catálogo
+          </button>
+        </div>
       </div>
 
-      <!-- Datos del proyecto -->
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 text-xs font-semibold text-cyan uppercase tracking-wider">Desarrollo Web</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-surface/50 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
-        </div>
-
-        <h2 id="modal-title" class="font-display text-2xl md:text-3xl font-bold text-paper mb-3">Nombre del Proyecto Web</h2>
-        
-        <!-- Ficha Técnica -->
-        <div class="mt-4 rounded-xl border border-line/60 bg-ink/50 p-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-1.5 flex items-center gap-1.5">
-            <i class="fa-solid fa-code"></i> Ficha Técnica & Arquitectura
+      <!-- D. GALERÍA VISUAL (cuando existan capturas) -->
+      <div id="modal-gallery-wrap" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+            <i class="fa-regular fa-images"></i> Galería Visual
           </h4>
-          <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Detalles técnicos de arquitectura, velocidad y alcance del sitio.</p>
+          <span id="modal-gallery-counter" class="text-[11px] text-mute"></span>
         </div>
+        <div id="modal-gallery-thumbs" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+      </div>
 
-        <!-- Métricas y Stack -->
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-mute">
-          <div class="rounded-xl border border-line/40 bg-ink/30 p-3">
-            <span class="block uppercase tracking-wider text-[10px] text-cyan font-semibold">Stack Tecnológico:</span>
-            <div id="modal-tools" class="mt-1.5 flex flex-wrap gap-1.5"></div>
-          </div>
-          <div class="rounded-xl border border-line/40 bg-ink/30 p-3">
-            <span class="block uppercase tracking-wider text-[10px] text-cyan font-semibold">Alcance y Presupuesto:</span>
-            <span id="modal-price" class="text-sm font-bold text-paper mt-1 block">Cotización a medida</span>
-          </div>
-        </div>
+      <!-- B. DESCRIPCIÓN DEL PROYECTO -->
+      <div class="rounded-2xl border border-line/60 bg-ink/50 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group"></i> Descripción del Proyecto
+        </h4>
+        <p id="modal-specs" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
 
-        <!-- Acciones del Modal -->
-        <div class="mt-8 pt-5 border-t border-line flex flex-wrap gap-3">
-          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-             class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar sitio como este
-          </a>
+      <!-- C. FUNCIONALIDADES + MARCAS / SERVICIOS DESTACADOS -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i> Funcionalidades Visibles
+        </h4>
+        <div id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <div id="modal-highlights-wrap" class="hidden rounded-2xl border border-cyan/20 bg-cyan/5 p-4">
+          <span id="modal-highlights-label" class="block text-[11px] font-bold uppercase tracking-wider text-cyan mb-2"></span>
+          <div id="modal-highlights" class="flex flex-wrap gap-2"></div>
         </div>
+      </div>
+
+      <!-- E. FICHA TÉCNICA -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+          <i class="fa-solid fa-microchip"></i> Ficha Técnica
+        </h4>
+        <div id="modal-tech-sheet" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- F. MI PARTICIPACIÓN -->
+      <div id="modal-participation-wrap" class="hidden rounded-2xl border border-line/60 bg-ink/40 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Mi Participación · Alcance Konnyx
+        </h4>
+        <p id="modal-participation" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <!-- Acciones del Modal -->
+      <div class="pt-5 border-t border-line flex flex-wrap items-center gap-3">
+        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar proyecto como este
+        </a>
+        <button type="button" onclick="closeModal()"
+                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
+          Cerrar
+        </button>
       </div>
     </div>
   </div>
@@ -551,16 +632,16 @@
       var visibleCount = 0;
 
       cards.forEach(function (card) {
-        var id = card.dataset.id;
         var name = card.dataset.name || '';
         var category = card.dataset.category || '';
         var specs = card.dataset.specs || '';
+        var searchBlob = card.dataset.search || (name + ' ' + category + ' ' + specs);
 
         var matchesCategory = (currentCategory === 'all') || (category === currentCategory);
 
         var matchesSearch = true;
         if (query) {
-          matchesSearch = name.includes(query) || category.includes(query) || specs.includes(query);
+          matchesSearch = searchBlob.includes(query);
         }
 
         var show = matchesCategory && matchesSearch;
@@ -569,12 +650,75 @@
       });
 
       var countEl = document.getElementById('search-results-count');
-      if (countEl) countEl.textContent = 'Mostrando ' + visibleCount + ' proyectos web';
+      if (countEl) {
+        countEl.textContent = 'Mostrando ' + visibleCount + (visibleCount === 1 ? ' proyecto web' : ' proyectos web');
+      }
 
       var noResults = document.getElementById('no-results');
       if (noResults) noResults.classList.toggle('hidden', visibleCount > 0);
 
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+
+    var currentGallery = [];
+    var currentGalleryIdx = 0;
+
+    function renderModalGallery() {
+      var img = document.getElementById('modal-img');
+      var placeholder = document.getElementById('modal-placeholder');
+      var prevBtn = document.getElementById('modal-prev-btn');
+      var nextBtn = document.getElementById('modal-next-btn');
+      var galleryWrap = document.getElementById('modal-gallery-wrap');
+      var thumbs = document.getElementById('modal-gallery-thumbs');
+      var counter = document.getElementById('modal-gallery-counter');
+
+      if (!currentGallery.length) {
+        if (img) img.classList.add('hidden');
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (prevBtn) prevBtn.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+        if (galleryWrap) galleryWrap.classList.add('hidden');
+        return;
+      }
+
+      if (placeholder) placeholder.classList.add('hidden');
+      if (img) {
+        img.src = currentGallery[currentGalleryIdx];
+        img.classList.remove('hidden');
+      }
+
+      var hasMultiple = currentGallery.length > 1;
+      if (prevBtn) prevBtn.classList.toggle('hidden', !hasMultiple);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !hasMultiple);
+
+      if (galleryWrap && thumbs) {
+        galleryWrap.classList.toggle('hidden', !hasMultiple);
+        if (counter) counter.textContent = (currentGalleryIdx + 1) + ' / ' + currentGallery.length;
+        thumbs.innerHTML = '';
+        currentGallery.forEach(function (src, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = function () { setGalleryIndex(idx); };
+          btn.className = 'w-24 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition ' +
+            (idx === currentGalleryIdx ? 'border-cyan shadow-md' : 'border-white/10 opacity-65 hover:opacity-100');
+          var tImg = document.createElement('img');
+          tImg.src = src;
+          tImg.alt = 'Captura ' + (idx + 1);
+          tImg.className = 'w-full h-full object-cover object-top';
+          btn.appendChild(tImg);
+          thumbs.appendChild(btn);
+        });
+      }
+    }
+
+    function setGalleryIndex(idx) {
+      if (!currentGallery.length) return;
+      currentGalleryIdx = (idx + currentGallery.length) % currentGallery.length;
+      renderModalGallery();
+    }
+
+    function stepGallery(delta) {
+      setGalleryIndex(currentGalleryIdx + delta);
     }
 
     function openModal(id) {
@@ -583,48 +727,122 @@
       if (!proj) return;
 
       var modal = document.getElementById('projectModal');
-      var img = document.getElementById('modal-img');
-      var placeholder = document.getElementById('modal-placeholder');
       var title = document.getElementById('modal-title');
       var category = document.getElementById('modal-category');
+      var shortDesc = document.getElementById('modal-short-desc');
       var specs = document.getElementById('modal-specs');
-      var tools = document.getElementById('modal-tools');
-      var price = document.getElementById('modal-price');
+      var visitBtn = document.getElementById('modal-visit-btn');
+      var domainEl = document.getElementById('modal-placeholder-domain');
       var waBtn = document.getElementById('modal-whatsapp-btn');
 
-      if (title) title.textContent = proj.name;
-      if (category) category.textContent = proj.category;
-      if (specs) specs.textContent = proj.tech_specs || 'Arquitectura web limpia y componentes modernos diseñados para alto rendimiento.';
-      if (price) price.textContent = proj.price || 'Cotizar a medida';
+      if (title) title.textContent = proj.name || '';
+      if (category) category.textContent = proj.category || '';
+      if (shortDesc) shortDesc.textContent = proj.short_description || '';
+      if (specs) specs.textContent = proj.tech_specs || '';
+      if (domainEl) domainEl.textContent = (proj.demo_url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-      if (proj.image_src) {
-        if (img) {
-          img.src = proj.image_src;
-          img.alt = proj.name;
-          img.classList.remove('hidden');
-        }
-        if (placeholder) placeholder.classList.add('hidden');
-      } else {
-        if (img) img.classList.add('hidden');
-        if (placeholder) {
-          placeholder.classList.remove('hidden');
-          placeholder.textContent = proj.icon || '</>';
+      if (visitBtn) {
+        if (proj.demo_url) {
+          visitBtn.href = proj.demo_url;
+          visitBtn.classList.remove('hidden');
+        } else {
+          visitBtn.classList.add('hidden');
         }
       }
 
-      if (tools) {
-        tools.innerHTML = '';
-        var toolList = proj.tools || ['HTML5', 'Tailwind CSS', 'GSAP', 'JavaScript'];
-        toolList.forEach(function (t) {
-          var span = document.createElement('span');
-          span.className = 'rounded-full border border-line bg-surface/50 px-2.5 py-0.5 text-[11px] text-cyan';
-          span.textContent = t;
-          tools.appendChild(span);
+      var galleryList = Array.isArray(proj.gallery) && proj.gallery.length
+        ? proj.gallery
+        : (proj.image_src ? [proj.image_src] : []);
+      currentGallery = galleryList;
+      currentGalleryIdx = 0;
+      renderModalGallery();
+
+      // C. Funcionalidades
+      var featuresEl = document.getElementById('modal-features');
+      if (featuresEl) {
+        featuresEl.innerHTML = '';
+        (proj.features || []).forEach(function (feat) {
+          var box = document.createElement('div');
+          box.className = 'flex items-center gap-2.5 rounded-xl border border-line/60 bg-ink/40 px-3.5 py-2.5 text-xs text-slate-200';
+          var ic = document.createElement('i');
+          ic.className = 'fa-solid fa-check text-cyan text-[11px] shrink-0';
+          var txt = document.createElement('span');
+          txt.textContent = feat;
+          box.appendChild(ic);
+          box.appendChild(txt);
+          featuresEl.appendChild(box);
         });
       }
 
+      // Highlights (Marcas / Servicios destacados)
+      var hlWrap = document.getElementById('modal-highlights-wrap');
+      var hlLabel = document.getElementById('modal-highlights-label');
+      var hlBox = document.getElementById('modal-highlights');
+      if (hlWrap && hlBox) {
+        var hls = proj.highlights || [];
+        if (hls.length) {
+          if (hlLabel) hlLabel.textContent = proj.highlights_label || 'Destacados';
+          hlBox.innerHTML = '';
+          hls.forEach(function (item) {
+            var sp = document.createElement('span');
+            sp.className = 'rounded-full border border-cyan/30 bg-ink/70 px-3 py-1 text-xs font-medium text-paper';
+            sp.textContent = item;
+            hlBox.appendChild(sp);
+          });
+          hlWrap.classList.remove('hidden');
+        } else {
+          hlWrap.classList.add('hidden');
+        }
+      }
+
+      // E. Ficha Técnica (12 campos)
+      var sheetEl = document.getElementById('modal-tech-sheet');
+      if (sheetEl) {
+        var ts = proj.tech_sheet || {};
+        var fields = [
+          ['Tipo de proyecto', ts.tipo || proj.project_type || 'Información no publicada'],
+          ['Categoría', ts.categoria || proj.category || 'Información no publicada'],
+          ['Plataforma', ts.plataforma || 'Información no publicada'],
+          ['Arquitectura', ts.arquitectura || 'Información no publicada'],
+          ['Frontend', ts.frontend || 'Información no publicada'],
+          ['Backend', ts.backend || 'Información no publicada'],
+          ['Base de datos', ts.base_datos || 'Información no publicada'],
+          ['Integraciones', ts.integraciones || 'Información no publicada'],
+          ['Herramientas', ts.herramientas || 'Información no publicada'],
+          ['Optimización', ts.optimizacion || 'Información no publicada'],
+          ['SEO técnico', ts.seo_tecnico || 'Información no publicada'],
+          ['Responsive', ts.responsive || 'Información no publicada']
+        ];
+        sheetEl.innerHTML = '';
+        fields.forEach(function (pair) {
+          var card = document.createElement('div');
+          card.className = 'rounded-xl border border-line/50 bg-ink/35 p-3';
+          var lbl = document.createElement('span');
+          lbl.className = 'block text-[10px] font-bold uppercase tracking-wider text-cyan mb-1';
+          lbl.textContent = pair[0];
+          var val = document.createElement('span');
+          val.className = pair[1] === 'Información no publicada' ? 'text-mute italic' : 'text-paper font-medium';
+          val.textContent = pair[1];
+          card.appendChild(lbl);
+          card.appendChild(val);
+          sheetEl.appendChild(card);
+        });
+      }
+
+      // F. Mi Participación
+      var partWrap = document.getElementById('modal-participation-wrap');
+      var partEl = document.getElementById('modal-participation');
+      if (partWrap && partEl) {
+        if (proj.participation) {
+          partEl.textContent = proj.participation;
+          partWrap.classList.remove('hidden');
+        } else {
+          partWrap.classList.add('hidden');
+        }
+      }
+
       if (waBtn) {
-        var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el proyecto web "' + proj.name + '" (' + proj.category + ') de su catálogo y quiero cotizarlo.';
+        var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el proyecto web "' + proj.name + '" (' + proj.category + ') de su portafolio y quiero cotizar una solución similar.';
         var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
         var baseWa = isMobile ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
         waBtn.href = baseWa + '?phone=' + window.KONNYX_CONFIG.whatsapp_number + '&text=' + encodeURIComponent(msg);

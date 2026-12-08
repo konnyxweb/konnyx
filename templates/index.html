@@ -2,6 +2,12 @@
 <html lang="es" class="scroll-smooth">
 
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Konnyx — Diseño gráfico y desarrollo web a medida</title>
@@ -412,12 +418,12 @@
 
         <!-- 2 FILAS DE 5 COLUMNAS (10 PROYECTOS ALEATORIOS DINÁMICOS) -->
         {% if preview_web %}
-        <ul id="project-grid-web" class="project-grid grid gap-4 sm:gap-5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5" data-reveal
+        <ul id="project-grid-web" class="project-grid grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-reveal
           data-gsap="grid">
           {% for p in preview_web %}
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
+              <div class="thumb thumb-web" data-gsap="media">
                 {% if p.image_src %}
                   <img src="{{ p.image_src }}" alt="{{ p.name }}" loading="lazy">
                 {% else %}

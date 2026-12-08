@@ -48,7 +48,183 @@ CONFIG = {
 # ==============================================================================
 BASE_DISENO_PROJECTS = []
 
-BASE_WEB_PROJECTS = []
+def _resolve_project_images(slug, root_names=None):
+    """Busca capturas reales en static/web/<slug>/ y también archivos directos en static/web/."""
+    imgs = []
+    valid_exts = {'.png', '.jpg', '.jpeg', '.webp'}
+
+    # 1. Buscar archivo directo en static/web/ (ej. equipo.png, perfoca.png, recambios.png)
+    for name in (root_names or [slug]):
+        for ext in ('.png', '.jpg', '.jpeg', '.webp'):
+            direct_path = os.path.join(base_dir, 'static', 'web', f"{name}{ext}")
+            if os.path.isfile(direct_path):
+                rel = f"/static/web/{name}{ext}"
+                if rel not in imgs:
+                    imgs.append(rel)
+
+    # 2. Buscar imágenes adicionales en static/web/<slug>/
+    folder = os.path.join(base_dir, 'static', 'web', slug)
+    if os.path.isdir(folder):
+        files = sorted(
+            f for f in os.listdir(folder)
+            if os.path.splitext(f)[1].lower() in valid_exts
+        )
+        files.sort(key=lambda f: (0 if os.path.splitext(f)[0].lower() in {'cover', 'home', 'principal', '01'} else 1, f.lower()))
+        for f in files:
+            rel = f"/static/web/{slug}/{f}"
+            if rel not in imgs:
+                imgs.append(rel)
+
+    return imgs[:6]
+
+
+def _build_base_web_projects():
+    equipo_imgs = _resolve_project_images('equipo', ['equipo'])
+    perfoca_imgs = _resolve_project_images('perfoca', ['perfoca'])
+    recambios_imgs = _resolve_project_images('recambios-santander', ['recambios', 'recambios-santander'])
+
+    return [
+        {
+            'id': 'web-equipo',
+            'slug': 'equipo',
+            'name': 'Equipo.com.uy',
+            'category': 'E-commerce / Catálogo comercial',
+            'project_type': 'E-commerce / Catálogo comercial',
+            'short_description': 'Plataforma digital para una empresa dedicada a la comercialización de electrodomésticos y productos para el hogar.',
+            'tech_specs': 'Plataforma digital orientada a la exhibición y comercialización de electrodomésticos y artículos para el hogar, estructurada para facilitar la exploración por categorías, marcas y búsqueda directa de productos.',
+            'tags': ['ECOMMERCE', 'CATÁLOGO DIGITAL', 'DESARROLLO WEB'],
+            'tools': ['ECOMMERCE', 'CATÁLOGO DIGITAL', 'DESARROLLO WEB'],
+            'features': [
+                'Catálogo de productos',
+                'Navegación por categorías',
+                'Organización de productos por marcas',
+                'Buscador',
+                'Secciones de productos destacados',
+                'Secciones de novedades',
+                'Información corporativa',
+                'Manuales y servicio técnico',
+                'Contacto comercial',
+            ],
+            'highlights_label': 'Marcas presentes en el sitio',
+            'highlights': ['TEM', 'Mabe', 'General Electric'],
+            'demo_url': 'https://equipo.com.uy/',
+            'image_src': equipo_imgs[0] if equipo_imgs else None,
+            'gallery': equipo_imgs,
+            'icon': '</>',
+            'tech_sheet': {
+                'tipo': 'E-commerce / Catálogo comercial',
+                'categoria': 'Electrodomésticos y hogar',
+                'plataforma': 'Información no publicada',
+                'arquitectura': 'Catálogo comercial web',
+                'frontend': 'Información no publicada',
+                'backend': 'Información no publicada',
+                'base_datos': 'Información no publicada',
+                'integraciones': 'Manuales y servicio técnico, Contacto comercial',
+                'herramientas': 'Buscador interno, Organización por marcas (TEM, Mabe, General Electric)',
+                'optimizacion': 'Información no publicada',
+                'seo_tecnico': 'Información no publicada',
+                'responsive': 'Adaptado para desktop y móvil',
+            },
+            'participation': 'Estructuración del catálogo comercial digital, organización de productos por categorías y marcas, secciones de destacados y novedades, módulo de manuales y servicio técnico, y canales de contacto comercial.',
+        },
+        {
+            'id': 'web-perfoca',
+            'slug': 'perfoca',
+            'name': 'Perfoca',
+            'category': 'Web corporativa / Ingeniería y geotecnia',
+            'project_type': 'Sitio web corporativo',
+            'short_description': 'Sitio web corporativo para una empresa especializada en servicios de ingeniería, geotecnia, construcción y soluciones técnicas.',
+            'tech_specs': 'Sitio web institucional desarrollado para presentar los servicios de ingeniería, geotecnia y construcción de Perfoca, junto con su equipo de trabajo, equipamiento técnico, portafolio de proyectos ejecutados y canales de contacto.',
+            'tags': ['CORPORATIVO', 'INGENIERÍA', 'DESARROLLO WEB'],
+            'tools': ['CORPORATIVO', 'INGENIERÍA', 'DESARROLLO WEB'],
+            'features': [
+                'Presentación institucional',
+                'Sección Nosotros',
+                'Presentación de personal de trabajo',
+                'Equipos y materiales',
+                'Catálogo de servicios',
+                'Portafolio de proyectos ejecutados',
+                'Preguntas frecuentes',
+                'Formulario de contacto',
+            ],
+            'highlights_label': 'Servicios destacados',
+            'highlights': [
+                'Estudios geotécnicos',
+                'Estabilización de taludes',
+                'Fundaciones especiales',
+                'Micropilotes',
+                'Pilotes excavados',
+                'Movimientos de tierra',
+                'Análisis de riesgos',
+                'Diseño y cálculo estructural',
+            ],
+            'demo_url': 'https://perfoca.com.ve/',
+            'image_src': perfoca_imgs[0] if perfoca_imgs else None,
+            'gallery': perfoca_imgs,
+            'icon': '</>',
+            'tech_sheet': {
+                'tipo': 'Web corporativa',
+                'categoria': 'Ingeniería y geotecnia',
+                'plataforma': 'Información no publicada',
+                'arquitectura': 'Sitio institucional modular',
+                'frontend': 'Información no publicada',
+                'backend': 'Información no publicada',
+                'base_datos': 'Información no publicada',
+                'integraciones': 'Formulario de contacto',
+                'herramientas': 'Catálogo de servicios, Portafolio de proyectos, Preguntas frecuentes',
+                'optimizacion': 'Información no publicada',
+                'seo_tecnico': 'Información no publicada',
+                'responsive': 'Adaptado para desktop y móvil',
+            },
+            'participation': 'Desarrollo de la presencia institucional digital, organización del catálogo de servicios geotécnicos y estructurales, secciones de personal, equipos y materiales, portafolio de obras y preguntas frecuentes.',
+        },
+        {
+            'id': 'web-recambios-santander',
+            'slug': 'recambios-santander',
+            'name': 'Recambios Santander',
+            'category': 'Web corporativa / Automoción / Servicios digitales',
+            'project_type': 'Web corporativa y servicios digitales',
+            'short_description': 'Plataforma digital para una empresa especializada en recambios de automoción, distribución de repuestos y servicios mecánicos.',
+            'tech_specs': 'Plataforma digital enfocada en el sector automoción para presentar la oferta de recambios multimarca, servicios de taller mecánico, marcas y aliados estratégicos, sedes y ubicaciones, soluciones logísticas y acceso a herramienta externa de consulta de lubricantes.',
+            'tags': ['AUTOMOCIÓN', 'WEB CORPORATIVA', 'SOLUCIONES DIGITALES'],
+            'tools': ['AUTOMOCIÓN', 'WEB CORPORATIVA', 'SOLUCIONES DIGITALES'],
+            'features': [
+                'Presentación corporativa',
+                'Catálogo de servicios',
+                'Venta de recambios multimarca',
+                'Información sobre taller mecánico',
+                'Sección de marcas y aliados estratégicos',
+                'Información de sedes y ubicaciones',
+                'Formulario de contacto',
+                'Herramienta externa de consulta de lubricantes',
+                'Presentación de soluciones logísticas',
+            ],
+            'highlights_label': 'Áreas clave',
+            'highlights': ['Recambios multimarca', 'Taller mecánico', 'Soluciones logísticas', 'Consulta de lubricantes'],
+            'demo_url': 'https://recambiossantander.com/',
+            'image_src': recambios_imgs[0] if recambios_imgs else None,
+            'gallery': recambios_imgs,
+            'icon': '</>',
+            'tech_sheet': {
+                'tipo': 'Web corporativa / Servicios digitales',
+                'categoria': 'Automoción y repuestos',
+                'plataforma': 'Información no publicada',
+                'arquitectura': 'Plataforma web corporativa multiservicio',
+                'frontend': 'Información no publicada',
+                'backend': 'Información no publicada',
+                'base_datos': 'Información no publicada',
+                'integraciones': 'Herramienta externa de consulta de lubricantes, Formulario de contacto',
+                'herramientas': 'Directorio de sedes y ubicaciones, Sección de marcas y aliados estratégicos',
+                'optimizacion': 'Información no publicada',
+                'seo_tecnico': 'Información no publicada',
+                'responsive': 'Adaptado para desktop y móvil',
+            },
+            'participation': 'Diseño y desarrollo de la plataforma digital corporativa, estructuración de servicios de taller y recambios multimarca, exhibición de marcas aliadas, sedes, soluciones logísticas y enlace a consulta externa de lubricantes.',
+        },
+    ]
+
+
+BASE_WEB_PROJECTS = _build_base_web_projects()
 
 
 # Mapeo de nombres limpios de carpetas a categorías con acentos/estilo para el front-end
@@ -375,11 +551,14 @@ def home():
             all_diseno.append(bp)
 
     local_web = get_local_web_projects()
-    all_web = list(local_web) if local_web else []
+    base_web = _build_base_web_projects()
+    reserved_web_imgs = {img for bp in base_web for img in (bp.get('gallery') or [])}
+    all_web = list(base_web)
     existing_web_names = {p['name'].lower() for p in all_web}
-    for bp in BASE_WEB_PROJECTS:
-        if bp['name'].lower() not in existing_web_names:
-            all_web.append(bp)
+    for lp in local_web:
+        if lp.get('image_src') in reserved_web_imgs or lp.get('name', '').lower() in existing_web_names:
+            continue
+        all_web.append(lp)
 
     # Selección aleatoria de 10 trabajos de cada catálogo
     preview_diseno = random.sample(all_diseno, min(10, len(all_diseno))) if all_diseno else []
@@ -422,13 +601,15 @@ def desarrollo_web():
     3. Si aún no hay imágenes locales o hay pocas, complementa con BASE_WEB_PROJECTS.
     """
     local_projects = get_local_web_projects()
+    base_projects = _build_base_web_projects()
+    reserved_imgs = {img for bp in base_projects for img in (bp.get('gallery') or [])}
 
-    if local_projects:
-        projects = local_projects
-        if len(projects) < 4:
-            projects.extend(BASE_WEB_PROJECTS)
-    else:
-        projects = list(BASE_WEB_PROJECTS)
+    projects = list(base_projects)
+    existing_names = {p.get('name', '').lower() for p in projects}
+    for lp in local_projects:
+        if lp.get('image_src') in reserved_imgs or lp.get('name', '').lower() in existing_names:
+            continue
+        projects.append(lp)
 
     categories = sorted(list({p.get('category', 'Sitios Web') for p in projects}))
 
