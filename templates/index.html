@@ -222,6 +222,12 @@
 
     <!-- ============ HERO ============ -->
     <section id="inicio" class="relative isolate overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32" data-gsap="section">
+      <!-- Imagen de fondo debajo del degradado del header -->
+      <div class="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <img data-hero-zoom-out src="/static/hero-bg.jpg" alt="" class="w-full h-full object-cover object-right-top opacity-85 will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#020617]/75 via-[#020617]/35 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-[#020617]/30"></div>
+      </div>
       <div class="grain" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -left-24 top-24 -z-10 h-72 w-72 rounded-full bg-brand/40 blur-[110px]"
         data-parallax="18" aria-hidden="true"></div>

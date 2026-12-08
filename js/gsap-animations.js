@@ -395,6 +395,24 @@
    * 8. PARALLAX Y MARQUEE
    */
   function buildParallaxAndMarquee(gsap, ScrollTrigger) {
+    var heroZoomOut = document.querySelector('[data-hero-zoom-out]');
+    if (heroZoomOut) {
+      gsap.fromTo(
+        heroZoomOut,
+        { scale: 1.18 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#inicio',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5
+          }
+        }
+      );
+    }
+
     document.querySelectorAll('[data-parallax]').forEach(function (el) {
       var factor = parseFloat(el.dataset.parallax) || 10;
       gsap.to(el, {
