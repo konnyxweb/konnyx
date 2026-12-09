@@ -364,31 +364,8 @@
   function buildNavbarController(gsap, ScrollTrigger) {
     var navbar = document.getElementById('navbar');
     if (!navbar) return;
-
-    var navTween = gsap.to(navbar, {
-      yPercent: -100,
-      duration: 0.32,
-      ease: 'power2.out',
-      paused: true
-    });
-
-    ScrollTrigger.create({
-      start: 'top top',
-      end: 999999,
-      onUpdate: function (self) {
-        var menuBtn = document.getElementById('menu-toggle');
-        var menuOpen = menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
-        if (self.direction === 1 && self.scroll() > 120 && !menuOpen) {
-          navTween.play();
-        } else {
-          navTween.reverse();
-        }
-      }
-    });
-
-    navbar.addEventListener('focusin', function () {
-      navTween.reverse();
-    });
+    // Mantener el menú principal siempre visible tanto al hacer scroll down como scroll up
+    gsap.set(navbar, { yPercent: 0, clearProps: 'transform' });
   }
 
   /**

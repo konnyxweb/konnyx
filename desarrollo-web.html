@@ -283,53 +283,53 @@
     </section>
 
     <!-- ============ BARRA DE FILTROS POR CATEGORÍA WEB ============ -->
-    <section id="catalogo-web" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-3.5 backdrop-blur-md">
-      <div class="mx-auto max-w-7xl px-5 md:px-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section id="catalogo-web" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-2 sm:py-3 backdrop-blur-md">
+      <div class="mx-auto max-w-7xl px-3 sm:px-5 md:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         
-        <!-- Píldoras de Categorías Web -->
-        <div class="flex flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label="Filtrar por categoría">
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+        <!-- Píldoras de Categorías Web (1 sola fila deslizable en móvil para no ocupar pantalla) -->
+        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="all" aria-pressed="true" onclick="filterCategory('all', this)">
             Todos (10)
           </button>
           
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="comunidad / networking empresarial" aria-pressed="false" onclick="filterCategory('comunidad / networking empresarial', this)">
             Comunidad / Networking empresarial
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="e-commerce / catálogo comercial" aria-pressed="false" onclick="filterCategory('e-commerce / catálogo comercial', this)">
             E-commerce / Catálogo comercial
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="gastronomía / catering y eventos" aria-pressed="false" onclick="filterCategory('gastronomía / catering y eventos', this)">
             Gastronomía / Catering y eventos
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="industria alimentaria / venta al mayor" aria-pressed="false" onclick="filterCategory('industria alimentaria / venta al mayor', this)">
             Industria alimentaria / Venta al mayor
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="salud / equipamiento médico" aria-pressed="false" onclick="filterCategory('salud / equipamiento médico', this)">
             Salud / Equipamiento médico
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="turismo / agencia de viajes" aria-pressed="false" onclick="filterCategory('turismo / agencia de viajes', this)">
             Turismo / Agencia de viajes
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="web corporativa / automoción / servicios digitales" aria-pressed="false" onclick="filterCategory('web corporativa / automoción / servicios digitales', this)">
             Web corporativa / Automoción / Servicios digitales
           </button>
           
-          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="web corporativa / ingeniería y geotecnia" aria-pressed="false" onclick="filterCategory('web corporativa / ingeniería y geotecnia', this)">
             Web corporativa / Ingeniería y geotecnia
           </button>
