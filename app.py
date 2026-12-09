@@ -670,30 +670,46 @@ def get_local_diseno_projects():
                 cat_folder = entry.name
                 default_cat_name = CATEGORY_DISPLAY_MAP.get(cat_folder.lower(), cat_folder.replace('-', ' ').title())
 
-                # Agrupar imágenes numeradas (ej. maiquetia1.png..maiquetia5.png + maiquetia.jpg)
+                # Agrupar imágenes por subcarpeta de proyecto (ej. logotipos/maiquetia/) o por archivos sueltos numerados
                 groups = {}
-                for img_file in os.scandir(entry.path):
-                    ext = os.path.splitext(img_file.name)[1].lower()
-                    if not (img_file.is_file() and ext in valid_exts):
-                        continue
-                    raw_name = os.path.splitext(img_file.name)[0]
-                    m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
-                    if m and not re.match(r'^.+[-_]\d{2,}$', raw_name):
-                        # ej. maiquetia1..maiquetia5 -> clave 'maiquetia'
-                        group_key = m.group(1).lower()
-                        num_order = int(m.group(2))
-                    else:
-                        group_key = raw_name.lower()
-                        num_order = None
+                for item in os.scandir(entry.path):
+                    if item.is_dir():
+                        sub_name = item.name
+                        sub_key = sub_name.lower()
+                        for sub_file in os.scandir(item.path):
+                            ext = os.path.splitext(sub_file.name)[1].lower()
+                            if not (sub_file.is_file() and ext in valid_exts):
+                                continue
+                            raw_name = os.path.splitext(sub_file.name)[0]
+                            m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
+                            num_order = int(m.group(2)) if m else None
+                            groups.setdefault(sub_key, []).append({
+                                'file': sub_file,
+                                'raw_name': raw_name,
+                                'num': num_order,
+                                'sub_folder': sub_name,
+                            })
+                    elif item.is_file():
+                        ext = os.path.splitext(item.name)[1].lower()
+                        if ext not in valid_exts:
+                            continue
+                        raw_name = os.path.splitext(item.name)[0]
+                        m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
+                        if m and not re.match(r'^.+[-_]\d{2,}$', raw_name):
+                            group_key = m.group(1).lower()
+                            num_order = int(m.group(2))
+                        else:
+                            group_key = raw_name.lower()
+                            num_order = None
 
-                    groups.setdefault(group_key, []).append({
-                        'file': img_file,
-                        'raw_name': raw_name,
-                        'num': num_order,
-                    })
+                        groups.setdefault(group_key, []).append({
+                            'file': item,
+                            'raw_name': raw_name,
+                            'num': num_order,
+                            'sub_folder': None,
+                        })
 
                 for group_key, items in groups.items():
-                    # Si hay imágenes numeradas (ej. 1..5), usarlas en orden numérico como galería principal
                     numbered = [it for it in items if it['num'] is not None]
                     if numbered:
                         numbered.sort(key=lambda it: (it['num'], it['file'].name.lower()))
@@ -703,12 +719,15 @@ def get_local_diseno_projects():
 
                     primary = ordered_items[0]
                     raw_name = primary['raw_name']
-                    base_raw = group_key if numbered else raw_name
+                    sub_folder = primary.get('sub_folder')
+                    base_raw = sub_folder if sub_folder else (group_key if numbered else raw_name)
                     clean_name = base_raw.replace('-', ' ').replace('_', ' ').title()
                     cat_name = default_cat_name
 
                     gallery_urls = [
-                        f"/static/diseno/{cat_folder}/{it['file'].name}"
+                        (f"/static/diseno/{cat_folder}/{it['sub_folder']}/{it['file'].name}"
+                         if it.get('sub_folder')
+                         else f"/static/diseno/{cat_folder}/{it['file'].name}")
                         for it in ordered_items
                     ]
                     rel_url = gallery_urls[0]
@@ -725,11 +744,16 @@ def get_local_diseno_projects():
                     elif 'flyer' in cat_lower or 'afiche' in cat_lower:
                         tools = ['Photoshop', 'Illustrator']
 
-                    # Buscar .txt por nombre base (ej. maiquetia.txt) o por nombre exacto del primer archivo
+                    # Buscar .txt por nombre base (ej. maiquetia.txt) en la categoría o dentro de la subcarpeta
                     txt_candidates = [
                         os.path.join(entry.path, f"{base_raw}.txt"),
                         os.path.join(entry.path, f"{raw_name}.txt"),
                     ]
+                    if sub_folder:
+                        txt_candidates.extend([
+                            os.path.join(entry.path, sub_folder, f"{sub_folder}.txt"),
+                            os.path.join(entry.path, sub_folder, "info.txt"),
+                        ])
                     txt_path = next((p for p in txt_candidates if os.path.exists(p)), None)
                     custom_specs = None
                     custom_price = 'Cotizar'
