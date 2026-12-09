@@ -668,78 +668,119 @@ def get_local_diseno_projects():
         for entry in os.scandir(local_dir):
             if entry.is_dir():
                 cat_folder = entry.name
-                cat_name = CATEGORY_DISPLAY_MAP.get(cat_folder.lower(), cat_folder.replace('-', ' ').title())
+                default_cat_name = CATEGORY_DISPLAY_MAP.get(cat_folder.lower(), cat_folder.replace('-', ' ').title())
+
+                # Agrupar imágenes numeradas (ej. maiquetia1.png..maiquetia5.png + maiquetia.jpg)
+                groups = {}
                 for img_file in os.scandir(entry.path):
                     ext = os.path.splitext(img_file.name)[1].lower()
-                    if img_file.is_file() and ext in valid_exts:
-                        raw_name = os.path.splitext(img_file.name)[0]
-                        clean_name = raw_name.replace('-', ' ').replace('_', ' ').title()
-                        
-                        # Generar URL web limpia directa y compatible con hosting Linux/Apache
-                        rel_url = f"/static/diseno/{cat_folder}/{img_file.name}"
+                    if not (img_file.is_file() and ext in valid_exts):
+                        continue
+                    raw_name = os.path.splitext(img_file.name)[0]
+                    m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
+                    if m and not re.match(r'^.+[-_]\d{2,}$', raw_name):
+                        # ej. maiquetia1..maiquetia5 -> clave 'maiquetia'
+                        group_key = m.group(1).lower()
+                        num_order = int(m.group(2))
+                    else:
+                        group_key = raw_name.lower()
+                        num_order = None
 
-                        # Determinar herramientas según categoría
-                        cat_lower = cat_folder.lower()
-                        tools = ['Illustrator', 'Photoshop']
-                        if 'logo' in cat_lower or 'identidad' in cat_lower:
-                            tools = ['Illustrator', 'Figma']
-                        elif 'tarjeta' in cat_lower or 'empaque' in cat_lower or 'packaging' in cat_lower:
-                            tools = ['Illustrator', 'InDesign', 'Photoshop']
-                        elif 'redes' in cat_lower or 'social' in cat_lower:
-                            tools = ['Photoshop', 'After Effects']
-                        elif 'flyer' in cat_lower or 'afiche' in cat_lower:
-                            tools = ['Photoshop', 'Illustrator']
+                    groups.setdefault(group_key, []).append({
+                        'file': img_file,
+                        'raw_name': raw_name,
+                        'num': num_order,
+                    })
 
-                        # Comprobar si existe archivo complementario opcional (.txt) con detalles personalizados
-                        txt_path = os.path.join(entry.path, f"{raw_name}.txt")
-                        custom_specs = None
-                        custom_price = 'Cotizar'
-                        custom_name = None
-                        
-                        if os.path.exists(txt_path):
-                            try:
-                                with open(txt_path, 'r', encoding='utf-8') as f_txt:
-                                    specs_lines = []
-                                    for line in f_txt:
-                                        line_str = line.strip()
-                                        if not line_str:
-                                            continue
-                                        lower_str = line_str.lower()
-                                        if lower_str.startswith('nombre:'):
-                                            custom_name = line_str.split(':', 1)[1].strip()
-                                        elif lower_str.startswith('categoria:') or lower_str.startswith('categoría:'):
-                                            cat_name = line_str.split(':', 1)[1].strip()
-                                        elif lower_str.startswith('stack:') or lower_str.startswith('tools:'):
-                                            tools_raw = line_str.split(':', 1)[1].strip()
-                                            tools = [t.strip() for t in tools_raw.split(',') if t.strip()]
-                                        elif lower_str.startswith('precio:'):
-                                            custom_price = line_str.split(':', 1)[1].strip()
-                                        elif lower_str.startswith('specs:') or lower_str.startswith('detalles:'):
-                                            specs_lines.append(line_str.split(':', 1)[1].strip())
-                                        else:
-                                            specs_lines.append(line_str)
-                                    if specs_lines:
-                                        custom_specs = ' '.join(specs_lines)
-                            except Exception:
-                                pass
+                for group_key, items in groups.items():
+                    # Si hay imágenes numeradas (ej. 1..5), usarlas en orden numérico como galería principal
+                    numbered = [it for it in items if it['num'] is not None]
+                    if numbered:
+                        numbered.sort(key=lambda it: (it['num'], it['file'].name.lower()))
+                        ordered_items = numbered
+                    else:
+                        ordered_items = sorted(items, key=lambda it: it['file'].name.lower())
 
-                        safe_id = f"local-dg-{cat_folder.lower()}-{raw_name.lower()}".replace(' ', '-')
+                    primary = ordered_items[0]
+                    raw_name = primary['raw_name']
+                    base_raw = group_key if numbered else raw_name
+                    clean_name = base_raw.replace('-', ' ').replace('_', ' ').title()
+                    cat_name = default_cat_name
 
-                        projects.append({
-                            'id': safe_id,
-                            'name': custom_name or clean_name,
-                            'category': cat_name,
-                            'tech_specs': custom_specs or f"Diseño profesional para {cat_name}. Archivo de alta resolución listo para entrega/producción.",
-                            'price': custom_price,
-                            'tools': tools,
-                            'icon': 'Aa' if ('logo' in cat_lower or 'identidad' in cat_lower) else '◆',
-                            'thumb_class': 'thumb-1',
-                            'image_src': rel_url,
-                            'image_href': rel_url,
-                            'rel_path': rel_url,
-                            'catalog_type': 'diseno',
-                            'mtime': img_file.stat().st_mtime
-                        })
+                    gallery_urls = [
+                        f"/static/diseno/{cat_folder}/{it['file'].name}"
+                        for it in ordered_items
+                    ]
+                    rel_url = gallery_urls[0]
+
+                    # Determinar herramientas según categoría
+                    cat_lower = cat_folder.lower()
+                    tools = ['Illustrator', 'Photoshop']
+                    if 'logo' in cat_lower or 'identidad' in cat_lower:
+                        tools = ['Illustrator', 'Figma']
+                    elif 'tarjeta' in cat_lower or 'empaque' in cat_lower or 'packaging' in cat_lower:
+                        tools = ['Illustrator', 'InDesign', 'Photoshop']
+                    elif 'redes' in cat_lower or 'social' in cat_lower:
+                        tools = ['Photoshop', 'After Effects']
+                    elif 'flyer' in cat_lower or 'afiche' in cat_lower:
+                        tools = ['Photoshop', 'Illustrator']
+
+                    # Buscar .txt por nombre base (ej. maiquetia.txt) o por nombre exacto del primer archivo
+                    txt_candidates = [
+                        os.path.join(entry.path, f"{base_raw}.txt"),
+                        os.path.join(entry.path, f"{raw_name}.txt"),
+                    ]
+                    txt_path = next((p for p in txt_candidates if os.path.exists(p)), None)
+                    custom_specs = None
+                    custom_price = 'Cotizar'
+                    custom_name = None
+
+                    if txt_path:
+                        try:
+                            with open(txt_path, 'r', encoding='utf-8') as f_txt:
+                                specs_lines = []
+                                for line in f_txt:
+                                    line_str = line.strip()
+                                    if not line_str:
+                                        continue
+                                    lower_str = line_str.lower()
+                                    if lower_str.startswith('nombre:'):
+                                        custom_name = line_str.split(':', 1)[1].strip()
+                                    elif lower_str.startswith('categoria:') or lower_str.startswith('categoría:'):
+                                        cat_name = line_str.split(':', 1)[1].strip()
+                                    elif lower_str.startswith('stack:') or lower_str.startswith('tools:'):
+                                        tools_raw = line_str.split(':', 1)[1].strip()
+                                        tools = [t.strip() for t in tools_raw.split(',') if t.strip()]
+                                    elif lower_str.startswith('precio:'):
+                                        custom_price = line_str.split(':', 1)[1].strip()
+                                    elif lower_str.startswith('specs:') or lower_str.startswith('detalles:'):
+                                        specs_lines.append(line_str.split(':', 1)[1].strip())
+                                    else:
+                                        specs_lines.append(line_str)
+                                if specs_lines:
+                                    custom_specs = ' '.join(specs_lines)
+                        except Exception:
+                            pass
+
+                    safe_id = f"local-dg-{cat_folder.lower()}-{base_raw.lower()}".replace(' ', '-')
+                    max_mtime = max(it['file'].stat().st_mtime for it in ordered_items)
+
+                    projects.append({
+                        'id': safe_id,
+                        'name': custom_name or clean_name,
+                        'category': cat_name,
+                        'tech_specs': custom_specs or f"Diseño profesional para {cat_name}. Archivo de alta resolución listo para entrega/producción.",
+                        'price': custom_price,
+                        'tools': tools,
+                        'icon': 'Aa' if ('logo' in cat_lower or 'identidad' in cat_lower) else '◆',
+                        'thumb_class': 'thumb-1',
+                        'image_src': rel_url,
+                        'image_href': rel_url,
+                        'gallery': gallery_urls,
+                        'rel_path': rel_url,
+                        'catalog_type': 'diseno',
+                        'mtime': max_mtime
+                    })
     except Exception as e:
         app.logger.warning(f"Aviso al escanear carpeta local 'static/diseno/': {e}")
         return []

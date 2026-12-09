@@ -348,6 +348,12 @@
                 <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
                   {{ p.category }}
                 </span>
+
+                {% if p.gallery and p.gallery | length > 1 %}
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> {{ p.gallery | length }}
+                </span>
+                {% endif %}
               </div>
 
               <!-- Título y descripción -->
@@ -411,37 +417,31 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO) -->
+  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - ESTILO BEHANCE) -->
   <!-- ========================================================================= -->
-  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4 transition-all">
-    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-6 md:p-8 shadow-2xl">
+  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-6">
       
       <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/70 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Previsualización -->
-      <div id="modal-image-container" class="relative aspect-[3/4] max-w-sm sm:max-w-md mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 mb-6 flex items-center justify-center">
-        <img id="modal-img" src="" alt="" class="hidden w-full h-full object-contain bg-slate-950">
-        <div id="modal-placeholder" class="text-5xl font-black text-white/90">Aa</div>
-      </div>
-
-      <!-- Datos del proyecto -->
-      <div>
-        <div class="flex items-center gap-2 mb-3">
+      <!-- Cabecera / Datos del proyecto -->
+      <div class="space-y-4 pr-10">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-surface/50 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
         </div>
 
-        <h2 id="modal-title" class="font-display text-2xl md:text-3xl font-bold text-paper mb-3">Nombre del Trabajo</h2>
-        
-        <div class="mt-4 rounded-xl border border-line/60 bg-ink/50 p-4">
+        <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper">Nombre del Trabajo</h2>
+
+        <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
           <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
           <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
         </div>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
           <div>
             <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
             <div id="modal-tools" class="mt-1 flex flex-wrap gap-1.5"></div>
@@ -451,14 +451,24 @@
             <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
           </div>
         </div>
+      </div>
 
-        <!-- Acciones del Modal -->
-        <div class="mt-8 pt-5 border-t border-line flex flex-wrap gap-3">
-          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-             class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
-          </a>
-        </div>
+      <!-- Presentación vertical estilo Behance (una imagen debajo de otra) -->
+      <div id="modal-image-container" class="w-full space-y-3">
+        <div id="modal-gallery-stack" class="space-y-3"></div>
+        <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
+      </div>
+
+      <!-- Acciones del Modal -->
+      <div class="pt-5 border-t border-line flex flex-wrap gap-3">
+        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
+        </a>
+        <button type="button" onclick="closeModal()"
+                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
+          Cerrar
+        </button>
       </div>
     </div>
   </div>
@@ -563,7 +573,7 @@
       if (!proj) return;
 
       var modal = document.getElementById('projectModal');
-      var img = document.getElementById('modal-img');
+      var stack = document.getElementById('modal-gallery-stack');
       var placeholder = document.getElementById('modal-placeholder');
       var title = document.getElementById('modal-title');
       var category = document.getElementById('modal-category');
@@ -577,15 +587,25 @@
       if (specs) specs.textContent = proj.tech_specs || 'Especificaciones técnicas a consultar con Konnyx.';
       if (price) price.textContent = proj.price || 'Cotizar';
 
-      if (proj.image_src) {
-        if (img) {
-          img.src = proj.image_src;
-          img.alt = proj.name;
-          img.classList.remove('hidden');
-        }
+      var galleryList = Array.isArray(proj.gallery) && proj.gallery.length
+        ? proj.gallery
+        : (proj.image_src ? [proj.image_src] : []);
+
+      if (stack) stack.innerHTML = '';
+      if (galleryList.length && stack) {
         if (placeholder) placeholder.classList.add('hidden');
+        galleryList.forEach(function (src, idx) {
+          var wrap = document.createElement('div');
+          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950';
+          var elImg = document.createElement('img');
+          elImg.src = src;
+          elImg.alt = (proj.name || 'Diseño') + ' — vista ' + (idx + 1);
+          elImg.className = 'w-full h-auto block object-contain';
+          elImg.loading = idx === 0 ? 'eager' : 'lazy';
+          wrap.appendChild(elImg);
+          stack.appendChild(wrap);
+        });
       } else {
-        if (img) img.classList.add('hidden');
         if (placeholder) {
           placeholder.classList.remove('hidden');
           placeholder.textContent = proj.icon || 'Aa';
