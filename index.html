@@ -2,6 +2,12 @@
 <html lang="es" class="scroll-smooth">
 
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Konnyx — Diseño gráfico y desarrollo web a medida</title>
@@ -216,6 +222,12 @@
 
     <!-- ============ HERO ============ -->
     <section id="inicio" class="relative isolate overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32" data-gsap="section">
+      <!-- Imagen de fondo debajo del degradado del header -->
+      <div class="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <img data-hero-zoom-out src="/static/hero-bg.jpg" alt="" class="w-full h-full object-cover object-right-top opacity-85 will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#020617]/75 via-[#020617]/35 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-[#020617]/30"></div>
+      </div>
       <div class="grain" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -left-24 top-24 -z-10 h-72 w-72 rounded-full bg-brand/40 blur-[110px]"
         data-parallax="18" aria-hidden="true"></div>
@@ -367,129 +379,101 @@
           </div>
         </div>
 
-        <!-- 2 FILAS DE 5 COLUMNAS (10 PROYECTOS) -->
+        <!-- 2 FILAS DE 5 COLUMNAS (10 PROYECTOS ALEATORIOS DINÁMICOS) -->
         <ul id="project-grid-diseno" class="project-grid grid gap-4 sm:gap-5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5" data-reveal
           data-gsap="grid">
           
-          <!-- 01: Trattoria Da Lucy -->
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/logotipos/trattoria-da-lucy.jpg" alt="Trattoria Da Lucy" loading="lazy">
+                
+                  <img src="/static/diseno/logotipos/maiquetia/maiquetia1.png" alt="Logotipo Maiquetía" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Logos &amp; Identidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Trattoria Da Lucy</h3>
-              <p class="text-xs text-mute line-clamp-2">Identidad visual gastronómica y manual de marca.</p>
-            </a>
-          </li>
-
-          <!-- 02: Maiquetía -->
-          <li class="project" data-category="diseno" data-gsap="card">
-            <a href="/diseno-grafico" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/logotipos/maiquetia.jpg" alt="Logotipo Maiquetía" loading="lazy">
-              </div>
-              <p class="project-cat text-sky">Logos &amp; Identidad</p>
+              <p class="project-cat text-sky">Logotipos</p>
               <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Logotipo Maiquetía</h3>
-              <p class="text-xs text-mute line-clamp-2">Diseño de marca institucional y vectorización.</p>
+              <p class="text-xs text-mute line-clamp-2">Diseño de imagotipo institucional y manual de identidad visual.</p>
             </a>
           </li>
-
-          <!-- 03: Recambios Roport -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/logotipos/recambios-roport.jpg" alt="Recambios Roport" loading="lazy">
+                
+                  <img src="/static/diseno/logotipos/pintucant.png" alt="Pintucant" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Logos &amp; Identidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Recambios Roport</h3>
-              <p class="text-xs text-mute line-clamp-2">Identidad corporativa para autopartes.</p>
+              <p class="project-cat text-sky">Logotipos</p>
+              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Pintucant</h3>
+              <p class="text-xs text-mute line-clamp-2">Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.</p>
             </a>
           </li>
-
-          <!-- 04: Dulce Bendición -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/flyers-afiches/dulce-bendicion.jpg" alt="Dulce Bendición" loading="lazy">
+                
+                  <img src="/static/diseno/logotipos/trattoria-da-lucy.jpg" alt="Trattoria Da Lucy" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Flyers &amp; Publicidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Dulce Bendición</h3>
-              <p class="text-xs text-mute line-clamp-2">Flyer publicitario y arte para repostería fina.</p>
+              <p class="project-cat text-sky">Logotipos</p>
+              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Trattoria Da Lucy</h3>
+              <p class="text-xs text-mute line-clamp-2">Identidad visual gastronómica, paleta cromática y manual de marca.</p>
             </a>
           </li>
-
-          <!-- 05: Pizza House Helados -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/flyers-afiches/pizza-house-helados.jpg" alt="Pizza House Helados" loading="lazy">
+                
+                  <img src="/static/diseno/banners/pizza-house-helados.jpg" alt="Pizza House Helados" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Flyers &amp; Publicidad</p>
+              <p class="project-cat text-sky">Banners</p>
               <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Pizza House Helados</h3>
-              <p class="text-xs text-mute line-clamp-2">Afiche promocional de alto impacto visual.</p>
+              <p class="text-xs text-mute line-clamp-2">Banner promocional publicitario para lanzamiento de productos gastronómicos.</p>
             </a>
           </li>
-
-          <!-- 06: Recambios Automotrices Flyer -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/flyers-afiches/recambios-01.jpg" alt="Recambios Flyer" loading="lazy">
+                
+                  <img src="/static/diseno/banners/dulce-bendicion.jpg" alt="Dulce Bendición" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Flyers &amp; Publicidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Recambios Flyer</h3>
-              <p class="text-xs text-mute line-clamp-2">Pieza publicitaria para lubricantes y repuestos.</p>
+              <p class="project-cat text-sky">Banners</p>
+              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Dulce Bendición</h3>
+              <p class="text-xs text-mute line-clamp-2">Banner publicitario de alto impacto y arte promocional para repostería fina.</p>
             </a>
           </li>
-
-          <!-- 07: OmniMedical -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/logotipos/omnimedical.jpg" alt="OmniMedical" loading="lazy">
+                
+                  <img src="/static/diseno/logotipos/recambios-roport.jpg" alt="Recambios Roport" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Logos &amp; Identidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">OmniMedical</h3>
-              <p class="text-xs text-mute line-clamp-2">Identidad visual y branding para sector salud.</p>
+              <p class="project-cat text-sky">Logotipos</p>
+              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Recambios Roport</h3>
+              <p class="text-xs text-mute line-clamp-2">Identidad corporativa y logotipo comercial para autopartes y lubricantes.</p>
             </a>
           </li>
-
-          <!-- 08: Cliteca -->
-          <li class="project" data-category="diseno" data-gsap="card">
-            <a href="/diseno-grafico" class="project-link group">
-              <div class="thumb bg-surface" data-gsap="media">
-                <img src="/static/diseno/logotipos/cliteca.png" alt="Cliteca" class="object-contain p-6" loading="lazy">
-              </div>
-              <p class="project-cat text-sky">Logos &amp; Identidad</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Cliteca</h3>
-              <p class="text-xs text-mute line-clamp-2">Logotipo y sistema gráfico corporativo.</p>
-            </a>
-          </li>
-
-          <!-- 09: Veningtec -->
-          <li class="project" data-category="diseno" data-gsap="card">
-            <a href="/diseno-grafico" class="project-link group">
-              <div class="thumb bg-surface" data-gsap="media">
-                <img src="/static/diseno/logotipos/veningtec.png" alt="Veningtec" class="object-contain p-6" loading="lazy">
-              </div>
-              <p class="project-cat text-sky">Branding Tecnológico</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Veningtec</h3>
-              <p class="text-xs text-mute line-clamp-2">Diseño de imagotipo y paleta digital.</p>
-            </a>
-          </li>
-
-          <!-- 10: Calzados & Moda -->
+          
           <li class="project" data-category="diseno" data-gsap="card">
             <a href="/diseno-grafico" class="project-link group">
               <div class="thumb" data-gsap="media">
-                <img src="/static/diseno/logotipos/zapateria-banner.jpg" alt="Calzados &amp; Moda" loading="lazy">
+                
+                  <img src="/static/diseno/banners/recambios-01.jpg" alt="Recambios Automotrices" loading="lazy">
+                
               </div>
-              <p class="project-cat text-sky">Publicidad &amp; Banner</p>
-              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Calzados &amp; Moda</h3>
-              <p class="text-xs text-mute line-clamp-2">Banner publicitario y material gráfico comercial.</p>
+              <p class="project-cat text-sky">Banners</p>
+              <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">Recambios Automotrices</h3>
+              <p class="text-xs text-mute line-clamp-2">Banner publicitario y afiche comercial para lubricantes y repuestos.</p>
             </a>
           </li>
+          
         </ul>
       </div>
     </section>
@@ -512,130 +496,143 @@
           </div>
         </div>
 
-        <!-- 2 FILAS DE 5 COLUMNAS (10 PROYECTOS) -->
-        <ul id="project-grid-web" class="project-grid grid gap-4 sm:gap-5 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5" data-reveal
+        <!-- 2 FILAS DE 5 COLUMNAS (10 PROYECTOS ALEATORIOS DINÁMICOS) -->
+        
+        <ul id="project-grid-web" class="project-grid grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" data-reveal
           data-gsap="grid">
           
-          <!-- 01: HommyShop -->
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/demos/banner-hommyshop.jpg" alt="HommyShop" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/fusion.jpg" alt="Fusión con Sazón" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">E-Commerce</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">HommyShop</h3>
-              <p class="text-xs text-mute line-clamp-2">Boutique de moda con catálogo y pedidos a WhatsApp.</p>
+              <p class="project-cat text-cyan">Gastronomía / Catering y eventos</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Fusión con Sazón</h3>
+              <p class="text-xs text-mute line-clamp-2">Sitio web diseñado para presentar la historia culinaria de Fusión con Sazón, su propuesta de comida venezolana, uruguaya e internacional, servicios de catering para eventos, repostería casera, combos y contacto directo por WhatsApp.</p>
             </a>
           </li>
-
-          <!-- 02: Sol Gráficas -->
+          
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/demos/banner-solgraficas.jpg" alt="Sol Gráficas" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/gotravelworld.jpg" alt="Go Travel World" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">Sitios Corporativos</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Sol Gráficas</h3>
-              <p class="text-xs text-mute line-clamp-2">Plataforma comercial y cotizador de servicios gráficos.</p>
+              <p class="project-cat text-cyan">Turismo / Agencia de viajes</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Go Travel World</h3>
+              <p class="text-xs text-mute line-clamp-2">Sitio web orientado a la presentación de paquetes turísticos internacionales, rutas destacadas por Europa y Latinoamérica, gestión de boletos aéreos y canales directos de asesoría y ventas.</p>
             </a>
           </li>
-
-          <!-- 03: Multiservicios CarCross -->
+          
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/demos/banner-carcross.jpg" alt="CarCross" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/recambios.png" alt="Recambios Santander" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">Catálogo Web</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">CarCross Autopartes</h3>
-              <p class="text-xs text-mute line-clamp-2">Catálogo automotriz de repuestos y lubricantes.</p>
-            </a>
-          </li>
-
-          <!-- 04: Barbería & Salón -->
-          <li class="project" data-category="web" data-gsap="card">
-            <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/agenda-barberia.jpg" alt="Barbería &amp; Salón" loading="lazy">
-              </div>
-              <p class="project-cat text-cyan">Aplicaciones Web</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Barbería &amp; Estilo</h3>
-              <p class="text-xs text-mute line-clamp-2">Sistema web de reserva de citas y gestión de turnos.</p>
-            </a>
-          </li>
-
-          <!-- 05: Perfumería Online -->
-          <li class="project" data-category="web" data-gsap="card">
-            <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/perfumeria-web.jpg" alt="Perfumería Online" loading="lazy">
-              </div>
-              <p class="project-cat text-cyan">E-Commerce</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Perfumes &amp; Aromas</h3>
-              <p class="text-xs text-mute line-clamp-2">Tienda virtual de fragancias con carrito interactivo.</p>
-            </a>
-          </li>
-
-          <!-- 06: Tríos Fast Food -->
-          <li class="project" data-category="web" data-gsap="card">
-            <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/fastfood-trios.jpg" alt="Tríos Fast Food" loading="lazy">
-              </div>
-              <p class="project-cat text-cyan">Menú Digital</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Tríos Hamburguesería</h3>
-              <p class="text-xs text-mute line-clamp-2">Menú gastronómico interactivo con pedido por WhatsApp.</p>
-            </a>
-          </li>
-
-          <!-- 07: Recambios Santander -->
-          <li class="project" data-category="web" data-gsap="card">
-            <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/recambios-santander.jpg" alt="Recambios Santander" loading="lazy">
-              </div>
-              <p class="project-cat text-cyan">Catálogo Web</p>
+              <p class="project-cat text-cyan">Web corporativa / Automoción / Servicios digitales</p>
               <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Recambios Santander</h3>
-              <p class="text-xs text-mute line-clamp-2">Portal web de piezas mecánicas y lubricantes Eni.</p>
+              <p class="text-xs text-mute line-clamp-2">Plataforma digital enfocada en el sector automoción para presentar la oferta de recambios multimarca, servicios de taller mecánico, marcas y aliados estratégicos, sedes y ubicaciones, soluciones logísticas y acceso a herramienta externa de consulta de lubricantes.</p>
             </a>
           </li>
-
-          <!-- 08: Boutique Neón -->
+          
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/boutique-neon.png" alt="Boutique Neón" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/magnaviajes.jpg" alt="Magnaviajes" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">E-Commerce</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Boutique Femenina</h3>
-              <p class="text-xs text-mute line-clamp-2">Catálogo de prendas con galería de modelos y tallas.</p>
+              <p class="project-cat text-cyan">Turismo / Agencia de viajes</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Magnaviajes</h3>
+              <p class="text-xs text-mute line-clamp-2">Plataforma web corporativa orientada a la presentación de boletos nacionales e internacionales, circuitos por Europa y Latinoamérica, promociones vigentes y atención personalizada para viajeros.</p>
             </a>
           </li>
-
-          <!-- 09: Konnyx Studio Dark -->
+          
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/studio-dark.jpg" alt="Studio Dark" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/omnimedical.jpg" alt="OmniMedical LLC" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">Sitios Corporativos</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Konnyx Studio Dark</h3>
-              <p class="text-xs text-mute line-clamp-2">Plataforma tecnológica con microinteracciones GSAP 3.</p>
+              <p class="project-cat text-cyan">Salud / Equipamiento médico</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">OmniMedical LLC</h3>
+              <p class="text-xs text-mute line-clamp-2">Plataforma digital B2B diseñada para presentar la oferta de equipamiento médico de alta precisión por especialidades clínicas, servicio técnico de reparación de endoscopios e instrumental quirúrgico, y datos de contacto corporativo.</p>
             </a>
           </li>
-
-          <!-- 10: Pasarela Cashea -->
+          
           <li class="project" data-category="web" data-gsap="card">
             <a href="/desarrollo-web" class="project-link group">
-              <div class="thumb" data-gsap="media">
-                <img src="/static/web/cashea-fintech.jpg" alt="Cashea FinTech" loading="lazy">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/inaica.jpg" alt="Galletas Inaica" loading="lazy">
+                
               </div>
-              <p class="project-cat text-cyan">Plataformas Web</p>
-              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Pasarela Cashea</h3>
-              <p class="text-xs text-mute line-clamp-2">Integración de compras en cuotas sin interés.</p>
+              <p class="project-cat text-cyan">Industria alimentaria / Venta al mayor</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Galletas Inaica</h3>
+              <p class="text-xs text-mute line-clamp-2">Plataforma web institucional para Industrias Alimenticias Italia, C.A. (Galletas Inaica), orientada a presentar su historia desde 1998, su portafolio de galletas en diversas presentaciones, ubicación industrial y canales de ventas al mayor.</p>
             </a>
           </li>
+          
+          <li class="project" data-category="web" data-gsap="card">
+            <a href="/desarrollo-web" class="project-link group">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/viveturismo.jpg" alt="Vive Turismo" loading="lazy">
+                
+              </div>
+              <p class="project-cat text-cyan">Turismo / Agencia de viajes</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Vive Turismo</h3>
+              <p class="text-xs text-mute line-clamp-2">Sitio web diseñado para presentar paquetes turísticos nacionales e internacionales, planes de hotelería todo incluido, excursiones, servicios de ferry, boletos aéreos y orientación sobre requisitos de viaje y visado.</p>
+            </a>
+          </li>
+          
+          <li class="project" data-category="web" data-gsap="card">
+            <a href="/desarrollo-web" class="project-link group">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/damas-lideres.jpg" alt="Damas Líderes" loading="lazy">
+                
+              </div>
+              <p class="project-cat text-cyan">Comunidad / Networking empresarial</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Damas Líderes</h3>
+              <p class="text-xs text-mute line-clamp-2">Sitio web institucional creado para comunicar la filosofía de colaboración empresarial de Damas Líderes, su historia, presencia regional, encuentros corporativos, espacios de formación, bazar y oportunidades de patrocinio.</p>
+            </a>
+          </li>
+          
+          <li class="project" data-category="web" data-gsap="card">
+            <a href="/desarrollo-web" class="project-link group">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/perfoca.png" alt="Perfoca" loading="lazy">
+                
+              </div>
+              <p class="project-cat text-cyan">Web corporativa / Ingeniería y geotecnia</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Perfoca</h3>
+              <p class="text-xs text-mute line-clamp-2">Sitio web institucional desarrollado para presentar los servicios de ingeniería, geotecnia y construcción de Perfoca, junto con su equipo de trabajo, equipamiento técnico, portafolio de proyectos ejecutados y canales de contacto.</p>
+            </a>
+          </li>
+          
+          <li class="project" data-category="web" data-gsap="card">
+            <a href="/desarrollo-web" class="project-link group">
+              <div class="thumb thumb-web" data-gsap="media">
+                
+                  <img src="/static/web/equipo.png" alt="Equipo.com.uy" loading="lazy">
+                
+              </div>
+              <p class="project-cat text-cyan">E-commerce / Catálogo comercial</p>
+              <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">Equipo.com.uy</h3>
+              <p class="text-xs text-mute line-clamp-2">Plataforma digital orientada a la exhibición y comercialización de electrodomésticos y artículos para el hogar, estructurada para facilitar la exploración por categorías, marcas y búsqueda directa de productos.</p>
+            </a>
+          </li>
+          
         </ul>
+        
       </div>
     </section>
 
@@ -735,12 +732,13 @@
     <div
       class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-mute md:flex-row md:px-8">
       <p>© <span id="year">2026</span> Konnyx. Todos los derechos reservados.</p>
-      <ul class="flex gap-6">
+      <ul class="flex items-center gap-6">
         <li><a class="hover:text-paper transition-colors" href="https://www.instagram.com/konnyxweb" target="_blank"
             rel="noopener">Instagram</a></li>
         <li><a class="hover:text-paper transition-colors" href="https://www.tiktok.com/@konnyxweb" target="_blank"
             rel="noopener">TikTok</a></li>
         <li><a class="hover:text-paper transition-colors" href="/#inicio">Volver arriba ↑</a></li>
+        <li><a class="hover:text-paper transition-colors inline-flex items-center gap-1.5 text-sky" href="/admin" title="Panel de Administración"><i class="fa-solid fa-lock text-[10px]"></i> Admin</a></li>
       </ul>
     </div>
   </footer>

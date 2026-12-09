@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Diseño Gráfico — Konnyx</title>
@@ -173,13 +179,6 @@
 
       <!-- Botones de Acción Derecha -->
       <div class="flex items-center gap-3">
-        <button id="nav-selected-btn" onclick="openQuoteDrawer()" type="button"
-                class="relative inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-mute hover:border-sky hover:text-white transition-all"
-                title="Ver diseños seleccionados para cotizar">
-          <i class="fa-regular fa-bookmark text-sky"></i>
-          <span class="hidden sm:inline">Cotizar lista</span>
-          <span id="nav-selected-count" class="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white shadow-sm">0</span>
-        </button>
         <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
@@ -276,7 +275,7 @@
             </button>
           </div>
           <div class="mt-3 flex items-center justify-between text-xs text-mute px-2">
-            <span id="search-results-count">Mostrando 10 trabajos de diseño</span>
+            <span id="search-results-count">Mostrando 7 trabajos de diseño</span>
             <span>Usa <i class="fa-regular fa-bookmark text-sky"></i> para cotizar varios artes a la vez</span>
           </div>
         </div>
@@ -291,13 +290,13 @@
         <div class="flex flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label="Filtrar por categoría">
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
                   data-category="all" aria-pressed="true" onclick="filterCategory('all', this)">
-            Todos (10)
+            Todos (7)
           </button>
           
           
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
-                  data-category="flyers &amp; afiches" aria-pressed="false" onclick="filterCategory('flyers &amp; afiches', this)">
-            Flyers &amp; Afiches
+                  data-category="banners" aria-pressed="false" onclick="filterCategory('banners', this)">
+            Banners
           </button>
           
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
@@ -305,11 +304,6 @@
             Logotipos
           </button>
           
-
-          <button type="button" id="tab-favorites" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
-                  data-category="favorites" aria-pressed="false" onclick="filterCategory('favorites', this)">
-            <i class="fa-solid fa-bookmark text-sky mr-1"></i> Seleccionados (<span id="tab-selected-count">0</span>)
-          </button>
         </div>
 
         <div class="hidden lg:flex items-center gap-3">
@@ -337,66 +331,10 @@
         <div id="grid-diseno" class="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-reveal data-gsap="grid">
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-flyers-afiches-dulce-bendicion"
-                   data-name="dulce bendicion"
-                   data-category="flyers &amp; afiches"
-                   data-specs="diseño profesional para flyers &amp; afiches. archivo de alta resolución listo para entrega/producción."
-                   data-gsap="card">
-            
-            <div>
-              <!-- Miniatura del trabajo -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-flyers-afiches-dulce-bendicion')">
-                
-                  <img src="/static/diseno/flyers-afiches/dulce-bendicion.jpg" alt="Dulce Bendicion" class="thumb-img" loading="lazy">
-                
-
-                <!-- Badge de carpeta/categoría -->
-                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Flyers &amp; Afiches
-                </span>
-
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-flyers-afiches-dulce-bendicion', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
-              </div>
-
-              <!-- Título y descripción -->
-              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-flyers-afiches-dulce-bendicion')">
-                Dulce Bendicion
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Flyers &amp; Afiches. Archivo de alta resolución listo para entrega/producción.
-              </p>
-            </div>
-
-            <!-- Footer de la tarjeta -->
-            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
-              </div>
-              <button type="button"
-                      onclick="openModal('local-dg-flyers-afiches-dulce-bendicion')"
-                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
-                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </article>
-          
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
                    data-id="local-dg-logotipos-maiquetia"
-                   data-name="maiquetia"
+                   data-name="logotipo maiquetía"
                    data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-specs="diseño de imagotipo institucional y manual de identidad visual."
                    data-gsap="card">
             
             <div>
@@ -404,7 +342,7 @@
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
                    onclick="openModal('local-dg-logotipos-maiquetia')">
                 
-                  <img src="/static/diseno/logotipos/maiquetia.jpg" alt="Maiquetia" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/logotipos/maiquetia/maiquetia1.png" alt="Logotipo Maiquetía" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
@@ -412,22 +350,20 @@
                   Logotipos
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-maiquetia', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 5
+                </span>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
                   onclick="openModal('local-dg-logotipos-maiquetia')">
-                Maiquetia
+                Logotipo Maiquetía
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
+                Diseño de imagotipo institucional y manual de identidad visual.
               </p>
             </div>
 
@@ -449,8 +385,8 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-recambios-roport"
-                   data-name="recambios roport"
+                   data-id="local-dg-logotipos-pintucant"
+                   data-name="pintucant"
                    data-category="logotipos"
                    data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
                    data-gsap="card">
@@ -458,9 +394,9 @@
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-recambios-roport')">
+                   onclick="openModal('local-dg-logotipos-pintucant')">
                 
-                  <img src="/static/diseno/logotipos/recambios-roport.jpg" alt="Recambios Roport" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/logotipos/pintucant.png" alt="Pintucant" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
@@ -468,19 +404,13 @@
                   Logotipos
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-recambios-roport', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-recambios-roport')">
-                Recambios Roport
+                  onclick="openModal('local-dg-logotipos-pintucant')">
+                Pintucant
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
                 Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
@@ -497,7 +427,7 @@
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-logotipos-recambios-roport')"
+                      onclick="openModal('local-dg-logotipos-pintucant')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -508,7 +438,7 @@
                    data-id="local-dg-logotipos-trattoria-da-lucy"
                    data-name="trattoria da lucy"
                    data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-specs="identidad visual gastronómica, paleta cromática y manual de marca."
                    data-gsap="card">
             
             <div>
@@ -524,13 +454,7 @@
                   Logotipos
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-trattoria-da-lucy', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
               </div>
 
               <!-- Título y descripción -->
@@ -539,7 +463,7 @@
                 Trattoria Da Lucy
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
+                Identidad visual gastronómica, paleta cromática y manual de marca.
               </p>
             </div>
 
@@ -549,7 +473,7 @@
                 
                   <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
                 
               </div>
               <button type="button"
@@ -561,41 +485,35 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-zapateria-banner"
-                   data-name="zapateria banner"
-                   data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-id="local-dg-banners-recambios-01"
+                   data-name="recambios automotrices"
+                   data-category="banners"
+                   data-specs="banner publicitario y afiche comercial para lubricantes y repuestos."
                    data-gsap="card">
             
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-zapateria-banner')">
+                   onclick="openModal('local-dg-banners-recambios-01')">
                 
-                  <img src="/static/diseno/logotipos/zapateria-banner.jpg" alt="Zapateria Banner" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/banners/recambios-01.jpg" alt="Recambios Automotrices" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
                 <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
+                  Banners
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-zapateria-banner', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-zapateria-banner')">
-                Zapateria Banner
+                  onclick="openModal('local-dg-banners-recambios-01')">
+                Recambios Automotrices
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
+                Banner publicitario y afiche comercial para lubricantes y repuestos.
               </p>
             </div>
 
@@ -603,13 +521,13 @@
             <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
               <div class="flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-logotipos-zapateria-banner')"
+                      onclick="openModal('local-dg-banners-recambios-01')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -617,41 +535,35 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-flyers-afiches-pizza-house-helados"
+                   data-id="local-dg-banners-pizza-house-helados"
                    data-name="pizza house helados"
-                   data-category="flyers &amp; afiches"
-                   data-specs="diseño profesional para flyers &amp; afiches. archivo de alta resolución listo para entrega/producción."
+                   data-category="banners"
+                   data-specs="banner promocional publicitario para lanzamiento de productos gastronómicos."
                    data-gsap="card">
             
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-flyers-afiches-pizza-house-helados')">
+                   onclick="openModal('local-dg-banners-pizza-house-helados')">
                 
-                  <img src="/static/diseno/flyers-afiches/pizza-house-helados.jpg" alt="Pizza House Helados" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/banners/pizza-house-helados.jpg" alt="Pizza House Helados" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
                 <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Flyers &amp; Afiches
+                  Banners
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-flyers-afiches-pizza-house-helados', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-flyers-afiches-pizza-house-helados')">
+                  onclick="openModal('local-dg-banners-pizza-house-helados')">
                 Pizza House Helados
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Flyers &amp; Afiches. Archivo de alta resolución listo para entrega/producción.
+                Banner promocional publicitario para lanzamiento de productos gastronómicos.
               </p>
             </div>
 
@@ -665,7 +577,7 @@
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-flyers-afiches-pizza-house-helados')"
+                      onclick="openModal('local-dg-banners-pizza-house-helados')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -673,209 +585,35 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-cliteca"
-                   data-name="cliteca"
-                   data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-id="local-dg-banners-dulce-bendicion"
+                   data-name="dulce bendición"
+                   data-category="banners"
+                   data-specs="banner publicitario de alto impacto y arte promocional para repostería fina."
                    data-gsap="card">
             
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-cliteca')">
+                   onclick="openModal('local-dg-banners-dulce-bendicion')">
                 
-                  <img src="/static/diseno/logotipos/cliteca.png" alt="Cliteca" class="thumb-img" loading="lazy">
-                
-
-                <!-- Badge de carpeta/categoría -->
-                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
-                </span>
-
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-cliteca', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
-              </div>
-
-              <!-- Título y descripción -->
-              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-cliteca')">
-                Cliteca
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
-              </p>
-            </div>
-
-            <!-- Footer de la tarjeta -->
-            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
-                
-              </div>
-              <button type="button"
-                      onclick="openModal('local-dg-logotipos-cliteca')"
-                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
-                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </article>
-          
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-veningtec"
-                   data-name="veningtec"
-                   data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
-                   data-gsap="card">
-            
-            <div>
-              <!-- Miniatura del trabajo -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-veningtec')">
-                
-                  <img src="/static/diseno/logotipos/veningtec.png" alt="Veningtec" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/banners/dulce-bendicion.jpg" alt="Dulce Bendición" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
                 <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
+                  Banners
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-veningtec', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-veningtec')">
-                Veningtec
+                  onclick="openModal('local-dg-banners-dulce-bendicion')">
+                Dulce Bendición
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
-              </p>
-            </div>
-
-            <!-- Footer de la tarjeta -->
-            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
-                
-              </div>
-              <button type="button"
-                      onclick="openModal('local-dg-logotipos-veningtec')"
-                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
-                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </article>
-          
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-omnimedical"
-                   data-name="omnimedical"
-                   data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
-                   data-gsap="card">
-            
-            <div>
-              <!-- Miniatura del trabajo -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-omnimedical')">
-                
-                  <img src="/static/diseno/logotipos/omnimedical.jpg" alt="Omnimedical" class="thumb-img" loading="lazy">
-                
-
-                <!-- Badge de carpeta/categoría -->
-                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
-                </span>
-
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-logotipos-omnimedical', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
-              </div>
-
-              <!-- Título y descripción -->
-              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-omnimedical')">
-                Omnimedical
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
-              </p>
-            </div>
-
-            <!-- Footer de la tarjeta -->
-            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
-                
-              </div>
-              <button type="button"
-                      onclick="openModal('local-dg-logotipos-omnimedical')"
-                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
-                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </article>
-          
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-flyers-afiches-recambios-01"
-                   data-name="recambios 01"
-                   data-category="flyers &amp; afiches"
-                   data-specs="diseño profesional para flyers &amp; afiches. archivo de alta resolución listo para entrega/producción."
-                   data-gsap="card">
-            
-            <div>
-              <!-- Miniatura del trabajo -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-flyers-afiches-recambios-01')">
-                
-                  <img src="/static/diseno/flyers-afiches/recambios-01.jpg" alt="Recambios 01" class="thumb-img" loading="lazy">
-                
-
-                <!-- Badge de carpeta/categoría -->
-                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Flyers &amp; Afiches
-                </span>
-
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-dg-flyers-afiches-recambios-01', event)"
-                        class="select-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-sky hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar diseño para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
-              </div>
-
-              <!-- Título y descripción -->
-              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-flyers-afiches-recambios-01')">
-                Recambios 01
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Flyers &amp; Afiches. Archivo de alta resolución listo para entrega/producción.
+                Banner publicitario de alto impacto y arte promocional para repostería fina.
               </p>
             </div>
 
@@ -889,7 +627,57 @@
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-flyers-afiches-recambios-01')"
+                      onclick="openModal('local-dg-banners-dulce-bendicion')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-logotipos-recambios-roport"
+                   data-name="recambios roport"
+                   data-category="logotipos"
+                   data-specs="identidad corporativa y logotipo comercial para autopartes y lubricantes."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-logotipos-recambios-roport')">
+                
+                  <img src="/static/diseno/logotipos/recambios-roport.jpg" alt="Recambios Roport" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Logotipos
+                </span>
+
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-logotipos-recambios-roport')">
+                Recambios Roport
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Identidad corporativa y logotipo comercial para autopartes y lubricantes.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-logotipos-recambios-roport')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -932,37 +720,31 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO) -->
+  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - ESTILO BEHANCE) -->
   <!-- ========================================================================= -->
-  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4 transition-all">
-    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-6 md:p-8 shadow-2xl">
+  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-6">
       
       <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/70 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Previsualización -->
-      <div id="modal-image-container" class="relative aspect-[3/4] max-w-sm sm:max-w-md mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 mb-6 flex items-center justify-center">
-        <img id="modal-img" src="" alt="" class="hidden w-full h-full object-contain bg-slate-950">
-        <div id="modal-placeholder" class="text-5xl font-black text-white/90">Aa</div>
-      </div>
-
-      <!-- Datos del proyecto -->
-      <div>
-        <div class="flex items-center gap-2 mb-3">
+      <!-- Cabecera / Datos del proyecto -->
+      <div class="space-y-4 pr-10">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-surface/50 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
         </div>
 
-        <h2 id="modal-title" class="font-display text-2xl md:text-3xl font-bold text-paper mb-3">Nombre del Trabajo</h2>
-        
-        <div class="mt-4 rounded-xl border border-line/60 bg-ink/50 p-4">
+        <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper">Nombre del Trabajo</h2>
+
+        <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
           <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
           <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
         </div>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
           <div>
             <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
             <div id="modal-tools" class="mt-1 flex flex-wrap gap-1.5"></div>
@@ -972,37 +754,23 @@
             <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
           </div>
         </div>
-
-        <!-- Acciones del Modal -->
-        <div class="mt-8 pt-5 border-t border-line flex flex-wrap gap-3">
-          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-             class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
-          </a>
-          <button id="modal-select-btn" onclick="modalToggleSelect()" type="button"
-                  class="btn-ghost flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-regular fa-bookmark"></i> <span id="modal-select-text">Agregar a mi lista</span>
-          </button>
-        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ========================================================================= -->
-  <!-- BARRA FLOTANTE DE COTIZACIÓN MÚLTIPLE -->
-  <!-- ========================================================================= -->
-  <div id="quote-drawer" class="fixed bottom-6 inset-x-4 md:inset-x-auto md:right-8 z-50 hidden transition-all duration-300">
-    <div class="flex items-center justify-between gap-4 rounded-2xl border border-sky/40 bg-surface/95 px-5 py-4 shadow-2xl backdrop-blur-xl md:gap-8">
-      <div>
-        <p class="text-xs font-bold text-sky uppercase tracking-wider">
-          <i class="fa-solid fa-layer-group mr-1.5"></i> <span id="drawer-count">1</span> diseño(s) seleccionado(s)
-        </p>
-        <p class="text-xs text-mute mt-0.5 hidden sm:block">Cotiza todos estos artes en un solo mensaje</p>
+      <!-- Presentación vertical estilo Behance (una imagen debajo de otra) -->
+      <div id="modal-image-container" class="w-full space-y-3">
+        <div id="modal-gallery-stack" class="space-y-3"></div>
+        <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="clearSelectedProjects()" class="text-xs text-mute hover:text-white px-2 py-1">Vaciar</button>
-        <button onclick="sendGroupQuoteWhatsapp()" class="btn-whatsapp py-2 px-4 text-xs font-bold uppercase tracking-wider shadow-lg shadow-wa/30">
-          <i class="fa-brands fa-whatsapp text-sm"></i> Cotizar por WhatsApp
+
+      <!-- Acciones del Modal -->
+      <div class="pt-5 border-t border-line flex flex-wrap gap-3">
+        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
+        </a>
+        <button type="button" onclick="closeModal()"
+                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
+          Cerrar
         </button>
       </div>
     </div>
@@ -1010,7 +778,7 @@
 
   <!-- Datos inyectados desde Flask -->
   <script>
-    window.PROJECTS_DATA = [{"category": "Flyers \u0026 Afiches", "icon": "\u25c6", "id": "local-dg-flyers-afiches-dulce-bendicion", "image_href": "/static/diseno/flyers-afiches/dulce-bendicion.jpg", "image_src": "/static/diseno/flyers-afiches/dulce-bendicion.jpg", "mtime": 1795528471.1513526, "name": "Dulce Bendicion", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Flyers \u0026 Afiches. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia.jpg", "image_src": "/static/diseno/logotipos/maiquetia.jpg", "mtime": 1795471997.3467884, "name": "Maiquetia", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-recambios-roport", "image_href": "/static/diseno/logotipos/recambios-roport.jpg", "image_src": "/static/diseno/logotipos/recambios-roport.jpg", "mtime": 1795469411.8484507, "name": "Recambios Roport", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-trattoria-da-lucy", "image_href": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "image_src": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "mtime": 1795469260.5395536, "name": "Trattoria Da Lucy", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-zapateria-banner", "image_href": "/static/diseno/logotipos/zapateria-banner.jpg", "image_src": "/static/diseno/logotipos/zapateria-banner.jpg", "mtime": 1792287450.0984771, "name": "Zapateria Banner", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Flyers \u0026 Afiches", "icon": "\u25c6", "id": "local-dg-flyers-afiches-pizza-house-helados", "image_href": "/static/diseno/flyers-afiches/pizza-house-helados.jpg", "image_src": "/static/diseno/flyers-afiches/pizza-house-helados.jpg", "mtime": 1790287442.982084, "name": "Pizza House Helados", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Flyers \u0026 Afiches. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-cliteca", "image_href": "/static/diseno/logotipos/cliteca.png", "image_src": "/static/diseno/logotipos/cliteca.png", "mtime": 1787185403.6665883, "name": "Cliteca", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-veningtec", "image_href": "/static/diseno/logotipos/veningtec.png", "image_src": "/static/diseno/logotipos/veningtec.png", "mtime": 1782741227.784604, "name": "Veningtec", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Logotipos", "icon": "Aa", "id": "local-dg-logotipos-omnimedical", "image_href": "/static/diseno/logotipos/omnimedical.jpg", "image_src": "/static/diseno/logotipos/omnimedical.jpg", "mtime": 1780777051.470734, "name": "Omnimedical", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"category": "Flyers \u0026 Afiches", "icon": "\u25c6", "id": "local-dg-flyers-afiches-recambios-01", "image_href": "/static/diseno/flyers-afiches/recambios-01.jpg", "image_src": "/static/diseno/flyers-afiches/recambios-01.jpg", "mtime": 1774873705.7231562, "name": "Recambios 01", "price": "Cotizar", "tech_specs": "Dise\u00f1o profesional para Flyers \u0026 Afiches. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}];
+    window.PROJECTS_DATA = [{"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/maiquetia/maiquetia1.png", "/static/diseno/logotipos/maiquetia/maiquetia2.png", "/static/diseno/logotipos/maiquetia/maiquetia3.png", "/static/diseno/logotipos/maiquetia/maiquetia4.png", "/static/diseno/logotipos/maiquetia/maiquetia5.png"], "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "image_src": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "mtime": 1796775500.7284048, "name": "Logotipo Maiquet\u00eda", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "tech_specs": "Dise\u00f1o de imagotipo institucional y manual de identidad visual.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/pintucant.png"], "icon": "Aa", "id": "local-dg-logotipos-pintucant", "image_href": "/static/diseno/logotipos/pintucant.png", "image_src": "/static/diseno/logotipos/pintucant.png", "mtime": 1795641044.6662571, "name": "Pintucant", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/pintucant.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/trattoria-da-lucy.jpg"], "icon": "Aa", "id": "local-dg-logotipos-trattoria-da-lucy", "image_href": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "image_src": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "mtime": 1795612121.9230702, "name": "Trattoria Da Lucy", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "tech_specs": "Identidad visual gastron\u00f3mica, paleta crom\u00e1tica y manual de marca.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/recambios-01.jpg"], "icon": "\u25c6", "id": "local-dg-banners-recambios-01", "image_href": "/static/diseno/banners/recambios-01.jpg", "image_src": "/static/diseno/banners/recambios-01.jpg", "mtime": 1795612121.8730412, "name": "Recambios Automotrices", "price": "Cotizar", "rel_path": "/static/diseno/banners/recambios-01.jpg", "tech_specs": "Banner publicitario y afiche comercial para lubricantes y repuestos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/pizza-house-helados.jpg"], "icon": "\u25c6", "id": "local-dg-banners-pizza-house-helados", "image_href": "/static/diseno/banners/pizza-house-helados.jpg", "image_src": "/static/diseno/banners/pizza-house-helados.jpg", "mtime": 1795612121.3982165, "name": "Pizza House Helados", "price": "Cotizar", "rel_path": "/static/diseno/banners/pizza-house-helados.jpg", "tech_specs": "Banner promocional publicitario para lanzamiento de productos gastron\u00f3micos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/dulce-bendicion.jpg"], "icon": "\u25c6", "id": "local-dg-banners-dulce-bendicion", "image_href": "/static/diseno/banners/dulce-bendicion.jpg", "image_src": "/static/diseno/banners/dulce-bendicion.jpg", "mtime": 1795612121.0094364, "name": "Dulce Bendici\u00f3n", "price": "Cotizar", "rel_path": "/static/diseno/banners/dulce-bendicion.jpg", "tech_specs": "Banner publicitario de alto impacto y arte promocional para reposter\u00eda fina.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/recambios-roport.jpg"], "icon": "Aa", "id": "local-dg-logotipos-recambios-roport", "image_href": "/static/diseno/logotipos/recambios-roport.jpg", "image_src": "/static/diseno/logotipos/recambios-roport.jpg", "mtime": 1795469411.8484507, "name": "Recambios Roport", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/recambios-roport.jpg", "tech_specs": "Identidad corporativa y logotipo comercial para autopartes y lubricantes.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}];
     window.KONNYX_CONFIG = {"brand_description": "Estudio de dise\u00f1o gr\u00e1fico y desarrollo web. Dise\u00f1amos identidades visuales estrat\u00e9gicas y construimos plataformas web de alto rendimiento y conversi\u00f3n.", "brand_name": "Konnyx", "brand_tagline": "Marcas que se ven y sitios que rinden", "email": "hola@konnyx.com", "instagram": "https://www.instagram.com/konnyxweb", "tiktok": "https://www.tiktok.com/@konnyxweb", "whatsapp_message": "Hola Konnyx, vengo de su sitio web y me gustar\u00eda cotizar un proyecto.", "whatsapp_number": "584241925167"};
   </script>
 
@@ -1020,7 +788,6 @@
   <script src="/js/gsap-animations.js"></script>
 
   <script>
-    var selectedProjectIds = new Set();
     var currentCategory = 'all';
     var currentActiveModalId = null;
 
@@ -1082,14 +849,7 @@
         var category = card.dataset.category || '';
         var specs = card.dataset.specs || '';
 
-        var matchesCategory = false;
-        if (currentCategory === 'all') {
-          matchesCategory = true;
-        } else if (currentCategory === 'favorites') {
-          matchesCategory = selectedProjectIds.has(id);
-        } else {
-          matchesCategory = (category === currentCategory);
-        }
+        var matchesCategory = (currentCategory === 'all') || (category === currentCategory);
 
         var matchesSearch = true;
         if (query) {
@@ -1110,102 +870,13 @@
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     }
 
-    function toggleSelectProject(id, e) {
-      if (e) e.stopPropagation();
-      if (selectedProjectIds.has(id)) {
-        selectedProjectIds.delete(id);
-      } else {
-        selectedProjectIds.add(id);
-      }
-      updateSelectionUI();
-    }
-
-    function updateSelectionUI() {
-      var count = selectedProjectIds.size;
-      var navCount = document.getElementById('nav-selected-count');
-      var tabCount = document.getElementById('tab-selected-count');
-      var drawerCount = document.getElementById('drawer-count');
-
-      if (navCount) navCount.textContent = count;
-      if (tabCount) tabCount.textContent = count;
-      if (drawerCount) drawerCount.textContent = count;
-
-      document.querySelectorAll('.catalog-card').forEach(function (card) {
-        var id = card.dataset.id;
-        var isSelected = selectedProjectIds.has(id);
-        card.classList.toggle('selected', isSelected);
-        var icon = card.querySelector('.select-btn i');
-        if (icon) {
-          if (isSelected) {
-            icon.classList.remove('fa-regular');
-            icon.classList.add('fa-solid', 'text-sky');
-          } else {
-            icon.classList.remove('fa-solid', 'text-sky');
-            icon.classList.add('fa-regular');
-          }
-        }
-      });
-
-      var drawer = document.getElementById('quote-drawer');
-      if (drawer) drawer.classList.toggle('hidden', count === 0);
-
-      if (currentActiveModalId) syncModalSelectButton(currentActiveModalId);
-    }
-
-    function openQuoteDrawer() {
-      if (selectedProjectIds.size > 0) {
-        var favTab = document.getElementById('tab-favorites');
-        if (favTab) filterCategory('favorites', favTab);
-        document.getElementById('catalogo-diseno').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        alert('Aún no has seleccionado ningún diseño. Haz clic en el marcador de los artes que te interesen para cotizarlos juntos.');
-      }
-    }
-
-    function clearSelectedProjects() {
-      selectedProjectIds.clear();
-      updateSelectionUI();
-      if (currentCategory === 'favorites') {
-        var allTab = document.querySelector('[data-category="all"]');
-        if (allTab) filterCategory('all', allTab);
-      }
-    }
-
-    function sendGroupQuoteWhatsapp() {
-      if (selectedProjectIds.size === 0) return;
-      var selectedList = [];
-      selectedProjectIds.forEach(function (id) {
-        var proj = window.PROJECTS_DATA.find(function (p) { return p.id === id; });
-        if (proj) selectedList.push('• ' + proj.name + ' (' + proj.category + ')');
-      });
-
-      var text = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa cotizar los siguientes trabajos de diseño gráfico de su catálogo:\n\n' +
-                 selectedList.join('\n') +
-                 '\n\n¿Podrían darme información de tiempos y costos?';
-
-      function getWhatsAppTargetUrl(msgText) {
-        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        var baseWa = isMobile ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
-        return baseWa + '?phone=' + window.KONNYX_CONFIG.whatsapp_number + '&text=' + encodeURIComponent(msgText);
-      }
-
-      var url = getWhatsAppTargetUrl(text);
-      var a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 200);
-    }
-
     function openModal(id) {
       currentActiveModalId = id;
       var proj = window.PROJECTS_DATA.find(function (p) { return p.id === id; });
       if (!proj) return;
 
       var modal = document.getElementById('projectModal');
-      var img = document.getElementById('modal-img');
+      var stack = document.getElementById('modal-gallery-stack');
       var placeholder = document.getElementById('modal-placeholder');
       var title = document.getElementById('modal-title');
       var category = document.getElementById('modal-category');
@@ -1219,15 +890,25 @@
       if (specs) specs.textContent = proj.tech_specs || 'Especificaciones técnicas a consultar con Konnyx.';
       if (price) price.textContent = proj.price || 'Cotizar';
 
-      if (proj.image_src) {
-        if (img) {
-          img.src = proj.image_src;
-          img.alt = proj.name;
-          img.classList.remove('hidden');
-        }
+      var galleryList = Array.isArray(proj.gallery) && proj.gallery.length
+        ? proj.gallery
+        : (proj.image_src ? [proj.image_src] : []);
+
+      if (stack) stack.innerHTML = '';
+      if (galleryList.length && stack) {
         if (placeholder) placeholder.classList.add('hidden');
+        galleryList.forEach(function (src, idx) {
+          var wrap = document.createElement('div');
+          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950';
+          var elImg = document.createElement('img');
+          elImg.src = src;
+          elImg.alt = (proj.name || 'Diseño') + ' — vista ' + (idx + 1);
+          elImg.className = 'w-full h-auto block object-contain';
+          elImg.loading = idx === 0 ? 'eager' : 'lazy';
+          wrap.appendChild(elImg);
+          stack.appendChild(wrap);
+        });
       } else {
-        if (img) img.classList.add('hidden');
         if (placeholder) {
           placeholder.classList.remove('hidden');
           placeholder.textContent = proj.icon || 'Aa';
@@ -1254,7 +935,6 @@
         waBtn.rel = 'noopener noreferrer';
       }
 
-      syncModalSelectButton(id);
       if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1264,16 +944,6 @@
       var modal = document.getElementById('projectModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
-    }
-
-    function syncModalSelectButton(id) {
-      var selectText = document.getElementById('modal-select-text');
-      var isSelected = selectedProjectIds.has(id);
-      if (selectText) selectText.textContent = isSelected ? 'Quitar de mi lista' : 'Agregar a mi lista';
-    }
-
-    function modalToggleSelect() {
-      if (currentActiveModalId) toggleSelectProject(currentActiveModalId);
     }
 
     document.addEventListener('keydown', function (e) {

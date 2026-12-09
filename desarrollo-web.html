@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Desarrollo Web — Konnyx</title>
@@ -173,13 +179,6 @@
 
       <!-- Botones de Acción Derecha -->
       <div class="flex items-center gap-3">
-        <button id="nav-selected-btn" onclick="openQuoteDrawer()" type="button"
-                class="relative inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-mute hover:border-cyan hover:text-white transition-all"
-                title="Ver sitios seleccionados para cotizar">
-          <i class="fa-regular fa-bookmark text-cyan"></i>
-          <span class="hidden sm:inline">Cotizar lista</span>
-          <span id="nav-selected-count" class="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white shadow-sm">0</span>
-        </button>
         <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
@@ -266,7 +265,7 @@
             <i class="fa-solid fa-magnifying-glass ml-4 text-mute"></i>
             <input type="text" id="catalog-search"
                    oninput="handleSearch(this.value)"
-                   placeholder="Buscar en web: landing, tienda, corporativo, GSAP, Tailwind, Flask, catálogo..."
+                   placeholder="Buscar por proyecto, categoría, e-commerce, ingeniería, automoción, funcionalidades..."
                    class="w-full bg-transparent px-4 py-3 text-sm text-paper placeholder:text-mute/60 focus:outline-none"
                    autocomplete="off">
             <button id="clear-search-btn" onclick="clearSearch()" type="button"
@@ -276,7 +275,7 @@
             </button>
           </div>
           <div class="mt-3 flex items-center justify-between text-xs text-mute px-2">
-            <span id="search-results-count">Mostrando 8 proyectos web</span>
+            <span id="search-results-count">Mostrando 10 proyectos web</span>
             <span>Haz clic en cualquier proyecto para abrir su Ficha Técnica interactiva</span>
           </div>
         </div>
@@ -291,25 +290,50 @@
         <div class="flex flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label="Filtrar por categoría">
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
                   data-category="all" aria-pressed="true" onclick="filterCategory('all', this)">
-            Todos (8)
+            Todos (10)
           </button>
           
           
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
-                  data-category="landing pages" aria-pressed="false" onclick="filterCategory('landing pages', this)">
-            Landing Pages
+                  data-category="comunidad / networking empresarial" aria-pressed="false" onclick="filterCategory('comunidad / networking empresarial', this)">
+            Comunidad / Networking empresarial
           </button>
           
           <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
-                  data-category="sitios web" aria-pressed="false" onclick="filterCategory('sitios web', this)">
-            Sitios Web
+                  data-category="e-commerce / catálogo comercial" aria-pressed="false" onclick="filterCategory('e-commerce / catálogo comercial', this)">
+            E-commerce / Catálogo comercial
           </button>
           
-
-          <button type="button" id="tab-favorites" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
-                  data-category="favorites" aria-pressed="false" onclick="filterCategory('favorites', this)">
-            <i class="fa-solid fa-bookmark text-cyan mr-1"></i> Seleccionados (<span id="tab-selected-count">0</span>)
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="gastronomía / catering y eventos" aria-pressed="false" onclick="filterCategory('gastronomía / catering y eventos', this)">
+            Gastronomía / Catering y eventos
           </button>
+          
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="industria alimentaria / venta al mayor" aria-pressed="false" onclick="filterCategory('industria alimentaria / venta al mayor', this)">
+            Industria alimentaria / Venta al mayor
+          </button>
+          
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="salud / equipamiento médico" aria-pressed="false" onclick="filterCategory('salud / equipamiento médico', this)">
+            Salud / Equipamiento médico
+          </button>
+          
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="turismo / agencia de viajes" aria-pressed="false" onclick="filterCategory('turismo / agencia de viajes', this)">
+            Turismo / Agencia de viajes
+          </button>
+          
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="web corporativa / automoción / servicios digitales" aria-pressed="false" onclick="filterCategory('web corporativa / automoción / servicios digitales', this)">
+            Web corporativa / Automoción / Servicios digitales
+          </button>
+          
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap"
+                  data-category="web corporativa / ingeniería y geotecnia" aria-pressed="false" onclick="filterCategory('web corporativa / ingeniería y geotecnia', this)">
+            Web corporativa / Ingeniería y geotecnia
+          </button>
+          
         </div>
 
         <div class="hidden lg:flex items-center gap-3">
@@ -334,531 +358,681 @@
     <section class="py-16 md:py-24" data-gsap="section">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
         
-        <div id="grid-web" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-gsap="grid">
+        
+        <div id="grid-web" class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3" data-reveal data-gsap="grid">
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-landing-pages-konnyx-pro-platform"
-                   data-name="konnyx pro platform"
-                   data-category="landing pages"
-                   data-specs="landing page interactiva de alto impacto con gsap 3 y scrolltrigger a 60 fps."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-equipo"
+                   data-name="equipo.com.uy"
+                   data-category="e-commerce / catálogo comercial"
+                   data-specs="plataforma digital orientada a la exhibición y comercialización de electrodomésticos y artículos para el hogar, estructurada para facilitar la exploración por categorías, marcas y búsqueda directa de productos."
+                   data-search="equipo.com.uy e-commerce / catálogo comercial e-commerce / catálogo comercial plataforma digital para una empresa dedicada a la comercialización de electrodomésticos y productos para el hogar. plataforma digital orientada a la exhibición y comercialización de electrodomésticos y artículos para el hogar, estructurada para facilitar la exploración por categorías, marcas y búsqueda directa de productos. ecommerce catálogo digital desarrollo web catálogo de productos navegación por categorías organización de productos por marcas buscador secciones de productos destacados secciones de novedades información corporativa manuales y servicio técnico contacto comercial tem mabe general electric"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-landing-pages-konnyx-pro-platform')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-equipo')">
                 
-                  <img src="/static/web/landing-pages/konnyx-pro-platform.svg" alt="Konnyx Pro Platform" class="thumb-img" loading="lazy">
+                  <img src="/static/web/equipo.png" alt="Captura de Equipo.com.uy" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Landing Pages
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  E-commerce / Catálogo comercial
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-landing-pages-konnyx-pro-platform', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-landing-pages-konnyx-pro-platform')">
-                Konnyx Pro Platform
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-equipo')">
+                Equipo.com.uy
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Landing page interactiva de alto impacto con GSAP 3 y ScrollTrigger a 60 FPS.
+                Plataforma digital para una empresa dedicada a la comercialización de electrodomésticos y productos para el hogar.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">ECOMMERCE</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">CATÁLOGO DIGITAL</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">GSAP 3</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-landing-pages-konnyx-pro-platform')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-equipo')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://equipo.com.uy/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-agenda-barberia"
-                   data-name="agenda barberia"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-perfoca"
+                   data-name="perfoca"
+                   data-category="web corporativa / ingeniería y geotecnia"
+                   data-specs="sitio web institucional desarrollado para presentar los servicios de ingeniería, geotecnia y construcción de perfoca, junto con su equipo de trabajo, equipamiento técnico, portafolio de proyectos ejecutados y canales de contacto."
+                   data-search="perfoca web corporativa / ingeniería y geotecnia sitio web corporativo sitio web corporativo para una empresa especializada en servicios de ingeniería, geotecnia, construcción y soluciones técnicas. sitio web institucional desarrollado para presentar los servicios de ingeniería, geotecnia y construcción de perfoca, junto con su equipo de trabajo, equipamiento técnico, portafolio de proyectos ejecutados y canales de contacto. corporativo ingeniería desarrollo web presentación institucional sección nosotros presentación de personal de trabajo equipos y materiales catálogo de servicios portafolio de proyectos ejecutados preguntas frecuentes formulario de contacto estudios geotécnicos estabilización de taludes fundaciones especiales micropilotes pilotes excavados movimientos de tierra análisis de riesgos diseño y cálculo estructural"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-agenda-barberia')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-perfoca')">
                 
-                  <img src="/static/web/agenda-barberia.jpg" alt="Agenda Barberia" class="thumb-img" loading="lazy">
+                  <img src="/static/web/perfoca.png" alt="Captura de Perfoca" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Web corporativa / Ingeniería y geotecnia
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-agenda-barberia', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-agenda-barberia')">
-                Agenda Barberia
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-perfoca')">
+                Perfoca
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Sitio web corporativo para una empresa especializada en servicios de ingeniería, geotecnia, construcción y soluciones técnicas.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">CORPORATIVO</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">INGENIERÍA</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-agenda-barberia')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-perfoca')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://perfoca.com.ve/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-recambios-santander"
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-recambios-santander"
                    data-name="recambios santander"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+                   data-category="web corporativa / automoción / servicios digitales"
+                   data-specs="plataforma digital enfocada en el sector automoción para presentar la oferta de recambios multimarca, servicios de taller mecánico, marcas y aliados estratégicos, sedes y ubicaciones, soluciones logísticas y acceso a herramienta externa de consulta de lubricantes."
+                   data-search="recambios santander web corporativa / automoción / servicios digitales web corporativa y servicios digitales plataforma digital para una empresa especializada en recambios de automoción, distribución de repuestos y servicios mecánicos. plataforma digital enfocada en el sector automoción para presentar la oferta de recambios multimarca, servicios de taller mecánico, marcas y aliados estratégicos, sedes y ubicaciones, soluciones logísticas y acceso a herramienta externa de consulta de lubricantes. automoción web corporativa soluciones digitales presentación corporativa catálogo de servicios venta de recambios multimarca información sobre taller mecánico sección de marcas y aliados estratégicos información de sedes y ubicaciones formulario de contacto herramienta externa de consulta de lubricantes presentación de soluciones logísticas recambios multimarca taller mecánico soluciones logísticas consulta de lubricantes"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-recambios-santander')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-recambios-santander')">
                 
-                  <img src="/static/web/recambios-santander.jpg" alt="Recambios Santander" class="thumb-img" loading="lazy">
+                  <img src="/static/web/recambios.png" alt="Captura de Recambios Santander" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Web corporativa / Automoción / Servicios digitales
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-recambios-santander', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-recambios-santander')">
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-recambios-santander')">
                 Recambios Santander
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Plataforma digital para una empresa especializada en recambios de automoción, distribución de repuestos y servicios mecánicos.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">AUTOMOCIÓN</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">WEB CORPORATIVA</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">SOLUCIONES DIGITALES</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-recambios-santander')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-recambios-santander')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://recambiossantander.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-fastfood-trios"
-                   data-name="fastfood trios"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-gotravelworld"
+                   data-name="go travel world"
+                   data-category="turismo / agencia de viajes"
+                   data-specs="sitio web orientado a la presentación de paquetes turísticos internacionales, rutas destacadas por europa y latinoamérica, gestión de boletos aéreos y canales directos de asesoría y ventas."
+                   data-search="go travel world turismo / agencia de viajes web corporativa y catálogo de paquetes turísticos plataforma digital para agencia de viajes especializada en boletos aéreos nacionales e internacionales y paquetes turísticos globales. sitio web orientado a la presentación de paquetes turísticos internacionales, rutas destacadas por europa y latinoamérica, gestión de boletos aéreos y canales directos de asesoría y ventas. turismo paquetes desarrollo web presentación institucional de agencia de viajes exhibición de paquetes turísticos destinos internacionales y regionales gestión de boletos aéreos nacionales e internacionales información de contacto y ubicación canales de atención comercial perú espectacular lo mejor de brasil buenos aires - bariloche europa monumental escapada europea gran tour europa"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-fastfood-trios')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-gotravelworld')">
                 
-                  <img src="/static/web/fastfood-trios.jpg" alt="Fastfood Trios" class="thumb-img" loading="lazy">
+                  <img src="/static/web/gotravelworld.jpg" alt="Captura de Go Travel World" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Turismo / Agencia de viajes
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-fastfood-trios', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-fastfood-trios')">
-                Fastfood Trios
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-gotravelworld')">
+                Go Travel World
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Plataforma digital para agencia de viajes especializada en boletos aéreos nacionales e internacionales y paquetes turísticos globales.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">TURISMO</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">PAQUETES</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-fastfood-trios')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-gotravelworld')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://gotravelworld.com.ve/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-cashea-fintech"
-                   data-name="cashea fintech"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-damas-lideres"
+                   data-name="damas líderes"
+                   data-category="comunidad / networking empresarial"
+                   data-specs="sitio web institucional creado para comunicar la filosofía de colaboración empresarial de damas líderes, su historia, presencia regional, encuentros corporativos, espacios de formación, bazar y oportunidades de patrocinio."
+                   data-search="damas líderes comunidad / networking empresarial plataforma institucional y de eventos plataforma digital para red de networking enfocada en el empoderamiento de mujeres emprendedoras, empresarias y ejecutivas. sitio web institucional creado para comunicar la filosofía de colaboración empresarial de damas líderes, su historia, presencia regional, encuentros corporativos, espacios de formación, bazar y oportunidades de patrocinio. comunidad eventos desarrollo web presentación institucional y propósito historia y liderazgo de la organización información de eventos y encuentros corporativos espacios de formación y bazar de marcas sección de patrocinio y aliados comerciales canales de contacto y vinculación networking empresarial encuentros corporativos formación y bazar patrocinios (diamante, gold y aliados)"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-cashea-fintech')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-damas-lideres')">
                 
-                  <img src="/static/web/cashea-fintech.jpg" alt="Cashea Fintech" class="thumb-img" loading="lazy">
+                  <img src="/static/web/damas-lideres.jpg" alt="Captura de Damas Líderes" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Comunidad / Networking empresarial
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-cashea-fintech', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-cashea-fintech')">
-                Cashea Fintech
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-damas-lideres')">
+                Damas Líderes
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Plataforma digital para red de networking enfocada en el empoderamiento de mujeres emprendedoras, empresarias y ejecutivas.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">COMUNIDAD</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">EVENTOS</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-cashea-fintech')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-damas-lideres')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://damaslideres.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-studio-dark"
-                   data-name="studio dark"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-omnimedical"
+                   data-name="omnimedical llc"
+                   data-category="salud / equipamiento médico"
+                   data-specs="plataforma digital b2b diseñada para presentar la oferta de equipamiento médico de alta precisión por especialidades clínicas, servicio técnico de reparación de endoscopios e instrumental quirúrgico, y datos de contacto corporativo."
+                   data-search="omnimedical llc salud / equipamiento médico web corporativa y catálogo médico b2b sitio web corporativo para empresa proveedora de tecnología médica avanzada, instrumental quirúrgico y servicio técnico especializado. plataforma digital b2b diseñada para presentar la oferta de equipamiento médico de alta precisión por especialidades clínicas, servicio técnico de reparación de endoscopios e instrumental quirúrgico, y datos de contacto corporativo. salud catálogo b2b desarrollo web presentación corporativa internacional catálogo de equipos médicos por especialidad sección de instrumental quirúrgico servicio técnico y reparación especializada información corporativa y contacto directo urología laparoscopia otorrinolaringología gastroenterología energía electroquirúrgica y láser reparación de endoscopios"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-studio-dark')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-omnimedical')">
                 
-                  <img src="/static/web/studio-dark.jpg" alt="Studio Dark" class="thumb-img" loading="lazy">
+                  <img src="/static/web/omnimedical.jpg" alt="Captura de OmniMedical LLC" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Salud / Equipamiento médico
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-studio-dark', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-studio-dark')">
-                Studio Dark
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-omnimedical')">
+                OmniMedical LLC
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Sitio web corporativo para empresa proveedora de tecnología médica avanzada, instrumental quirúrgico y servicio técnico especializado.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">SALUD</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">CATÁLOGO B2B</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-studio-dark')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-omnimedical')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://omnimedical-la.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-boutique-neon"
-                   data-name="boutique neon"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-viveturismo"
+                   data-name="vive turismo"
+                   data-category="turismo / agencia de viajes"
+                   data-specs="sitio web diseñado para presentar paquetes turísticos nacionales e internacionales, planes de hotelería todo incluido, excursiones, servicios de ferry, boletos aéreos y orientación sobre requisitos de viaje y visado."
+                   data-search="vive turismo turismo / agencia de viajes web corporativa y catálogo de paquetes turísticos plataforma digital para agencia de viajes y operadora turística enfocada en boletos aéreos, paquetes nacionales e internacionales y asesoría de viaje. sitio web diseñado para presentar paquetes turísticos nacionales e internacionales, planes de hotelería todo incluido, excursiones, servicios de ferry, boletos aéreos y orientación sobre requisitos de viaje y visado. turismo operadora desarrollo web venta y asesoría de boletos nacionales e internacionales paquetes turísticos a destinos nacionales planes de hotelería y todo incluido excursiones y servicios de ferry asesoría de viajes y requisitos migratorios canales de atención y soporte comercial margarita canaima mérida los roques"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-boutique-neon')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-viveturismo')">
                 
-                  <img src="/static/web/boutique-neon.png" alt="Boutique Neon" class="thumb-img" loading="lazy">
+                  <img src="/static/web/viveturismo.jpg" alt="Captura de Vive Turismo" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Turismo / Agencia de viajes
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-boutique-neon', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-boutique-neon')">
-                Boutique Neon
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-viveturismo')">
+                Vive Turismo
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Plataforma digital para agencia de viajes y operadora turística enfocada en boletos aéreos, paquetes nacionales e internacionales y asesoría de viaje.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">TURISMO</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">OPERADORA</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-boutique-neon')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-viveturismo')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://viveturismo.com.ve/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-5 overflow-hidden group"
-                   data-id="local-web-sitios-web-perfumeria-web"
-                   data-name="perfumeria web"
-                   data-category="sitios web"
-                   data-specs="plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización seo."
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-magnaviajes"
+                   data-name="magnaviajes"
+                   data-category="turismo / agencia de viajes"
+                   data-specs="plataforma web corporativa orientada a la presentación de boletos nacionales e internacionales, circuitos por europa y latinoamérica, promociones vigentes y atención personalizada para viajeros."
+                   data-search="magnaviajes turismo / agencia de viajes web corporativa y catálogo de tours y boletos sitio web para agencia de viajes especializada en emisión de boletos aéreos, tours internacionales y paquetes turísticos personalizados. plataforma web corporativa orientada a la presentación de boletos nacionales e internacionales, circuitos por europa y latinoamérica, promociones vigentes y atención personalizada para viajeros. turismo tours desarrollo web presentación institucional de agencia de viajes emisión de boletos nacionales e internacionales catálogo de tours y paquetes todo incluido circuitos por europa y latinoamérica sección de promociones vigentes asesoría personalizada y contacto directo perú espectacular lo mejor de brasil buenos aires - bariloche europa monumental escapada europea"
                    data-gsap="card">
             
             <div>
-              <!-- Miniatura del sitio web (Mockup / Preview) -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-web-sitios-web-perfumeria-web')">
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-magnaviajes')">
                 
-                  <img src="/static/web/perfumeria-web.jpg" alt="Perfumeria Web" class="thumb-img" loading="lazy">
+                  <img src="/static/web/magnaviajes.jpg" alt="Captura de Magnaviajes" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                 
 
                 <!-- Badge de categoría -->
-                <span class="absolute top-3 left-3 rounded-full border border-white/20 bg-ink/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
-                  Sitios Web
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Turismo / Agencia de viajes
                 </span>
 
-                <!-- Botón de Bookmark / Selección rápida -->
-                <button type="button"
-                        onclick="toggleSelectProject('local-web-sitios-web-perfumeria-web', event)"
-                        class="select-btn absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/80 text-mute hover:text-cyan hover:scale-110 active:scale-95 transition-all backdrop-blur-md"
-                        title="Guardar proyecto web para cotizar">
-                  <i class="fa-regular fa-bookmark text-xs"></i>
-                </button>
+                
 
-                <!-- Overlay hover con icono de inspección -->
-                <div class="absolute inset-0 bg-ink/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-sm pointer-events-none">
-                  <i class="fa-solid fa-expand text-cyan"></i> Abrir Ficha Técnica
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
                 </div>
               </div>
 
-              <!-- Título y descripción -->
-              <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
-                  onclick="openModal('local-web-sitios-web-perfumeria-web')">
-                Perfumeria Web
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-magnaviajes')">
+                Magnaviajes
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimización SEO.
+                Sitio web para agencia de viajes especializada en emisión de boletos aéreos, tours internacionales y paquetes turísticos personalizados.
               </p>
-            </div>
 
-            <!-- Footer de la tarjeta: Tags de stack tecnológico -->
-            <div class="mt-5 pt-4 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">HTML5</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">TURISMO</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Tailwind CSS</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">TOURS</span>
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">JavaScript</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-cyan">Python/Flask</span>
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
                 
               </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
               <button type="button"
-                      onclick="openModal('local-web-sitios-web-perfumeria-web')"
-                      class="text-xs font-semibold text-cyan hover:underline flex items-center gap-1">
-                Ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                      onclick="openModal('web-magnaviajes')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
               </button>
+              
+              <a href="https://magnaviajes.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
+            </div>
+          </article>
+          
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-inaica"
+                   data-name="galletas inaica"
+                   data-category="industria alimentaria / venta al mayor"
+                   data-specs="plataforma web institucional para industrias alimenticias italia, c.a. (galletas inaica), orientada a presentar su historia desde 1998, su portafolio de galletas en diversas presentaciones, ubicación industrial y canales de ventas al mayor."
+                   data-search="galletas inaica industria alimentaria / venta al mayor web corporativa y catálogo de productos sitio web corporativo para empresa fabricante y distribuidora al mayor de galletas con más de dos décadas de trayectoria. plataforma web institucional para industrias alimenticias italia, c.a. (galletas inaica), orientada a presentar su historia desde 1998, su portafolio de galletas en diversas presentaciones, ubicación industrial y canales de ventas al mayor. alimentos corporativo desarrollo web presentación institucional e historia de la marca catálogo de líneas y presentaciones de galletas información de ventas al mayor ubicación de planta industrial y datos de contacto canales directos de atención comercial maría buona taky takyta"
+                   data-gsap="card">
+            
+            <div>
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-inaica')">
+                
+                  <img src="/static/web/inaica.jpg" alt="Captura de Galletas Inaica" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                
+
+                <!-- Badge de categoría -->
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Industria alimentaria / Venta al mayor
+                </span>
+
+                
+
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
+                </div>
+              </div>
+
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-inaica')">
+                Galletas Inaica
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Sitio web corporativo para empresa fabricante y distribuidora al mayor de galletas con más de dos décadas de trayectoria.
+              </p>
+
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">ALIMENTOS</span>
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">CORPORATIVO</span>
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
+                
+              </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
+              <button type="button"
+                      onclick="openModal('web-inaica')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
+              </button>
+              
+              <a href="https://galleterainaica.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
+            </div>
+          </article>
+          
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/80 p-5 overflow-hidden group hover:border-cyan/50 transition-all duration-300"
+                   data-id="web-fusion-con-sazon"
+                   data-name="fusión con sazón"
+                   data-category="gastronomía / catering y eventos"
+                   data-specs="sitio web diseñado para presentar la historia culinaria de fusión con sazón, su propuesta de comida venezolana, uruguaya e internacional, servicios de catering para eventos, repostería casera, combos y contacto directo por whatsapp."
+                   data-search="fusión con sazón gastronomía / catering y eventos web corporativa y catálogo gastronómico plataforma digital para emprendimiento gastronómico en montevideo especializado en catering, tortas, postres y eventos. sitio web diseñado para presentar la historia culinaria de fusión con sazón, su propuesta de comida venezolana, uruguaya e internacional, servicios de catering para eventos, repostería casera, combos y contacto directo por whatsapp. gastronomía catering desarrollo web presentación de marca e historia gastronómica catálogo de servicios de catering para eventos propuesta de comida venezolana, uruguaya e internacional exhibición de tortas, postres, picadas y combos ubicación y atención directa por whatsapp catering para eventos comida venezolana y uruguaya tortas y postres caseros picadas y combos"
+                   data-gsap="card">
+            
+            <div>
+              <!-- Captura real del sitio web (composición desktop) -->
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 mb-4 cursor-pointer"
+                   onclick="openModal('web-fusion-con-sazon')">
+                
+                  <img src="/static/web/fusion.jpg" alt="Captura de Fusión con Sazón" class="thumb-img w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
+                
+
+                <!-- Badge de categoría -->
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  Gastronomía / Catering y eventos
+                </span>
+
+                
+
+                <!-- Overlay hover -->
+                <div class="absolute inset-0 bg-ink/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-white font-semibold text-xs backdrop-blur-[2px] pointer-events-none">
+                  <i class="fa-solid fa-expand text-cyan"></i> Ver ficha técnica
+                </div>
+              </div>
+
+              <!-- Título y descripción breve -->
+              <h3 class="font-display text-xl font-bold text-paper group-hover:text-cyan transition-colors cursor-pointer"
+                  onclick="openModal('web-fusion-con-sazon')">
+                Fusión con Sazón
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Plataforma digital para emprendimiento gastronómico en Montevideo especializado en catering, tortas, postres y eventos.
+              </p>
+
+              <!-- Etiquetas verificadas -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">GASTRONOMÍA</span>
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">CATERING</span>
+                
+                  <span class="rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-cyan">DESARROLLO WEB</span>
+                
+              </div>
+            </div>
+
+            <!-- Footer de la tarjeta: Acciones -->
+            <div class="mt-5 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-2.5">
+              <button type="button"
+                      onclick="openModal('web-fusion-con-sazon')"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-4 py-2 text-xs font-bold text-white shadow-sm transition">
+                Ver ficha técnica
+              </button>
+              
+              <a href="https://fusionconsazon.uy/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-1 rounded-full border border-line px-3.5 py-2 text-xs font-semibold text-mute hover:text-white hover:border-cyan/50 transition">
+                Visitar sitio web <span aria-hidden="true">↗</span>
+              </a>
+              
             </div>
           </article>
           
         </div>
+        
       </div>
     </section>
 
@@ -894,81 +1068,116 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DESARROLLO WEB) -->
+  <!-- MODAL DE FICHA TÉCNICA INTERACTIVA (DESARROLLO WEB) -->
   <!-- ========================================================================= -->
-  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-4 transition-all">
-    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-6 md:p-8 shadow-2xl">
+  <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-7">
       
       <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/70 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-cyan/50 transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Previsualización / Screenshot del sitio -->
-      <div id="modal-image-container" class="relative aspect-[3/4] max-w-sm sm:max-w-md mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 mb-6 flex items-center justify-center">
-        <img id="modal-img" src="" alt="" class="hidden w-full h-full object-cover">
-        <div id="modal-placeholder" class="text-5xl font-black text-white/90">&lt;/&gt;</div>
-      </div>
-
-      <!-- Datos del proyecto -->
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 text-xs font-semibold text-cyan uppercase tracking-wider">Desarrollo Web</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-surface/50 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+      <!-- A. PORTADA -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2 pr-10">
+          <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 text-[11px] font-semibold text-cyan uppercase tracking-wider">Desarrollo Web</span>
+          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-[11px] text-mute uppercase tracking-wider">Categoría</span>
         </div>
 
-        <h2 id="modal-title" class="font-display text-2xl md:text-3xl font-bold text-paper mb-3">Nombre del Proyecto Web</h2>
-        
-        <!-- Ficha Técnica -->
-        <div class="mt-4 rounded-xl border border-line/60 bg-ink/50 p-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-1.5 flex items-center gap-1.5">
-            <i class="fa-solid fa-code"></i> Ficha Técnica & Arquitectura
-          </h4>
-          <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Detalles técnicos de arquitectura, velocidad y alcance del sitio.</p>
-        </div>
+        <h2 id="modal-title" class="font-display text-2xl sm:text-4xl font-bold text-paper leading-tight">Nombre del Proyecto Web</h2>
+        <p id="modal-short-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl"></p>
 
-        <!-- Métricas y Stack -->
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-mute">
-          <div class="rounded-xl border border-line/40 bg-ink/30 p-3">
-            <span class="block uppercase tracking-wider text-[10px] text-cyan font-semibold">Stack Tecnológico:</span>
-            <div id="modal-tools" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+        <!-- Captura principal de gran tamaño + controles de galería -->
+        <div id="modal-image-container" class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center group">
+          <img id="modal-img" src="" alt="" class="hidden w-full h-full object-cover object-top transition-all duration-300">
+          <div id="modal-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#081022] via-[#0f172a] to-[#0a192f]">
+            <div class="w-14 h-14 rounded-2xl border border-cyan/30 bg-cyan/10 flex items-center justify-center text-cyan text-2xl mb-3">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <p id="modal-placeholder-domain" class="text-sm font-mono text-cyan"></p>
+            <p class="text-xs text-mute mt-1">Espacio listo para mostrar las capturas reales del proyecto.</p>
           </div>
-          <div class="rounded-xl border border-line/40 bg-ink/30 p-3">
-            <span class="block uppercase tracking-wider text-[10px] text-cyan font-semibold">Alcance y Presupuesto:</span>
-            <span id="modal-price" class="text-sm font-bold text-paper mt-1 block">Cotización a medida</span>
-          </div>
+
+          <button id="modal-prev-btn" type="button" onclick="stepGallery(-1)"
+                  class="hidden absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center" aria-label="Imagen anterior">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button id="modal-next-btn" type="button" onclick="stepGallery(1)"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center" aria-label="Siguiente imagen">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
         </div>
 
-        <!-- Acciones del Modal -->
-        <div class="mt-8 pt-5 border-t border-line flex flex-wrap gap-3">
-          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-             class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar sitio como este
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a id="modal-visit-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow transition">
+            Visitar sitio web <span aria-hidden="true">↗</span>
           </a>
-          <button id="modal-select-btn" onclick="modalToggleSelect()" type="button"
-                  class="btn-ghost flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-            <i class="fa-regular fa-bookmark"></i> <span id="modal-select-text">Agregar a mi lista</span>
+          <button type="button" onclick="closeModal()"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-ink/60 hover:border-cyan/50 px-5 py-2.5 text-xs font-semibold text-mute hover:text-white transition">
+            Volver al catálogo
           </button>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ========================================================================= -->
-  <!-- BARRA FLOTANTE DE COTIZACIÓN MÚLTIPLE -->
-  <!-- ========================================================================= -->
-  <div id="quote-drawer" class="fixed bottom-6 inset-x-4 md:inset-x-auto md:right-8 z-50 hidden transition-all duration-300">
-    <div class="flex items-center justify-between gap-4 rounded-2xl border border-cyan/40 bg-surface/95 px-5 py-4 shadow-2xl backdrop-blur-xl md:gap-8">
-      <div>
-        <p class="text-xs font-bold text-cyan uppercase tracking-wider">
-          <i class="fa-solid fa-layer-group mr-1.5"></i> <span id="drawer-count">1</span> proyecto(s) seleccionado(s)
-        </p>
-        <p class="text-xs text-mute mt-0.5 hidden sm:block">Cotiza todos estos sitios web en un solo mensaje</p>
+      <!-- D. GALERÍA VISUAL (cuando existan capturas) -->
+      <div id="modal-gallery-wrap" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+            <i class="fa-regular fa-images"></i> Galería Visual
+          </h4>
+          <span id="modal-gallery-counter" class="text-[11px] text-mute"></span>
+        </div>
+        <div id="modal-gallery-thumbs" class="flex gap-2.5 overflow-x-auto pb-1"></div>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="clearSelectedProjects()" class="text-xs text-mute hover:text-white px-2 py-1">Vaciar</button>
-        <button onclick="sendGroupQuoteWhatsapp()" class="btn-whatsapp py-2 px-4 text-xs font-bold uppercase tracking-wider shadow-lg shadow-wa/30">
-          <i class="fa-brands fa-whatsapp text-sm"></i> Cotizar por WhatsApp
+
+      <!-- B. DESCRIPCIÓN DEL PROYECTO -->
+      <div class="rounded-2xl border border-line/60 bg-ink/50 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-layer-group"></i> Descripción del Proyecto
+        </h4>
+        <p id="modal-specs" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <!-- C. FUNCIONALIDADES + MARCAS / SERVICIOS DESTACADOS -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i> Funcionalidades Visibles
+        </h4>
+        <div id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <div id="modal-highlights-wrap" class="hidden rounded-2xl border border-cyan/20 bg-cyan/5 p-4">
+          <span id="modal-highlights-label" class="block text-[11px] font-bold uppercase tracking-wider text-cyan mb-2"></span>
+          <div id="modal-highlights" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- E. FICHA TÉCNICA -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5">
+          <i class="fa-solid fa-microchip"></i> Ficha Técnica
+        </h4>
+        <div id="modal-tech-sheet" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <!-- F. MI PARTICIPACIÓN -->
+      <div id="modal-participation-wrap" class="hidden rounded-2xl border border-line/60 bg-ink/40 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Mi Participación · Alcance Konnyx
+        </h4>
+        <p id="modal-participation" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <!-- Acciones del Modal -->
+      <div class="pt-5 border-t border-line flex flex-wrap items-center gap-3">
+        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar proyecto como este
+        </a>
+        <button type="button" onclick="closeModal()"
+                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
+          Cerrar
         </button>
       </div>
     </div>
@@ -976,7 +1185,7 @@
 
   <!-- Datos inyectados desde Flask -->
   <script>
-    window.PROJECTS_DATA = [{"category": "Landing Pages", "demo_url": "https://konnyx.com", "icon": "\u003c/\u003e", "id": "local-web-landing-pages-konnyx-pro-platform", "image_href": "/static/web/landing-pages/konnyx-pro-platform.svg", "image_src": "/static/web/landing-pages/konnyx-pro-platform.svg", "mtime": 1795469717.6173217, "name": "Konnyx Pro Platform", "price": "Cotizar a medida", "tech_specs": "Landing page interactiva de alto impacto con GSAP 3 y ScrollTrigger a 60 FPS.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "GSAP 3", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-agenda-barberia", "image_href": "/static/web/agenda-barberia.jpg", "image_src": "/static/web/agenda-barberia.jpg", "mtime": 1792954528.9416819, "name": "Agenda Barberia", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-recambios-santander", "image_href": "/static/web/recambios-santander.jpg", "image_src": "/static/web/recambios-santander.jpg", "mtime": 1789390494.3404665, "name": "Recambios Santander", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-fastfood-trios", "image_href": "/static/web/fastfood-trios.jpg", "image_src": "/static/web/fastfood-trios.jpg", "mtime": 1785512661.9243133, "name": "Fastfood Trios", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-cashea-fintech", "image_href": "/static/web/cashea-fintech.jpg", "image_src": "/static/web/cashea-fintech.jpg", "mtime": 1785456293.982188, "name": "Cashea Fintech", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-studio-dark", "image_href": "/static/web/studio-dark.jpg", "image_src": "/static/web/studio-dark.jpg", "mtime": 1785198639.0951216, "name": "Studio Dark", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-boutique-neon", "image_href": "/static/web/boutique-neon.png", "image_src": "/static/web/boutique-neon.png", "mtime": 1785189009.7055824, "name": "Boutique Neon", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}, {"category": "Sitios Web", "demo_url": null, "icon": "\u003c/\u003e", "id": "local-web-sitios-web-perfumeria-web", "image_href": "/static/web/perfumeria-web.jpg", "image_src": "/static/web/perfumeria-web.jpg", "mtime": 1784648426.7003617, "name": "Perfumeria Web", "price": "Cotizar a medida", "tech_specs": "Plataforma web desarrollada a medida con arquitectura limpia, responsive design, alta velocidad y optimizaci\u00f3n SEO.", "thumb_class": "thumb-2", "tools": ["HTML5", "Tailwind CSS", "JavaScript", "Python/Flask"]}];
+    window.PROJECTS_DATA = [{"category": "E-commerce / Cat\u00e1logo comercial", "demo_url": "https://equipo.com.uy/", "features": ["Cat\u00e1logo de productos", "Navegaci\u00f3n por categor\u00edas", "Organizaci\u00f3n de productos por marcas", "Buscador", "Secciones de productos destacados", "Secciones de novedades", "Informaci\u00f3n corporativa", "Manuales y servicio t\u00e9cnico", "Contacto comercial"], "gallery": ["/static/web/equipo.png"], "highlights": ["TEM", "Mabe", "General Electric"], "highlights_label": "Marcas presentes en el sitio", "icon": "\u003c/\u003e", "id": "web-equipo", "image_src": "/static/web/equipo.png", "name": "Equipo.com.uy", "participation": "Estructuraci\u00f3n del cat\u00e1logo comercial digital, organizaci\u00f3n de productos por categor\u00edas y marcas, secciones de destacados y novedades, m\u00f3dulo de manuales y servicio t\u00e9cnico, y canales de contacto comercial.", "project_type": "E-commerce / Cat\u00e1logo comercial", "short_description": "Plataforma digital para una empresa dedicada a la comercializaci\u00f3n de electrodom\u00e9sticos y productos para el hogar.", "slug": "equipo", "tags": ["ECOMMERCE", "CAT\u00c1LOGO DIGITAL", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Cat\u00e1logo comercial web", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Electrodom\u00e9sticos y hogar", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Buscador interno, Organizaci\u00f3n por marcas (TEM, Mabe, General Electric)", "integraciones": "Manuales y servicio t\u00e9cnico, Contacto comercial", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "E-commerce / Cat\u00e1logo comercial"}, "tech_specs": "Plataforma digital orientada a la exhibici\u00f3n y comercializaci\u00f3n de electrodom\u00e9sticos y art\u00edculos para el hogar, estructurada para facilitar la exploraci\u00f3n por categor\u00edas, marcas y b\u00fasqueda directa de productos.", "tools": ["ECOMMERCE", "CAT\u00c1LOGO DIGITAL", "DESARROLLO WEB"]}, {"category": "Web corporativa / Ingenier\u00eda y geotecnia", "demo_url": "https://perfoca.com.ve/", "features": ["Presentaci\u00f3n institucional", "Secci\u00f3n Nosotros", "Presentaci\u00f3n de personal de trabajo", "Equipos y materiales", "Cat\u00e1logo de servicios", "Portafolio de proyectos ejecutados", "Preguntas frecuentes", "Formulario de contacto"], "gallery": ["/static/web/perfoca.png"], "highlights": ["Estudios geot\u00e9cnicos", "Estabilizaci\u00f3n de taludes", "Fundaciones especiales", "Micropilotes", "Pilotes excavados", "Movimientos de tierra", "An\u00e1lisis de riesgos", "Dise\u00f1o y c\u00e1lculo estructural"], "highlights_label": "Servicios destacados", "icon": "\u003c/\u003e", "id": "web-perfoca", "image_src": "/static/web/perfoca.png", "name": "Perfoca", "participation": "Desarrollo de la presencia institucional digital, organizaci\u00f3n del cat\u00e1logo de servicios geot\u00e9cnicos y estructurales, secciones de personal, equipos y materiales, portafolio de obras y preguntas frecuentes.", "project_type": "Sitio web corporativo", "short_description": "Sitio web corporativo para una empresa especializada en servicios de ingenier\u00eda, geotecnia, construcci\u00f3n y soluciones t\u00e9cnicas.", "slug": "perfoca", "tags": ["CORPORATIVO", "INGENIER\u00cdA", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio institucional modular", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Ingenier\u00eda y geotecnia", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Cat\u00e1logo de servicios, Portafolio de proyectos, Preguntas frecuentes", "integraciones": "Formulario de contacto", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa"}, "tech_specs": "Sitio web institucional desarrollado para presentar los servicios de ingenier\u00eda, geotecnia y construcci\u00f3n de Perfoca, junto con su equipo de trabajo, equipamiento t\u00e9cnico, portafolio de proyectos ejecutados y canales de contacto.", "tools": ["CORPORATIVO", "INGENIER\u00cdA", "DESARROLLO WEB"]}, {"category": "Web corporativa / Automoci\u00f3n / Servicios digitales", "demo_url": "https://recambiossantander.com/", "features": ["Presentaci\u00f3n corporativa", "Cat\u00e1logo de servicios", "Venta de recambios multimarca", "Informaci\u00f3n sobre taller mec\u00e1nico", "Secci\u00f3n de marcas y aliados estrat\u00e9gicos", "Informaci\u00f3n de sedes y ubicaciones", "Formulario de contacto", "Herramienta externa de consulta de lubricantes", "Presentaci\u00f3n de soluciones log\u00edsticas"], "gallery": ["/static/web/recambios.png"], "highlights": ["Recambios multimarca", "Taller mec\u00e1nico", "Soluciones log\u00edsticas", "Consulta de lubricantes"], "highlights_label": "\u00c1reas clave", "icon": "\u003c/\u003e", "id": "web-recambios-santander", "image_src": "/static/web/recambios.png", "name": "Recambios Santander", "participation": "Dise\u00f1o y desarrollo de la plataforma digital corporativa, estructuraci\u00f3n de servicios de taller y recambios multimarca, exhibici\u00f3n de marcas aliadas, sedes, soluciones log\u00edsticas y enlace a consulta externa de lubricantes.", "project_type": "Web corporativa y servicios digitales", "short_description": "Plataforma digital para una empresa especializada en recambios de automoci\u00f3n, distribuci\u00f3n de repuestos y servicios mec\u00e1nicos.", "slug": "recambios-santander", "tags": ["AUTOMOCI\u00d3N", "WEB CORPORATIVA", "SOLUCIONES DIGITALES"], "tech_sheet": {"arquitectura": "Plataforma web corporativa multiservicio", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Automoci\u00f3n y repuestos", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Directorio de sedes y ubicaciones, Secci\u00f3n de marcas y aliados estrat\u00e9gicos", "integraciones": "Herramienta externa de consulta de lubricantes, Formulario de contacto", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa / Servicios digitales"}, "tech_specs": "Plataforma digital enfocada en el sector automoci\u00f3n para presentar la oferta de recambios multimarca, servicios de taller mec\u00e1nico, marcas y aliados estrat\u00e9gicos, sedes y ubicaciones, soluciones log\u00edsticas y acceso a herramienta externa de consulta de lubricantes.", "tools": ["AUTOMOCI\u00d3N", "WEB CORPORATIVA", "SOLUCIONES DIGITALES"]}, {"category": "Turismo / Agencia de viajes", "demo_url": "https://gotravelworld.com.ve/", "features": ["Presentaci\u00f3n institucional de agencia de viajes", "Exhibici\u00f3n de paquetes tur\u00edsticos", "Destinos internacionales y regionales", "Gesti\u00f3n de boletos a\u00e9reos nacionales e internacionales", "Informaci\u00f3n de contacto y ubicaci\u00f3n", "Canales de atenci\u00f3n comercial"], "gallery": ["/static/web/gotravelworld.jpg"], "highlights": ["Per\u00fa Espectacular", "Lo mejor de Brasil", "Buenos Aires - Bariloche", "Europa Monumental", "Escapada Europea", "Gran Tour Europa"], "highlights_label": "Destinos y tours destacados", "icon": "\u003c/\u003e", "id": "web-gotravelworld", "image_src": "/static/web/gotravelworld.jpg", "name": "Go Travel World", "participation": "Dise\u00f1o y estructuraci\u00f3n de la plataforma tur\u00edstica, organizaci\u00f3n de paquetes y destinos internacionales, y disposici\u00f3n de canales directos de contacto y cotizaci\u00f3n.", "project_type": "Web corporativa y cat\u00e1logo de paquetes tur\u00edsticos", "short_description": "Plataforma digital para agencia de viajes especializada en boletos a\u00e9reos nacionales e internacionales y paquetes tur\u00edsticos globales.", "slug": "gotravelworld", "tags": ["TURISMO", "PAQUETES", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web comercial de destinos y paquetes", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Turismo y agencia de viajes", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Cat\u00e1logo de destinos y paquetes tur\u00edsticos", "integraciones": "Canales de contacto comercial y redes sociales", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo tur\u00edstico"}, "tech_specs": "Sitio web orientado a la presentaci\u00f3n de paquetes tur\u00edsticos internacionales, rutas destacadas por Europa y Latinoam\u00e9rica, gesti\u00f3n de boletos a\u00e9reos y canales directos de asesor\u00eda y ventas.", "tools": ["TURISMO", "PAQUETES", "DESARROLLO WEB"]}, {"category": "Comunidad / Networking empresarial", "demo_url": "https://damaslideres.com/", "features": ["Presentaci\u00f3n institucional y prop\u00f3sito", "Historia y liderazgo de la organizaci\u00f3n", "Informaci\u00f3n de eventos y encuentros corporativos", "Espacios de formaci\u00f3n y bazar de marcas", "Secci\u00f3n de patrocinio y aliados comerciales", "Canales de contacto y vinculaci\u00f3n"], "gallery": ["/static/web/damas-lideres.jpg"], "highlights": ["Networking empresarial", "Encuentros corporativos", "Formaci\u00f3n y bazar", "Patrocinios (Diamante, Gold y Aliados)"], "highlights_label": "\u00c1reas visibles", "icon": "\u003c/\u003e", "id": "web-damas-lideres", "image_src": "/static/web/damas-lideres.jpg", "name": "Damas L\u00edderes", "participation": "Desarrollo de la presencia digital de la comunidad, estructuraci\u00f3n de secciones institucionales, difusi\u00f3n de encuentros corporativos y exposici\u00f3n de categor\u00edas de patrocinio.", "project_type": "Plataforma institucional y de eventos", "short_description": "Plataforma digital para red de networking enfocada en el empoderamiento de mujeres emprendedoras, empresarias y ejecutivas.", "slug": "damas-lideres", "tags": ["COMUNIDAD", "EVENTOS", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web institucional modular", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Networking y liderazgo empresarial", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Presentaci\u00f3n de eventos, formaci\u00f3n y niveles de patrocinio", "integraciones": "Canales de contacto y registro de aliados", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web institucional y eventos"}, "tech_specs": "Sitio web institucional creado para comunicar la filosof\u00eda de colaboraci\u00f3n empresarial de Damas L\u00edderes, su historia, presencia regional, encuentros corporativos, espacios de formaci\u00f3n, bazar y oportunidades de patrocinio.", "tools": ["COMUNIDAD", "EVENTOS", "DESARROLLO WEB"]}, {"category": "Salud / Equipamiento m\u00e9dico", "demo_url": "https://omnimedical-la.com/", "features": ["Presentaci\u00f3n corporativa internacional", "Cat\u00e1logo de equipos m\u00e9dicos por especialidad", "Secci\u00f3n de instrumental quir\u00fargico", "Servicio t\u00e9cnico y reparaci\u00f3n especializada", "Informaci\u00f3n corporativa y contacto directo"], "gallery": ["/static/web/omnimedical.jpg"], "highlights": ["Urolog\u00eda", "Laparoscopia", "Otorrinolaringolog\u00eda", "Gastroenterolog\u00eda", "Energ\u00eda electroquir\u00fargica y l\u00e1ser", "Reparaci\u00f3n de endoscopios"], "highlights_label": "Especialidades y l\u00edneas m\u00e9dicas", "icon": "\u003c/\u003e", "id": "web-omnimedical", "image_src": "/static/web/omnimedical.jpg", "name": "OmniMedical LLC", "participation": "Dise\u00f1o y desarrollo del sitio corporativo B2B, organizaci\u00f3n del cat\u00e1logo de equipos por especialidades m\u00e9dicas, secci\u00f3n de servicio t\u00e9cnico especializado y canales de contacto.", "project_type": "Web corporativa y cat\u00e1logo m\u00e9dico B2B", "short_description": "Sitio web corporativo para empresa proveedora de tecnolog\u00eda m\u00e9dica avanzada, instrumental quir\u00fargico y servicio t\u00e9cnico especializado.", "slug": "omnimedical", "tags": ["SALUD", "CAT\u00c1LOGO B2B", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Cat\u00e1logo corporativo por especialidades m\u00e9dicas", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Tecnolog\u00eda y equipamiento m\u00e9dico", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Organizaci\u00f3n por especialidades cl\u00ednicas y servicio t\u00e9cnico", "integraciones": "Contacto corporativo directo", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo B2B"}, "tech_specs": "Plataforma digital B2B dise\u00f1ada para presentar la oferta de equipamiento m\u00e9dico de alta precisi\u00f3n por especialidades cl\u00ednicas, servicio t\u00e9cnico de reparaci\u00f3n de endoscopios e instrumental quir\u00fargico, y datos de contacto corporativo.", "tools": ["SALUD", "CAT\u00c1LOGO B2B", "DESARROLLO WEB"]}, {"category": "Turismo / Agencia de viajes", "demo_url": "https://viveturismo.com.ve/", "features": ["Venta y asesor\u00eda de boletos nacionales e internacionales", "Paquetes tur\u00edsticos a destinos nacionales", "Planes de hoteler\u00eda y todo incluido", "Excursiones y servicios de ferry", "Asesor\u00eda de viajes y requisitos migratorios", "Canales de atenci\u00f3n y soporte comercial"], "gallery": ["/static/web/viveturismo.jpg"], "highlights": ["Margarita", "Canaima", "M\u00e9rida", "Los Roques"], "highlights_label": "Destinos nacionales destacados", "icon": "\u003c/\u003e", "id": "web-viveturismo", "image_src": "/static/web/viveturismo.jpg", "name": "Vive Turismo", "participation": "Dise\u00f1o y desarrollo de la plataforma tur\u00edstica, organizaci\u00f3n de paquetes nacionales e internacionales, planes todo incluido y canales de asesor\u00eda directa.", "project_type": "Web corporativa y cat\u00e1logo de paquetes tur\u00edsticos", "short_description": "Plataforma digital para agencia de viajes y operadora tur\u00edstica enfocada en boletos a\u00e9reos, paquetes nacionales e internacionales y asesor\u00eda de viaje.", "slug": "viveturismo", "tags": ["TURISMO", "OPERADORA", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web comercial de destinos y servicios tur\u00edsticos", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Turismo y agencia de viajes", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Exhibici\u00f3n de paquetes, hoteler\u00eda y asesor\u00eda de viaje", "integraciones": "Canales de atenci\u00f3n comercial y soporte al viajero", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo tur\u00edstico"}, "tech_specs": "Sitio web dise\u00f1ado para presentar paquetes tur\u00edsticos nacionales e internacionales, planes de hoteler\u00eda todo incluido, excursiones, servicios de ferry, boletos a\u00e9reos y orientaci\u00f3n sobre requisitos de viaje y visado.", "tools": ["TURISMO", "OPERADORA", "DESARROLLO WEB"]}, {"category": "Turismo / Agencia de viajes", "demo_url": "https://magnaviajes.com/", "features": ["Presentaci\u00f3n institucional de agencia de viajes", "Emisi\u00f3n de boletos nacionales e internacionales", "Cat\u00e1logo de tours y paquetes todo incluido", "Circuitos por Europa y Latinoam\u00e9rica", "Secci\u00f3n de promociones vigentes", "Asesor\u00eda personalizada y contacto directo"], "gallery": ["/static/web/magnaviajes.jpg"], "highlights": ["Per\u00fa Espectacular", "Lo mejor de Brasil", "Buenos Aires - Bariloche", "Europa Monumental", "Escapada Europea"], "highlights_label": "Tours y paquetes destacados", "icon": "\u003c/\u003e", "id": "web-magnaviajes", "image_src": "/static/web/magnaviajes.jpg", "name": "Magnaviajes", "participation": "Dise\u00f1o y estructuraci\u00f3n del sitio web de la agencia, cat\u00e1logo de circuitos internacionales y nacionales, secci\u00f3n de promociones y canales de contacto directo.", "project_type": "Web corporativa y cat\u00e1logo de tours y boletos", "short_description": "Sitio web para agencia de viajes especializada en emisi\u00f3n de boletos a\u00e9reos, tours internacionales y paquetes tur\u00edsticos personalizados.", "slug": "magnaviajes", "tags": ["TURISMO", "TOURS", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web comercial de tours y boletos", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Turismo y agencia de viajes", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Cat\u00e1logo de tours, circuitos y promociones", "integraciones": "Canales de contacto y asesor\u00eda personalizada", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo tur\u00edstico"}, "tech_specs": "Plataforma web corporativa orientada a la presentaci\u00f3n de boletos nacionales e internacionales, circuitos por Europa y Latinoam\u00e9rica, promociones vigentes y atenci\u00f3n personalizada para viajeros.", "tools": ["TURISMO", "TOURS", "DESARROLLO WEB"]}, {"category": "Industria alimentaria / Venta al mayor", "demo_url": "https://galleterainaica.com/", "features": ["Presentaci\u00f3n institucional e historia de la marca", "Cat\u00e1logo de l\u00edneas y presentaciones de galletas", "Informaci\u00f3n de ventas al mayor", "Ubicaci\u00f3n de planta industrial y datos de contacto", "Canales directos de atenci\u00f3n comercial"], "gallery": ["/static/web/inaica.jpg"], "highlights": ["Mar\u00eda", "Buona", "Taky", "Takyta"], "highlights_label": "L\u00edneas de producto destacadas", "icon": "\u003c/\u003e", "id": "web-inaica", "image_src": "/static/web/inaica.jpg", "name": "Galletas Inaica", "participation": "Dise\u00f1o y desarrollo del sitio corporativo de marca, presentaci\u00f3n de la trayectoria industrial y exhibici\u00f3n estructurada del cat\u00e1logo de galletas y canales de venta al mayor.", "project_type": "Web corporativa y cat\u00e1logo de productos", "short_description": "Sitio web corporativo para empresa fabricante y distribuidora al mayor de galletas con m\u00e1s de dos d\u00e9cadas de trayectoria.", "slug": "inaica", "tags": ["ALIMENTOS", "CORPORATIVO", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web institucional de producto y contacto mayorista", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Industria alimentaria y consumo masivo", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Exhibici\u00f3n de l\u00edneas de producto e historia corporativa", "integraciones": "Canales de ventas y contacto comercial", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo industrial"}, "tech_specs": "Plataforma web institucional para Industrias Alimenticias Italia, C.A. (Galletas Inaica), orientada a presentar su historia desde 1998, su portafolio de galletas en diversas presentaciones, ubicaci\u00f3n industrial y canales de ventas al mayor.", "tools": ["ALIMENTOS", "CORPORATIVO", "DESARROLLO WEB"]}, {"category": "Gastronom\u00eda / Catering y eventos", "demo_url": "https://fusionconsazon.uy/", "features": ["Presentaci\u00f3n de marca e historia gastron\u00f3mica", "Cat\u00e1logo de servicios de catering para eventos", "Propuesta de comida venezolana, uruguaya e internacional", "Exhibici\u00f3n de tortas, postres, picadas y combos", "Ubicaci\u00f3n y atenci\u00f3n directa por WhatsApp"], "gallery": ["/static/web/fusion.jpg"], "highlights": ["Catering para eventos", "Comida venezolana y uruguaya", "Tortas y postres caseros", "Picadas y combos"], "highlights_label": "Especialidades visibles", "icon": "\u003c/\u003e", "id": "web-fusion-con-sazon", "image_src": "/static/web/fusion.jpg", "name": "Fusi\u00f3n con Saz\u00f3n", "participation": "Dise\u00f1o y desarrollo del sitio gastron\u00f3mico, estructuraci\u00f3n de la oferta de catering, tortas y combos, y enlace directo de pedidos y consultas por WhatsApp.", "project_type": "Web corporativa y cat\u00e1logo gastron\u00f3mico", "short_description": "Plataforma digital para emprendimiento gastron\u00f3mico en Montevideo especializado en catering, tortas, postres y eventos.", "slug": "fusion", "tags": ["GASTRONOM\u00cdA", "CATERING", "DESARROLLO WEB"], "tech_sheet": {"arquitectura": "Sitio web comercial enfocado en conversi\u00f3n directa", "backend": "Informaci\u00f3n no publicada", "base_datos": "Informaci\u00f3n no publicada", "categoria": "Gastronom\u00eda, catering y reposter\u00eda", "frontend": "Informaci\u00f3n no publicada", "herramientas": "Cat\u00e1logo de men\u00fas de catering, combos y reposter\u00eda", "integraciones": "Atenci\u00f3n directa por WhatsApp", "optimizacion": "Informaci\u00f3n no publicada", "plataforma": "Informaci\u00f3n no publicada", "responsive": "Adaptado para desktop y m\u00f3vil", "seo_tecnico": "Informaci\u00f3n no publicada", "tipo": "Web corporativa y cat\u00e1logo de servicios"}, "tech_specs": "Sitio web dise\u00f1ado para presentar la historia culinaria de Fusi\u00f3n con Saz\u00f3n, su propuesta de comida venezolana, uruguaya e internacional, servicios de catering para eventos, reposter\u00eda casera, combos y contacto directo por WhatsApp.", "tools": ["GASTRONOM\u00cdA", "CATERING", "DESARROLLO WEB"]}];
     window.KONNYX_CONFIG = {"brand_description": "Estudio de dise\u00f1o gr\u00e1fico y desarrollo web. Dise\u00f1amos identidades visuales estrat\u00e9gicas y construimos plataformas web de alto rendimiento y conversi\u00f3n.", "brand_name": "Konnyx", "brand_tagline": "Marcas que se ven y sitios que rinden", "email": "hola@konnyx.com", "instagram": "https://www.instagram.com/konnyxweb", "tiktok": "https://www.tiktok.com/@konnyxweb", "whatsapp_message": "Hola Konnyx, vengo de su sitio web y me gustar\u00eda cotizar un proyecto.", "whatsapp_number": "584241925167"};
   </script>
 
@@ -986,7 +1195,6 @@
   <script src="/js/gsap-animations.js"></script>
 
   <script>
-    var selectedProjectIds = new Set();
     var currentCategory = 'all';
     var currentActiveModalId = null;
 
@@ -1043,23 +1251,16 @@
       var visibleCount = 0;
 
       cards.forEach(function (card) {
-        var id = card.dataset.id;
         var name = card.dataset.name || '';
         var category = card.dataset.category || '';
         var specs = card.dataset.specs || '';
+        var searchBlob = card.dataset.search || (name + ' ' + category + ' ' + specs);
 
-        var matchesCategory = false;
-        if (currentCategory === 'all') {
-          matchesCategory = true;
-        } else if (currentCategory === 'favorites') {
-          matchesCategory = selectedProjectIds.has(id);
-        } else {
-          matchesCategory = (category === currentCategory);
-        }
+        var matchesCategory = (currentCategory === 'all') || (category === currentCategory);
 
         var matchesSearch = true;
         if (query) {
-          matchesSearch = name.includes(query) || category.includes(query) || specs.includes(query);
+          matchesSearch = searchBlob.includes(query);
         }
 
         var show = matchesCategory && matchesSearch;
@@ -1068,7 +1269,9 @@
       });
 
       var countEl = document.getElementById('search-results-count');
-      if (countEl) countEl.textContent = 'Mostrando ' + visibleCount + ' proyectos web';
+      if (countEl) {
+        countEl.textContent = 'Mostrando ' + visibleCount + (visibleCount === 1 ? ' proyecto web' : ' proyectos web');
+      }
 
       var noResults = document.getElementById('no-results');
       if (noResults) noResults.classList.toggle('hidden', visibleCount > 0);
@@ -1076,93 +1279,65 @@
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     }
 
-    function toggleSelectProject(id, e) {
-      if (e) e.stopPropagation();
-      if (selectedProjectIds.has(id)) {
-        selectedProjectIds.delete(id);
-      } else {
-        selectedProjectIds.add(id);
+    var currentGallery = [];
+    var currentGalleryIdx = 0;
+
+    function renderModalGallery() {
+      var img = document.getElementById('modal-img');
+      var placeholder = document.getElementById('modal-placeholder');
+      var prevBtn = document.getElementById('modal-prev-btn');
+      var nextBtn = document.getElementById('modal-next-btn');
+      var galleryWrap = document.getElementById('modal-gallery-wrap');
+      var thumbs = document.getElementById('modal-gallery-thumbs');
+      var counter = document.getElementById('modal-gallery-counter');
+
+      if (!currentGallery.length) {
+        if (img) img.classList.add('hidden');
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (prevBtn) prevBtn.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+        if (galleryWrap) galleryWrap.classList.add('hidden');
+        return;
       }
-      updateSelectionUI();
-    }
 
-    function updateSelectionUI() {
-      var count = selectedProjectIds.size;
-      var navCount = document.getElementById('nav-selected-count');
-      var tabCount = document.getElementById('tab-selected-count');
-      var drawerCount = document.getElementById('drawer-count');
-
-      if (navCount) navCount.textContent = count;
-      if (tabCount) tabCount.textContent = count;
-      if (drawerCount) drawerCount.textContent = count;
-
-      document.querySelectorAll('.catalog-card').forEach(function (card) {
-        var id = card.dataset.id;
-        var isSelected = selectedProjectIds.has(id);
-        card.classList.toggle('selected', isSelected);
-        var icon = card.querySelector('.select-btn i');
-        if (icon) {
-          if (isSelected) {
-            icon.classList.remove('fa-regular');
-            icon.classList.add('fa-solid', 'text-cyan');
-          } else {
-            icon.classList.remove('fa-solid', 'text-cyan');
-            icon.classList.add('fa-regular');
-          }
-        }
-      });
-
-      var drawer = document.getElementById('quote-drawer');
-      if (drawer) drawer.classList.toggle('hidden', count === 0);
-
-      if (currentActiveModalId) syncModalSelectButton(currentActiveModalId);
-    }
-
-    function openQuoteDrawer() {
-      if (selectedProjectIds.size > 0) {
-        var favTab = document.getElementById('tab-favorites');
-        if (favTab) filterCategory('favorites', favTab);
-        document.getElementById('catalogo-web').scrollIntoView({ behavior: 'smooth' });
-      } else {
-        alert('Aún no has seleccionado ningún proyecto web. Haz clic en el marcador de los sitios que te interesen para cotizarlos juntos.');
+      if (placeholder) placeholder.classList.add('hidden');
+      if (img) {
+        img.src = currentGallery[currentGalleryIdx];
+        img.classList.remove('hidden');
       }
-    }
 
-    function clearSelectedProjects() {
-      selectedProjectIds.clear();
-      updateSelectionUI();
-      if (currentCategory === 'favorites') {
-        var allTab = document.querySelector('[data-category="all"]');
-        if (allTab) filterCategory('all', allTab);
+      var hasMultiple = currentGallery.length > 1;
+      if (prevBtn) prevBtn.classList.toggle('hidden', !hasMultiple);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !hasMultiple);
+
+      if (galleryWrap && thumbs) {
+        galleryWrap.classList.toggle('hidden', !hasMultiple);
+        if (counter) counter.textContent = (currentGalleryIdx + 1) + ' / ' + currentGallery.length;
+        thumbs.innerHTML = '';
+        currentGallery.forEach(function (src, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = function () { setGalleryIndex(idx); };
+          btn.className = 'w-24 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition ' +
+            (idx === currentGalleryIdx ? 'border-cyan shadow-md' : 'border-white/10 opacity-65 hover:opacity-100');
+          var tImg = document.createElement('img');
+          tImg.src = src;
+          tImg.alt = 'Captura ' + (idx + 1);
+          tImg.className = 'w-full h-full object-cover object-top';
+          btn.appendChild(tImg);
+          thumbs.appendChild(btn);
+        });
       }
     }
 
-    function sendGroupQuoteWhatsapp() {
-      if (selectedProjectIds.size === 0) return;
-      var selectedList = [];
-      selectedProjectIds.forEach(function (id) {
-        var proj = window.PROJECTS_DATA.find(function (p) { return p.id === id; });
-        if (proj) selectedList.push('• ' + proj.name + ' (' + proj.category + ')');
-      });
+    function setGalleryIndex(idx) {
+      if (!currentGallery.length) return;
+      currentGalleryIdx = (idx + currentGallery.length) % currentGallery.length;
+      renderModalGallery();
+    }
 
-      var text = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa cotizar los siguientes proyectos web de su catálogo:\n\n' +
-                 selectedList.join('\n') +
-                 '\n\n¿Podrían darme información de tiempos, alcance y presupuesto?';
-
-      function getWhatsAppTargetUrl(msgText) {
-        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        var baseWa = isMobile ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
-        return baseWa + '?phone=' + window.KONNYX_CONFIG.whatsapp_number + '&text=' + encodeURIComponent(msgText);
-      }
-
-      var url = getWhatsAppTargetUrl(text);
-      var a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 200);
+    function stepGallery(delta) {
+      setGalleryIndex(currentGalleryIdx + delta);
     }
 
     function openModal(id) {
@@ -1171,48 +1346,122 @@
       if (!proj) return;
 
       var modal = document.getElementById('projectModal');
-      var img = document.getElementById('modal-img');
-      var placeholder = document.getElementById('modal-placeholder');
       var title = document.getElementById('modal-title');
       var category = document.getElementById('modal-category');
+      var shortDesc = document.getElementById('modal-short-desc');
       var specs = document.getElementById('modal-specs');
-      var tools = document.getElementById('modal-tools');
-      var price = document.getElementById('modal-price');
+      var visitBtn = document.getElementById('modal-visit-btn');
+      var domainEl = document.getElementById('modal-placeholder-domain');
       var waBtn = document.getElementById('modal-whatsapp-btn');
 
-      if (title) title.textContent = proj.name;
-      if (category) category.textContent = proj.category;
-      if (specs) specs.textContent = proj.tech_specs || 'Arquitectura web limpia y componentes modernos diseñados para alto rendimiento.';
-      if (price) price.textContent = proj.price || 'Cotizar a medida';
+      if (title) title.textContent = proj.name || '';
+      if (category) category.textContent = proj.category || '';
+      if (shortDesc) shortDesc.textContent = proj.short_description || '';
+      if (specs) specs.textContent = proj.tech_specs || '';
+      if (domainEl) domainEl.textContent = (proj.demo_url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-      if (proj.image_src) {
-        if (img) {
-          img.src = proj.image_src;
-          img.alt = proj.name;
-          img.classList.remove('hidden');
-        }
-        if (placeholder) placeholder.classList.add('hidden');
-      } else {
-        if (img) img.classList.add('hidden');
-        if (placeholder) {
-          placeholder.classList.remove('hidden');
-          placeholder.textContent = proj.icon || '</>';
+      if (visitBtn) {
+        if (proj.demo_url) {
+          visitBtn.href = proj.demo_url;
+          visitBtn.classList.remove('hidden');
+        } else {
+          visitBtn.classList.add('hidden');
         }
       }
 
-      if (tools) {
-        tools.innerHTML = '';
-        var toolList = proj.tools || ['HTML5', 'Tailwind CSS', 'GSAP', 'JavaScript'];
-        toolList.forEach(function (t) {
-          var span = document.createElement('span');
-          span.className = 'rounded-full border border-line bg-surface/50 px-2.5 py-0.5 text-[11px] text-cyan';
-          span.textContent = t;
-          tools.appendChild(span);
+      var galleryList = Array.isArray(proj.gallery) && proj.gallery.length
+        ? proj.gallery
+        : (proj.image_src ? [proj.image_src] : []);
+      currentGallery = galleryList;
+      currentGalleryIdx = 0;
+      renderModalGallery();
+
+      // C. Funcionalidades
+      var featuresEl = document.getElementById('modal-features');
+      if (featuresEl) {
+        featuresEl.innerHTML = '';
+        (proj.features || []).forEach(function (feat) {
+          var box = document.createElement('div');
+          box.className = 'flex items-center gap-2.5 rounded-xl border border-line/60 bg-ink/40 px-3.5 py-2.5 text-xs text-slate-200';
+          var ic = document.createElement('i');
+          ic.className = 'fa-solid fa-check text-cyan text-[11px] shrink-0';
+          var txt = document.createElement('span');
+          txt.textContent = feat;
+          box.appendChild(ic);
+          box.appendChild(txt);
+          featuresEl.appendChild(box);
         });
       }
 
+      // Highlights (Marcas / Servicios destacados)
+      var hlWrap = document.getElementById('modal-highlights-wrap');
+      var hlLabel = document.getElementById('modal-highlights-label');
+      var hlBox = document.getElementById('modal-highlights');
+      if (hlWrap && hlBox) {
+        var hls = proj.highlights || [];
+        if (hls.length) {
+          if (hlLabel) hlLabel.textContent = proj.highlights_label || 'Destacados';
+          hlBox.innerHTML = '';
+          hls.forEach(function (item) {
+            var sp = document.createElement('span');
+            sp.className = 'rounded-full border border-cyan/30 bg-ink/70 px-3 py-1 text-xs font-medium text-paper';
+            sp.textContent = item;
+            hlBox.appendChild(sp);
+          });
+          hlWrap.classList.remove('hidden');
+        } else {
+          hlWrap.classList.add('hidden');
+        }
+      }
+
+      // E. Ficha Técnica (12 campos)
+      var sheetEl = document.getElementById('modal-tech-sheet');
+      if (sheetEl) {
+        var ts = proj.tech_sheet || {};
+        var fields = [
+          ['Tipo de proyecto', ts.tipo || proj.project_type || 'Información no publicada'],
+          ['Categoría', ts.categoria || proj.category || 'Información no publicada'],
+          ['Plataforma', ts.plataforma || 'Información no publicada'],
+          ['Arquitectura', ts.arquitectura || 'Información no publicada'],
+          ['Frontend', ts.frontend || 'Información no publicada'],
+          ['Backend', ts.backend || 'Información no publicada'],
+          ['Base de datos', ts.base_datos || 'Información no publicada'],
+          ['Integraciones', ts.integraciones || 'Información no publicada'],
+          ['Herramientas', ts.herramientas || 'Información no publicada'],
+          ['Optimización', ts.optimizacion || 'Información no publicada'],
+          ['SEO técnico', ts.seo_tecnico || 'Información no publicada'],
+          ['Responsive', ts.responsive || 'Información no publicada']
+        ];
+        sheetEl.innerHTML = '';
+        fields.forEach(function (pair) {
+          var card = document.createElement('div');
+          card.className = 'rounded-xl border border-line/50 bg-ink/35 p-3';
+          var lbl = document.createElement('span');
+          lbl.className = 'block text-[10px] font-bold uppercase tracking-wider text-cyan mb-1';
+          lbl.textContent = pair[0];
+          var val = document.createElement('span');
+          val.className = pair[1] === 'Información no publicada' ? 'text-mute italic' : 'text-paper font-medium';
+          val.textContent = pair[1];
+          card.appendChild(lbl);
+          card.appendChild(val);
+          sheetEl.appendChild(card);
+        });
+      }
+
+      // F. Mi Participación
+      var partWrap = document.getElementById('modal-participation-wrap');
+      var partEl = document.getElementById('modal-participation');
+      if (partWrap && partEl) {
+        if (proj.participation) {
+          partEl.textContent = proj.participation;
+          partWrap.classList.remove('hidden');
+        } else {
+          partWrap.classList.add('hidden');
+        }
+      }
+
       if (waBtn) {
-        var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el proyecto web "' + proj.name + '" (' + proj.category + ') de su catálogo y quiero cotizarlo.';
+        var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el proyecto web "' + proj.name + '" (' + proj.category + ') de su portafolio y quiero cotizar una solución similar.';
         var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
         var baseWa = isMobile ? 'https://api.whatsapp.com/send' : 'https://web.whatsapp.com/send';
         waBtn.href = baseWa + '?phone=' + window.KONNYX_CONFIG.whatsapp_number + '&text=' + encodeURIComponent(msg);
@@ -1220,7 +1469,6 @@
         waBtn.rel = 'noopener noreferrer';
       }
 
-      syncModalSelectButton(id);
       if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1230,16 +1478,6 @@
       var modal = document.getElementById('projectModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
-    }
-
-    function syncModalSelectButton(id) {
-      var selectText = document.getElementById('modal-select-text');
-      var isSelected = selectedProjectIds.has(id);
-      if (selectText) selectText.textContent = isSelected ? 'Quitar de mi lista' : 'Agregar a mi lista';
-    }
-
-    function modalToggleSelect() {
-      if (currentActiveModalId) toggleSelectProject(currentActiveModalId);
     }
 
     document.addEventListener('keydown', function (e) {

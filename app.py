@@ -710,8 +710,19 @@ def get_local_diseno_projects():
                         })
 
                 for group_key, items in groups.items():
+                    has_sub = any(it.get('sub_folder') for it in items)
                     numbered = [it for it in items if it['num'] is not None]
-                    if numbered:
+                    if has_sub:
+                        # En subcarpeta de proyecto: incluir TODAS las imágenes (numeradas primero en orden, luego el resto)
+                        ordered_items = sorted(
+                            items,
+                            key=lambda it: (
+                                0 if it['num'] is not None else 1,
+                                it['num'] if it['num'] is not None else 999999,
+                                it['file'].name.lower()
+                            )
+                        )
+                    elif numbered:
                         numbered.sort(key=lambda it: (it['num'], it['file'].name.lower()))
                         ordered_items = numbered
                     else:
@@ -750,10 +761,17 @@ def get_local_diseno_projects():
                         os.path.join(entry.path, f"{raw_name}.txt"),
                     ]
                     if sub_folder:
+                        sub_dir = os.path.join(entry.path, sub_folder)
                         txt_candidates.extend([
-                            os.path.join(entry.path, sub_folder, f"{sub_folder}.txt"),
-                            os.path.join(entry.path, sub_folder, "info.txt"),
+                            os.path.join(sub_dir, f"{sub_folder}.txt"),
+                            os.path.join(sub_dir, "info.txt"),
                         ])
+                        try:
+                            for f_sub in sorted(os.listdir(sub_dir)):
+                                if f_sub.lower().endswith('.txt'):
+                                    txt_candidates.append(os.path.join(sub_dir, f_sub))
+                        except OSError:
+                            pass
                     txt_path = next((p for p in txt_candidates if os.path.exists(p)), None)
                     custom_specs = None
                     custom_price = 'Cotizar'
