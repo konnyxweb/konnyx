@@ -1040,6 +1040,17 @@ def catalogo():
     )
 
 
+@app.route('/sobre-mi')
+def sobre_mi():
+    """
+    Página profesional de presentación personal: Sobre mí / Detrás de Konnyx.
+    """
+    return render_template(
+        'sobre-mi.html',
+        config=CONFIG
+    )
+
+
 # ==============================================================================
 # PANEL DE ADMINISTRACIÓN (ADMIN) — SUBIDA DE FOTOS Y GESTIÓN DE CATÁLOGOS
 # ==============================================================================

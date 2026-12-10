@@ -11,6 +11,7 @@
     RewriteRule ^catalogo/?$ catalogo.html [L]
     RewriteRule ^diseno-grafico/?$ diseno-grafico.html [L]
     RewriteRule ^desarrollo-web/?$ desarrollo-web.html [L]
+    RewriteRule ^sobre-mi/?$ sobre-mi.html [L]
 
     # Redirección de la raíz a index.html
     RewriteRule ^$ index.html [L]

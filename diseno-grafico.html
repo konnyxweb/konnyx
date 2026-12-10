@@ -110,6 +110,7 @@
       <!-- Menú Desktop de Primer Nivel -->
       <ul class="hidden items-center gap-6 lg:gap-7 text-sm font-medium text-mute md:flex">
         <li><a class="nav-link hover:text-paper transition-colors" href="/#diseno-grafico">Servicios</a></li>
+        <li><a class="nav-link hover:text-paper transition-colors" href="/sobre-mi">Sobre mí</a></li>
         
         <!-- MEGA MENÚ: DISEÑO & WEB -->
         <li class="relative group" id="nav-catalogos-item">
@@ -194,6 +195,7 @@
     <div id="mobile-menu" class="hidden border-t border-line bg-ink md:hidden">
       <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-base font-medium">
         <li><a class="mobile-link" href="/#diseno-grafico" onclick="setMenu(false)">Servicios</a></li>
+        <li><a class="mobile-link" href="/sobre-mi" onclick="setMenu(false)">Sobre mí</a></li>
         
         <!-- Bloque Diseño & Web móvil -->
         <li class="border-y border-line/60 py-2.5 my-1">
@@ -331,6 +333,60 @@
         <div id="grid-diseno" class="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-reveal data-gsap="grid">
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-logotipos-pintucant"
+                   data-name="pintucant"
+                   data-category="logotipos"
+                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-logotipos-pintucant')">
+                
+                  <img src="/static/diseno/logotipos/pintucant/pintucant1.png" alt="Pintucant" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Logotipos
+                </span>
+
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 4
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-logotipos-pintucant')">
+                Pintucant
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-logotipos-pintucant')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
                    data-id="local-dg-logotipos-maiquetia"
                    data-name="logotipo maiquetía"
                    data-category="logotipos"
@@ -385,57 +441,7 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-pintucant"
-                   data-name="pintucant"
-                   data-category="logotipos"
-                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
-                   data-gsap="card">
-            
-            <div>
-              <!-- Miniatura del trabajo -->
-              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-pintucant')">
-                
-                  <img src="/static/diseno/logotipos/pintucant.png" alt="Pintucant" class="thumb-img" loading="lazy">
-                
-
-                <!-- Badge de carpeta/categoría -->
-                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
-                </span>
-
-                
-              </div>
-
-              <!-- Título y descripción -->
-              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-pintucant')">
-                Pintucant
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
-              </p>
-            </div>
-
-            <!-- Footer de la tarjeta -->
-            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
-              <div class="flex flex-wrap gap-1.5">
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
-                
-              </div>
-              <button type="button"
-                      onclick="openModal('local-dg-logotipos-pintucant')"
-                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
-                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </article>
-          
-          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-trattoria-da-lucy"
+                   data-id="local-dg-logotipos-trattoria"
                    data-name="trattoria da lucy"
                    data-category="logotipos"
                    data-specs="identidad visual gastronómica, paleta cromática y manual de marca."
@@ -444,9 +450,9 @@
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-trattoria-da-lucy')">
+                   onclick="openModal('local-dg-logotipos-trattoria')">
                 
-                  <img src="/static/diseno/logotipos/trattoria-da-lucy.jpg" alt="Trattoria Da Lucy" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/logotipos/trattoria/trattoria1.png" alt="Trattoria Da Lucy" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
@@ -455,11 +461,15 @@
                 </span>
 
                 
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 5
+                </span>
+                
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-trattoria-da-lucy')">
+                  onclick="openModal('local-dg-logotipos-trattoria')">
                 Trattoria Da Lucy
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
@@ -477,7 +487,7 @@
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-logotipos-trattoria-da-lucy')"
+                      onclick="openModal('local-dg-logotipos-trattoria')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -778,7 +788,7 @@
 
   <!-- Datos inyectados desde Flask -->
   <script>
-    window.PROJECTS_DATA = [{"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/maiquetia/maiquetia1.png", "/static/diseno/logotipos/maiquetia/maiquetia2.png", "/static/diseno/logotipos/maiquetia/maiquetia3.png", "/static/diseno/logotipos/maiquetia/maiquetia4.png", "/static/diseno/logotipos/maiquetia/maiquetia5.png"], "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "image_src": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "mtime": 1796775500.7284048, "name": "Logotipo Maiquet\u00eda", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "tech_specs": "Dise\u00f1o de imagotipo institucional y manual de identidad visual.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/pintucant.png"], "icon": "Aa", "id": "local-dg-logotipos-pintucant", "image_href": "/static/diseno/logotipos/pintucant.png", "image_src": "/static/diseno/logotipos/pintucant.png", "mtime": 1795641044.6662571, "name": "Pintucant", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/pintucant.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/trattoria-da-lucy.jpg"], "icon": "Aa", "id": "local-dg-logotipos-trattoria-da-lucy", "image_href": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "image_src": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "mtime": 1795612121.9230702, "name": "Trattoria Da Lucy", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/trattoria-da-lucy.jpg", "tech_specs": "Identidad visual gastron\u00f3mica, paleta crom\u00e1tica y manual de marca.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/recambios-01.jpg"], "icon": "\u25c6", "id": "local-dg-banners-recambios-01", "image_href": "/static/diseno/banners/recambios-01.jpg", "image_src": "/static/diseno/banners/recambios-01.jpg", "mtime": 1795612121.8730412, "name": "Recambios Automotrices", "price": "Cotizar", "rel_path": "/static/diseno/banners/recambios-01.jpg", "tech_specs": "Banner publicitario y afiche comercial para lubricantes y repuestos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/pizza-house-helados.jpg"], "icon": "\u25c6", "id": "local-dg-banners-pizza-house-helados", "image_href": "/static/diseno/banners/pizza-house-helados.jpg", "image_src": "/static/diseno/banners/pizza-house-helados.jpg", "mtime": 1795612121.3982165, "name": "Pizza House Helados", "price": "Cotizar", "rel_path": "/static/diseno/banners/pizza-house-helados.jpg", "tech_specs": "Banner promocional publicitario para lanzamiento de productos gastron\u00f3micos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/dulce-bendicion.jpg"], "icon": "\u25c6", "id": "local-dg-banners-dulce-bendicion", "image_href": "/static/diseno/banners/dulce-bendicion.jpg", "image_src": "/static/diseno/banners/dulce-bendicion.jpg", "mtime": 1795612121.0094364, "name": "Dulce Bendici\u00f3n", "price": "Cotizar", "rel_path": "/static/diseno/banners/dulce-bendicion.jpg", "tech_specs": "Banner publicitario de alto impacto y arte promocional para reposter\u00eda fina.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/recambios-roport.jpg"], "icon": "Aa", "id": "local-dg-logotipos-recambios-roport", "image_href": "/static/diseno/logotipos/recambios-roport.jpg", "image_src": "/static/diseno/logotipos/recambios-roport.jpg", "mtime": 1795469411.8484507, "name": "Recambios Roport", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/recambios-roport.jpg", "tech_specs": "Identidad corporativa y logotipo comercial para autopartes y lubricantes.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}];
+    window.PROJECTS_DATA = [{"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/pintucant/pintucant1.png", "/static/diseno/logotipos/pintucant/pintucant2.jpg", "/static/diseno/logotipos/pintucant/pintucant3.png", "/static/diseno/logotipos/pintucant/pintucant4.png"], "icon": "Aa", "id": "local-dg-logotipos-pintucant", "image_href": "/static/diseno/logotipos/pintucant/pintucant1.png", "image_src": "/static/diseno/logotipos/pintucant/pintucant1.png", "mtime": 1796858619.6865492, "name": "Pintucant", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/pintucant/pintucant1.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/maiquetia/maiquetia1.png", "/static/diseno/logotipos/maiquetia/maiquetia2.png", "/static/diseno/logotipos/maiquetia/maiquetia4.png", "/static/diseno/logotipos/maiquetia/maiquetia5.png", "/static/diseno/logotipos/maiquetia/Variaciones coloridas del logo Maiquet\u00eda.png"], "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "image_src": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "mtime": 1796855836.567114, "name": "Logotipo Maiquet\u00eda", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "tech_specs": "Dise\u00f1o de imagotipo institucional y manual de identidad visual.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/trattoria/trattoria1.png", "/static/diseno/logotipos/trattoria/trattoria2.png", "/static/diseno/logotipos/trattoria/trattoria3.png", "/static/diseno/logotipos/trattoria/trattoria4.png", "/static/diseno/logotipos/trattoria/trattoria5.png"], "icon": "Aa", "id": "local-dg-logotipos-trattoria", "image_href": "/static/diseno/logotipos/trattoria/trattoria1.png", "image_src": "/static/diseno/logotipos/trattoria/trattoria1.png", "mtime": 1796855564.9372523, "name": "Trattoria Da Lucy", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/trattoria/trattoria1.png", "tech_specs": "Identidad visual gastron\u00f3mica, paleta crom\u00e1tica y manual de marca.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/recambios-01.jpg"], "icon": "\u25c6", "id": "local-dg-banners-recambios-01", "image_href": "/static/diseno/banners/recambios-01.jpg", "image_src": "/static/diseno/banners/recambios-01.jpg", "mtime": 1795612121.8730412, "name": "Recambios Automotrices", "price": "Cotizar", "rel_path": "/static/diseno/banners/recambios-01.jpg", "tech_specs": "Banner publicitario y afiche comercial para lubricantes y repuestos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/pizza-house-helados.jpg"], "icon": "\u25c6", "id": "local-dg-banners-pizza-house-helados", "image_href": "/static/diseno/banners/pizza-house-helados.jpg", "image_src": "/static/diseno/banners/pizza-house-helados.jpg", "mtime": 1795612121.3982165, "name": "Pizza House Helados", "price": "Cotizar", "rel_path": "/static/diseno/banners/pizza-house-helados.jpg", "tech_specs": "Banner promocional publicitario para lanzamiento de productos gastron\u00f3micos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/dulce-bendicion.jpg"], "icon": "\u25c6", "id": "local-dg-banners-dulce-bendicion", "image_href": "/static/diseno/banners/dulce-bendicion.jpg", "image_src": "/static/diseno/banners/dulce-bendicion.jpg", "mtime": 1795612121.0094364, "name": "Dulce Bendici\u00f3n", "price": "Cotizar", "rel_path": "/static/diseno/banners/dulce-bendicion.jpg", "tech_specs": "Banner publicitario de alto impacto y arte promocional para reposter\u00eda fina.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/recambios-roport.jpg"], "icon": "Aa", "id": "local-dg-logotipos-recambios-roport", "image_href": "/static/diseno/logotipos/recambios-roport.jpg", "image_src": "/static/diseno/logotipos/recambios-roport.jpg", "mtime": 1795469411.8484507, "name": "Recambios Roport", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/recambios-roport.jpg", "tech_specs": "Identidad corporativa y logotipo comercial para autopartes y lubricantes.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}];
     window.KONNYX_CONFIG = {"brand_description": "Estudio de dise\u00f1o gr\u00e1fico y desarrollo web. Dise\u00f1amos identidades visuales estrat\u00e9gicas y construimos plataformas web de alto rendimiento y conversi\u00f3n.", "brand_name": "Konnyx", "brand_tagline": "Marcas que se ven y sitios que rinden", "email": "hola@konnyx.com", "instagram": "https://www.instagram.com/konnyxweb", "tiktok": "https://www.tiktok.com/@konnyxweb", "whatsapp_message": "Hola Konnyx, vengo de su sitio web y me gustar\u00eda cotizar un proyecto.", "whatsapp_number": "584241925167"};
   </script>
 

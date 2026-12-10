@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobre mí — Konnyx | Diseñador Gráfico, Diseñador Web y Desarrollo Web WordPress</title>
+  <meta name="description"
+    content="Detrás de Konnyx: Técnico Superior Universitario en Informática con más de 15 años de experiencia como diseñador gráfico, diseñador web, desarrollo web WordPress, aplicaciones en Python y Flask e inteligencia artificial aplicada." />
+  <meta name="keywords"
+    content="Diseñador gráfico, Diseñador web, Desarrollo web WordPress, Diseño web, Konnyx, Python Flask, inteligencia artificial aplicada" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="canonical" href="https://konnyx.com/sobre-mi" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <link rel="apple-touch-icon" href="/static/favicon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Sobre mí — Konnyx | Diseño, tecnología e inteligencia creativa" />
+  <meta property="og:description"
+    content="Más de 15 años combinando diseño gráfico, diseño web, WordPress, Python/Flask e inteligencia artificial." />
+  <meta property="og:url" content="https://konnyx.com/sobre-mi" />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) + configuración de marca -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#020617',
+            surface: '#0F172A',
+            line: '#1E293B',
+            paper: '#F8FAFC',
+            mute: '#94A3B8',
+            brand: '#2563EB',
+            sky: '#60A5FA',
+            ice: '#93C5FD',
+            cyan: '#22D3EE',
+            wa: '#25D366'
+          },
+          fontFamily: {
+            display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="bg-ink text-paper font-sans antialiased">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <!-- ============ HEADER UNIFICADO ============ -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Principal">
+      <a href="/#inicio" class="flex items-center gap-2" aria-label="Konnyx, ir al inicio">
+        <img src="/static/logo.png" alt="Konnyx"
+          class="h-8 md:h-9 w-auto object-contain hover:opacity-90 transition-opacity" />
+      </a>
+
+      <!-- Menú Desktop -->
+      <ul class="hidden items-center gap-6 lg:gap-7 text-sm font-medium text-mute md:flex">
+        <li><a class="nav-link hover:text-paper transition-colors" href="/#diseno-grafico">Servicios</a></li>
+        <li><a class="nav-link text-paper font-semibold transition-colors" href="/sobre-mi">Sobre mí</a></li>
+
+        <!-- MEGA MENÚ: DISEÑO & WEB -->
+        <li class="relative group" id="nav-catalogos-item">
+          <button type="button"
+            class="nav-link inline-flex items-center gap-1.5 py-2 hover:text-paper focus:outline-none transition-colors"
+            aria-expanded="false" aria-haspopup="true">
+            <span>Diseño &amp; Web</span>
+            <svg
+              class="h-3.5 w-3.5 text-mute transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+              viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div
+            class="invisible opacity-0 translate-y-2 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto absolute left-1/2 -translate-x-1/2 top-full pt-2 w-80 sm:w-96 transition-all duration-200 ease-out z-50">
+            <div
+              class="rounded-2xl border border-line bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl ring-1 ring-white/10">
+              <div
+                class="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-mute flex items-center justify-between border-b border-line/60">
+                <span>Portafolios &amp; Proyectos</span>
+                <span class="inline-flex items-center gap-1 text-[10px] text-sky font-normal"><span
+                    class="h-1.5 w-1.5 rounded-full bg-sky animate-pulse"></span> En vivo</span>
+              </div>
+
+              <div class="mt-2 grid gap-1.5">
+                <a href="/diseno-grafico"
+                  class="group/sub flex items-start gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-white/[0.04]">
+                  <div
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky/30 bg-sky/10 text-sky transition-colors group-hover/sub:border-sky group-hover/sub:bg-sky/20">
+                    <i class="fa-solid fa-pen-nib text-base"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm font-semibold text-paper group-hover/sub:text-sky transition-colors">Diseño
+                        Gráfico</span>
+                      <span
+                        class="rounded-full bg-sky/10 px-1.5 py-0.5 text-[9px] font-medium text-sky border border-sky/20">Catálogo</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-mute leading-relaxed">
+                      Logotipos, manuales de marca, empaques, tarjetas y flyers.
+                    </p>
+                  </div>
+                </a>
+
+                <a href="/desarrollo-web"
+                  class="group/sub flex items-start gap-3.5 rounded-xl p-2.5 transition-colors hover:bg-white/[0.04]">
+                  <div
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan transition-colors group-hover/sub:border-cyan group-hover/sub:bg-cyan/20">
+                    <i class="fa-solid fa-code text-base"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span
+                        class="text-sm font-semibold text-paper group-hover/sub:text-cyan transition-colors">Desarrollo
+                        Web</span>
+                      <span
+                        class="rounded-full bg-cyan/10 px-1.5 py-0.5 text-[9px] font-medium text-cyan border border-cyan/20">Fichas
+                        Técnicas</span>
+                    </div>
+                    <p class="mt-0.5 text-xs text-mute leading-relaxed">
+                      Landing pages, e-commerce, plataformas web y dashboards.
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <a class="nav-link inline-flex items-center gap-2 text-sky hover:text-white font-semibold transition-colors"
+            href="/catalogo">
+            <span class="h-2 w-2 rounded-full bg-cyan animate-pulse" aria-hidden="true"></span>
+            <span>Crea tu Catálogo Digital</span>
+          </a>
+        </li>
+
+        <li><a class="nav-link hover:text-paper transition-colors" href="/#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <button id="menu-toggle" type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
+          aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path id="icon-open" d="M4 8h16M4 16h16" />
+            <path id="icon-close" d="M6 6l12 12M18 6L6 18" class="hidden" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-base font-medium">
+        <li><a class="mobile-link" href="/#diseno-grafico" onclick="setMenu(false)">Servicios</a></li>
+        <li><a class="mobile-link text-cyan font-semibold" href="/sobre-mi" onclick="setMenu(false)">Sobre mí</a></li>
+        <li class="pt-1 pb-1">
+          <span class="px-3 text-[11px] font-bold uppercase tracking-widest text-mute">Diseño &amp; Web</span>
+          <div class="mt-1 space-y-1 pl-2 border-l-2 border-line ml-3">
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-sky hover:bg-sky/10 transition-colors"
+              href="/diseno-grafico" onclick="setMenu(false)">
+              <i class="fa-solid fa-pen-nib w-4 text-center"></i>
+              <div>
+                <span class="block font-semibold">Diseño Gráfico</span>
+                <span class="text-xs text-mute">Logos, empaques, branding</span>
+              </div>
+            </a>
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-cyan hover:bg-cyan/10 transition-colors"
+              href="/desarrollo-web" onclick="setMenu(false)">
+              <i class="fa-solid fa-code w-4 text-center"></i>
+              <div>
+                <span class="block font-semibold">Desarrollo Web</span>
+                <span class="text-xs text-mute">Sitios web, tiendas y fichas técnicas</span>
+              </div>
+            </a>
+          </div>
+        </li>
+        <li class="my-1.5">
+          <a class="flex items-center justify-between rounded-2xl border border-cyan/30 bg-cyan/10 px-4 py-3 text-sm font-bold text-cyan hover:bg-cyan/20 transition-all shadow-sm"
+            href="/catalogo" onclick="setMenu(false)">
+            <span class="flex items-center gap-2.5">
+              <i class="fa-solid fa-store text-base"></i>
+              <span>Crea tu Catálogo Digital</span>
+            </span>
+            <span class="h-2 w-2 rounded-full bg-cyan animate-pulse"></span>
+          </a>
+        </li>
+        <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
+        <li><a class="btn-primary mt-3 w-full justify-center" href="/#contacto" onclick="setMenu(false)">Hablemos</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ SECCIÓN 1 — HERO / PRESENTACIÓN PRINCIPAL ============ -->
+    <section id="inicio" class="relative isolate overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28 border-b border-line/70"
+      data-gsap="section">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-brand/35 blur-[120px]"
+        aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-20 bottom-10 -z-10 h-80 w-80 rounded-full bg-cyan/25 blur-[120px]"
+        aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-7xl px-5 md:px-8 grid gap-12 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex flex-wrap items-center gap-2.5" data-hero-fade>
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-cyan">
+              <span class="h-2 w-2 rounded-full bg-cyan"></span>
+              Detrás de KONNYX
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-sky/35 bg-sky/10 px-3.5 py-1 text-xs font-semibold text-sky">
+              <i class="fa-solid fa-award text-[11px]"></i> +15 años de trayectoria
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3.5 py-1 text-xs font-medium text-mute">
+              TSU en Informática
+            </span>
+          </div>
+
+          <h1 data-gsap="title"
+            class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.03] tracking-tight text-paper">
+            Diseño, tecnología e <span class="grad-text">inteligencia creativa.</span>
+          </h1>
+
+          <p data-hero-fade class="text-base sm:text-lg leading-relaxed text-slate-300 max-w-2xl">
+            Soy un profesional del diseño gráfico y desarrollo web con más de 15 años de experiencia. Combino
+            creatividad, conocimientos tecnológicos e inteligencia artificial para transformar ideas en soluciones
+            digitales.
+          </p>
+
+          <div data-hero-fade class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="/desarrollo-web" class="btn-pillar btn-cyan">Conoce mi trabajo →</a>
+            <a href="/#contacto" class="btn-ghost">Hablemos de tu proyecto</a>
+          </div>
+        </div>
+
+        <!-- Fotografía profesional real del proyecto -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md rounded-3xl border border-line bg-surface/80 p-3 shadow-2xl">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-ink">
+              <img src="/static/sobre-mi.png" alt="Profesional detrás de Konnyx"
+                class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-cyan">KONNYX.COM</span>
+                  <span class="text-sm font-bold text-white">Diseño Gráfico · Desarrollo Web · IA</span>
+                </div>
+                <span
+                  class="rounded-full border border-cyan/40 bg-ink/85 px-3 py-1 text-[11px] font-bold text-cyan backdrop-blur-md shrink-0">
+                  +15 años
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 2 — QUIÉN SOY ============ -->
+    <section id="quien-soy" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28" data-gsap="section">
+      <div class="grid gap-12 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-7 space-y-5" data-reveal data-gsap="block">
+          <p class="eyebrow text-sky" data-gsap="eyebrow">Quién soy</p>
+          <h2 class="section-title" data-gsap="title">Detrás de cada proyecto hay una visión.</h2>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-300 pt-2">
+            <!--p>
+              Soy un profesional del diseño gráfico y desarrollo web con formación como <strong class="text-white">Técnico Superior Universitario en Informática</strong> y más de 15 años de experiencia transformando ideas en soluciones visuales y digitales.
+            </p-->
+            <p>
+              Mi trayectoria me ha permitido unir dos mundos que considero inseparables: el diseño y la tecnología.
+            </p>
+            <p>
+              A través de herramientas como <strong class="text-white">Adobe Illustrator, Photoshop y
+                WordPress</strong>, he desarrollado proyectos orientados a comunicar, construir marcas y fortalecer la
+              presencia digital de negocios y emprendedores.
+            </p>
+            <p>
+              Con el tiempo he incorporado nuevas tecnologías y herramientas de inteligencia artificial a mi metodología
+              de trabajo, explorando nuevas formas de diseñar, desarrollar aplicaciones y resolver problemas.
+            </p>
+            <p class="text-paper font-medium">
+              Hoy combino experiencia, creatividad y tecnología para crear soluciones digitales con propósito.
+            </p>
+          </div>
+        </div>
+
+        <!-- Posicionamiento profesional: 5 pilares -->
+        <div class="lg:col-span-5 rounded-3xl border border-line bg-surface/75 p-6 sm:p-8 space-y-5" data-reveal>
+          <div class="border-b border-line/70 pb-4">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan">Posicionamiento</span>
+            <p class="mt-2 font-display text-lg font-bold text-paper leading-snug">
+              “Combino creatividad, diseño y tecnología para transformar ideas en experiencias digitales.”
+            </p>
+          </div>
+
+          <ul class="space-y-3 text-xs sm:text-sm">
+            <li class="flex items-start gap-3">
+              <span class="h-6 w-6 rounded-lg bg-sky/15 text-sky flex items-center justify-center shrink-0 mt-0.5"><i
+                  class="fa-solid fa-clock-rotate-left text-[11px]"></i></span>
+              <div><strong class="text-white">Experiencia:</strong> <span class="text-mute">más de 15 años trabajando en
+                  diseño gráfico y desarrollo web.</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="h-6 w-6 rounded-lg bg-cyan/15 text-cyan flex items-center justify-center shrink-0 mt-0.5"><i
+                  class="fa-solid fa-palette text-[11px]"></i></span>
+              <div><strong class="text-white">Creatividad:</strong> <span class="text-mute">capacidad para convertir
+                  ideas en propuestas visuales claras.</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="h-6 w-6 rounded-lg bg-sky/15 text-sky flex items-center justify-center shrink-0 mt-0.5"><i
+                  class="fa-solid fa-microchip text-[11px]"></i></span>
+              <div><strong class="text-white">Tecnología:</strong> <span class="text-mute">conocimientos prácticos de
+                  herramientas web y desarrollo de aplicaciones.</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="h-6 w-6 rounded-lg bg-cyan/15 text-cyan flex items-center justify-center shrink-0 mt-0.5"><i
+                  class="fa-solid fa-sparkles text-[11px]"></i></span>
+              <div><strong class="text-white">Inteligencia artificial:</strong> <span class="text-mute">integrada en
+                  procesos creativos y técnicos.</span></div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="h-6 w-6 rounded-lg bg-sky/15 text-sky flex items-center justify-center shrink-0 mt-0.5"><i
+                  class="fa-solid fa-arrows-rotate text-[11px]"></i></span>
+              <div><strong class="text-white">Adaptabilidad:</strong> <span class="text-mute">aprendizaje continuo para
+                  resolver nuevos desafíos digitales.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 3 — MI UNIVERSO PROFESIONAL (5 ÁREAS) ============ -->
+    <section id="universo" class="border-t border-line bg-surface/25 py-20 md:py-28" data-gsap="section">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-14 max-w-3xl" data-reveal data-gsap="block">
+          <p class="eyebrow text-cyan" data-gsap="eyebrow">Mi universo profesional</p>
+          <h2 class="section-title" data-gsap="title">Cinco áreas conectadas por criterio y propósito.</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-gsap="grid">
+          <!-- 01 Diseño gráfico -->
+          <article
+            class="rounded-3xl border border-line bg-surface/80 p-6 space-y-4 hover:border-sky/50 transition-colors"
+            data-gsap="card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-sky">01 · DISEÑO GRÁFICO</span>
+              <div
+                class="h-10 w-10 rounded-xl bg-sky/10 border border-sky/30 text-sky flex items-center justify-center">
+                <i class="fa-solid fa-pen-nib"></i>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper">Diseño gráfico y comunicación visual</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              Diseño gráfico publicitario, composición visual, edición y tratamiento de imágenes, y comunicación visual
+              pensada para fortalecer marcas y negocios.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag">Illustrator</span>
+              <span class="tag">Photoshop</span>
+              <span class="tag">InDesign (básico)</span>
+            </div>
+          </article>
+
+          <!-- 02 Diseño y desarrollo web -->
+          <article
+            class="rounded-3xl border border-line bg-surface/80 p-6 space-y-4 hover:border-cyan/50 transition-colors"
+            data-gsap="card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-cyan">02 · DISEÑO Y DESARROLLO WEB</span>
+              <div
+                class="h-10 w-10 rounded-xl bg-cyan/10 border border-cyan/30 text-cyan flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper">Sitios corporativos, landing pages y WordPress</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              Más de 15 años trabajando con sitios web en WordPress, diseño de interfaces, estructuración visual y
+              funcional, y adaptación responsive para móviles.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag">WordPress (+15 años)</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Responsive</span>
+            </div>
+          </article>
+
+          <!-- 03 Aplicaciones web Python y Flask -->
+          <article
+            class="rounded-3xl border border-line bg-surface/80 p-6 space-y-4 hover:border-sky/50 transition-colors"
+            data-gsap="card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-sky">03 · APLICACIONES WEB</span>
+              <div
+                class="h-10 w-10 rounded-xl bg-sky/10 border border-sky/30 text-sky flex items-center justify-center">
+                <i class="fa-brands fa-python"></i>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper">Aplicaciones web con Python y Flask</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              Creación de aplicaciones web utilizando Python y Flask mediante desarrollo asistido por IA, aportando
+              dirección, criterio, estructura, diseño, lógica y supervisión.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Asistido por IA</span>
+            </div>
+          </article>
+
+          <!-- 04 Inteligencia artificial aplicada -->
+          <article
+            class="rounded-3xl border border-line bg-surface/80 p-6 space-y-4 hover:border-cyan/50 transition-colors md:col-span-1 lg:col-span-2"
+            data-gsap="card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-cyan">04 · INTELIGENCIA ARTIFICIAL APLICADA</span>
+              <div
+                class="h-10 w-10 rounded-xl bg-cyan/10 border border-cyan/30 text-cyan flex items-center justify-center">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper">IA como aliada creativa y tecnológica</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              Uso práctico de modelos de lenguaje para generación y desarrollo de ideas, asistencia en programación,
+              creación de prototipos, automatización y optimización de procesos, y resolución de problemas técnicos.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag">ChatGPT</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Google Gemini</span>
+            </div>
+          </article>
+
+          <!-- 05 Producción audiovisual -->
+          <article
+            class="rounded-3xl border border-line bg-surface/80 p-6 space-y-4 hover:border-sky/50 transition-colors"
+            data-gsap="card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold tracking-widest text-sky">05 · AUDIOVISUAL</span>
+              <div
+                class="h-10 w-10 rounded-xl bg-sky/10 border border-sky/30 text-sky flex items-center justify-center">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+            </div>
+            <h3 class="font-display text-xl font-bold text-paper">Producción audiovisual digital</h3>
+            <p class="text-xs sm:text-sm text-mute leading-relaxed">
+              Edición básica de video y creación de recursos visuales dinámicos orientados a la comunicación digital de
+              marcas.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag">CapCut (Intermedio)</span>
+              <span class="tag">Contenido digital</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 4 — HERRAMIENTAS QUE UTILIZO ============ -->
+    <section id="herramientas" class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28" data-gsap="section">
+      <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow text-sky">Herramientas que utilizo</p>
+          <h2 class="section-title">Stack organizado por especialidad y nivel de dominio.</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px]">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full border border-cyan/40 bg-cyan/10 px-3 py-1 font-semibold text-cyan">
+            <span class="h-2 w-2 rounded-full bg-cyan"></span> Dominio profesional
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full border border-sky/35 bg-sky/10 px-3 py-1 font-semibold text-sky">
+            <span class="h-2 w-2 rounded-full bg-sky"></span> Uso práctico / aplicado
+          </span>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 font-medium text-mute">
+            <span class="h-2 w-2 rounded-full bg-slate-500"></span> Básico / complementario
+          </span>
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Diseño -->
+        <div class="rounded-2xl border border-line bg-surface/75 p-5 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sky">Diseño</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between rounded-xl border border-cyan/25 bg-ink/50 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-solid fa-bezier-curve text-[#FF9A00]"></i> Adobe Illustrator</span>
+              <span class="text-[10px] font-bold uppercase text-cyan">Profesional</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-cyan/25 bg-ink/50 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-solid fa-image text-[#31A8FF]"></i> Adobe Photoshop</span>
+              <span class="text-[10px] font-bold uppercase text-cyan">Profesional</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-line/70 bg-ink/30 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-medium text-slate-300"><i
+                  class="fa-solid fa-book-open text-[#FF3366]"></i> Adobe InDesign</span>
+              <span class="text-[10px] font-semibold uppercase text-mute">Básico</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desarrollo Web -->
+        <div class="rounded-2xl border border-line bg-surface/75 p-5 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-cyan">Desarrollo Web</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between rounded-xl border border-cyan/25 bg-ink/50 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-brands fa-wordpress text-[#21759B]"></i> WordPress</span>
+              <span class="text-[10px] font-bold uppercase text-cyan">+15 años</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-brands fa-html5 text-[#E34F26]"></i> HTML</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Práctico</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-brands fa-css3-alt text-[#1572B6]"></i> CSS</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Práctico</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desarrollo de Aplicaciones -->
+        <div class="rounded-2xl border border-line bg-surface/75 p-5 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-sky">Desarrollo de Aplicaciones</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-brands fa-python text-[#3776AB]"></i> Python</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Asistido IA</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2.5 font-semibold text-paper"><i
+                  class="fa-solid fa-flask text-cyan"></i> Flask</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Asistido IA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inteligencia Artificial -->
+        <div class="rounded-2xl border border-line bg-surface/75 p-5 space-y-3 sm:col-span-2 lg:col-span-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-cyan">Inteligencia Artificial</h3>
+          <div class="grid gap-2.5 sm:grid-cols-3 text-sm">
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2 font-semibold text-paper"><i
+                  class="fa-solid fa-message text-emerald-400"></i> ChatGPT</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Aplicado</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2 font-semibold text-paper"><i
+                  class="fa-solid fa-sparkles text-amber-400"></i> Claude</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Aplicado</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-sky/25 bg-ink/40 px-3.5 py-2.5">
+              <span class="flex items-center gap-2 font-semibold text-paper"><i class="fa-solid fa-gem text-sky"></i>
+                Google Gemini</span>
+              <span class="text-[10px] font-bold uppercase text-sky">Aplicado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audiovisual -->
+        <div class="rounded-2xl border border-line bg-surface/75 p-5 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-mute">Audiovisual</h3>
+          <div
+            class="flex items-center justify-between rounded-xl border border-line/70 bg-ink/30 px-3.5 py-2.5 text-sm">
+            <span class="flex items-center gap-2.5 font-medium text-slate-300"><i
+                class="fa-solid fa-video text-cyan"></i> CapCut</span>
+            <span class="text-[10px] font-semibold uppercase text-mute">Intermedio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 5 — MI FORMA DE TRABAJAR CON IA ============ -->
+    <section class="border-y border-line bg-surface/30 py-20 md:py-28" data-gsap="section">
+      <div class="mx-auto max-w-5xl px-5 md:px-8 space-y-8">
+        <div class="space-y-4">
+          <p class="eyebrow text-cyan">Metodología</p>
+          <h2 class="section-title">La experiencia humana, potenciada por la inteligencia artificial.</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Integro ChatGPT, Claude y Google Gemini como herramientas de apoyo para desarrollar ideas, explorar
+            posibilidades, resolver problemas técnicos, crear prototipos, optimizar procesos y construir aplicaciones
+            web en Python y Flask bajo mi dirección, criterio visual, lógica y supervisión constante.
+          </p>
+        </div>
+
+        <blockquote
+          class="rounded-3xl border border-cyan/35 bg-gradient-to-br from-brand/15 via-surface to-cyan/10 p-6 sm:p-8 shadow-xl">
+          <p class="font-display text-lg sm:text-2xl font-bold text-paper leading-snug">
+            “La inteligencia artificial no sustituye mi experiencia ni mi criterio profesional. Es una herramienta que
+            amplía mis posibilidades, acelera procesos y me permite abordar nuevos desafíos.”
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 6 — EXPERIENCIA Y EVOLUCIÓN ============ -->
+    <section id="evolucion" class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28" data-gsap="section">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow text-sky">Experiencia y evolución</p>
+        <h2 class="section-title">Un recorrido construido etapa a etapa.</h2>
+      </div>
+
+      <ol class="relative border-l border-line ml-3 space-y-8">
+        <li class="pl-7 relative">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-sky ring-4 ring-ink"></span>
+          <h3 class="text-base sm:text-lg font-bold text-paper">Formación en Informática</h3>
+          <p class="mt-1 text-xs sm:text-sm text-mute">Base técnica formal como Técnico Superior Universitario (TSU) en
+            Informática.</p>
+        </li>
+        <li class="pl-7 relative">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-sky ring-4 ring-ink"></span>
+          <h3 class="text-base sm:text-lg font-bold text-paper">Inicio y desarrollo de mi trayectoria en diseño gráfico
+          </h3>
+          <p class="mt-1 text-xs sm:text-sm text-mute">Dominio de diseño publicitario, composición visual, Illustrator y
+            Photoshop para marcas y negocios.</p>
+        </li>
+        <li class="pl-7 relative">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-cyan ring-4 ring-ink"></span>
+          <h3 class="text-base sm:text-lg font-bold text-paper">Consolidación en diseño y desarrollo web</h3>
+          <p class="mt-1 text-xs sm:text-sm text-mute">Más de 15 años creando sitios corporativos, landing pages y
+            soluciones web con WordPress, HTML y CSS.</p>
+        </li>
+        <li class="pl-7 relative">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-cyan ring-4 ring-ink"></span>
+          <h3 class="text-base sm:text-lg font-bold text-paper">Incorporación de nuevas herramientas y tecnologías</h3>
+          <p class="mt-1 text-xs sm:text-sm text-mute">Exploración práctica de Python, Flask, edición audiovisual y
+            flujos digitales modernos.</p>
+        </li>
+        <li class="pl-7 relative">
+          <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full bg-brand ring-4 ring-ink"></span>
+          <h3 class="text-base sm:text-lg font-bold text-paper">Integración de inteligencia artificial en diseño y
+            desarrollo</h3>
+          <p class="mt-1 text-xs sm:text-sm text-mute">Trabajo colaborativo con ChatGPT, Claude y Google Gemini para
+            potenciar la creación de soluciones digitales.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SECCIÓN 7 — FILOSOFÍA PROFESIONAL ============ -->
+    <section class="border-t border-line bg-surface/25 py-20 md:py-28" data-gsap="section">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-12 max-w-3xl">
+          <p class="eyebrow text-cyan">Filosofía profesional</p>
+          <h2 class="section-title">No se trata solamente de diseñar. Se trata de encontrar soluciones.</h2>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-line bg-surface/80 p-5 space-y-2">
+            <span class="text-xs font-bold text-sky">01</span>
+            <h3 class="text-base font-bold text-paper">Creatividad con propósito</h3>
+            <p class="text-xs text-mute leading-relaxed">Cada pieza visual responde a una necesidad real de
+              comunicación.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface/80 p-5 space-y-2">
+            <span class="text-xs font-bold text-cyan">02</span>
+            <h3 class="text-base font-bold text-paper">Diseño centrado en las personas</h3>
+            <p class="text-xs text-mute leading-relaxed">Interfaces claras, legibles y adaptadas a quienes visitan cada
+              sitio.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface/80 p-5 space-y-2">
+            <span class="text-xs font-bold text-sky">03</span>
+            <h3 class="text-base font-bold text-paper">Tecnología al servicio de las ideas</h3>
+            <p class="text-xs text-mute leading-relaxed">Herramientas web e IA elegidas para resolver, no para
+              complicar.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface/80 p-5 space-y-2">
+            <span class="text-xs font-bold text-cyan">04</span>
+            <h3 class="text-base font-bold text-paper">Aprendizaje y evolución constante</h3>
+            <p class="text-xs text-mute leading-relaxed">Adaptación continua para incorporar mejores prácticas y
+              soluciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECCIÓN 8 — LLAMADA A LA ACCIÓN ============ -->
+    <section class="relative isolate overflow-hidden border-t border-line py-20 md:py-28" data-gsap="section">
+      <div class="mx-auto max-w-4xl px-5 text-center space-y-6">
+        <p class="eyebrow text-cyan">¿Conversamos?</p>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-paper">¿Tienes una idea? Hagámosla realidad.</h2>
+        <p class="text-base text-mute max-w-2xl mx-auto leading-relaxed">
+          Si buscas a alguien que combine diseño, desarrollo web y tecnología para llevar tus ideas al entorno digital,
+          conversemos.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 pt-2">
+          <a href="https://wa.me/584241925167?text=Hola%20Konnyx%2C%20vengo%20de%20tu%20p%C3%A1gina%20Sobre%20m%C3%AD%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto."
+            target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Hablemos de tu proyecto
+          </a>
+          <a href="/#pilares" class="btn-ghost">Explorar servicios</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ESTANDARIZADO ============ -->
+  <footer class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-mute md:flex-row md:px-8">
+      <p>© <span id="year">2026</span> Konnyx. Todos los derechos reservados.</p>
+      <ul class="flex items-center gap-6">
+        <li><a class="hover:text-paper transition-colors" href="/sobre-mi">Sobre mí</a></li>
+        <li><a class="hover:text-paper transition-colors" href="https://www.instagram.com/konnyxweb" target="_blank"
+            rel="noopener">Instagram</a></li>
+        <li><a class="hover:text-paper transition-colors" href="https://www.tiktok.com/@konnyxweb" target="_blank"
+            rel="noopener">TikTok</a></li>
+        <li><a class="hover:text-paper transition-colors" href="/#inicio">Volver arriba ↑</a></li>
+        <li><a class="hover:text-paper transition-colors inline-flex items-center gap-1.5 text-sky" href="/admin"
+            title="Panel de Administración"><i class="fa-solid fa-lock text-[10px]"></i> Admin</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/js/gsap-animations.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+
+</html>
