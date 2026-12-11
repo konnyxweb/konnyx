@@ -180,7 +180,7 @@
 
       <!-- Botones de Acción Derecha -->
       <div class="flex items-center gap-3">
-        <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu catálogo de Diseño Gráfico y me gustaría conversar.' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -231,7 +231,7 @@
         </li>
 
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
-        <li><a class="btn-primary mt-3 w-full justify-center" href="/#contacto" onclick="setMenu(false)">Hablemos</a></li>
+        <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu catálogo de Diseño Gráfico y me gustaría conversar.' | urlencode }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a></li>
       </ul>
     </div>
   </header>
@@ -261,35 +261,26 @@
           Explora nuestros trabajos clasificados por categoría: logotipos, tarjetas de presentación, flyers, empaques y redes sociales.
         </p>
 
-        <!-- BUSCADOR EN TIEMPO REAL -->
-        <div data-hero-fade data-gsap="hero-cta" class="mt-10 max-w-3xl">
-          <div class="relative flex items-center rounded-2xl border border-line/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-md focus-within:border-sky focus-within:ring-2 focus-within:ring-sky/30 transition-all">
-            <i class="fa-solid fa-magnifying-glass ml-4 text-mute"></i>
-            <input type="text" id="catalog-search"
-                   oninput="handleSearch(this.value)"
-                   placeholder="Buscar en diseño: logos, tarjetas, flyers, empaque, branding..."
-                   class="w-full bg-transparent px-4 py-3 text-sm text-paper placeholder:text-mute/60 focus:outline-none"
-                   autocomplete="off">
-            <button id="clear-search-btn" onclick="clearSearch()" type="button"
-                    class="hidden rounded-full p-2 text-mute hover:text-white transition-colors"
-                    title="Limpiar búsqueda">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-          <div class="mt-3 flex items-center justify-between text-xs text-mute px-2">
-            <span id="search-results-count">Mostrando {{ products | length }} trabajos de diseño</span>
-            <span>Usa <i class="fa-regular fa-bookmark text-sky"></i> para cotizar varios artes a la vez</span>
-          </div>
+        <div data-hero-fade data-gsap="hero-cta" class="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-mute">
+          <span id="search-results-count">Mostrando {{ products | length }} trabajos de diseño</span>
+          <span>Haz clic en cualquier proyecto para ver su galería completa</span>
         </div>
       </div>
     </section>
 
     <!-- ============ BARRA DE FILTROS POR CATEGORÍA ============ -->
-    <section id="catalogo-diseno" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-2 sm:py-3 backdrop-blur-md">
-      <div class="mx-auto max-w-[1600px] px-3 sm:px-6 md:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <section id="catalogo-diseno" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-[13px] sm:py-[17px] backdrop-blur-md transition-all duration-300">
+      <div class="mx-auto max-w-[1600px] px-3 sm:px-6 md:px-8 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
         
+        <div id="scroll-hint-bar" class="flex sm:hidden items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-mute/90 px-0.5 transition-opacity duration-300">
+          <span>Categorías</span>
+          <span class="inline-flex items-center gap-1 text-sky animate-pulse">
+            Desliza <i class="fa-solid fa-arrows-left-right text-[9px]"></i>
+          </span>
+        </div>
+
         <!-- Píldoras de Categorías (1 sola fila deslizable en móvil para no ocupar pantalla) -->
-        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por categoría">
+        <div id="filter-pills-scroll" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por categoría">
           <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="all" aria-pressed="true" onclick="filterCategory('all', this)">
             Todos ({{ products | length }})
@@ -351,9 +342,10 @@
                   {{ p.category }}
                 </span>
 
-                {% if p.gallery and p.gallery | length > 1 %}
+                {% set total_imgs = p.media_count or (p.gallery | length if p.gallery else 1) %}
+                {% if total_imgs > 1 %}
                 <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
-                  <i class="fa-regular fa-images text-sky"></i> {{ p.gallery | length }}
+                  <i class="fa-regular fa-images text-sky"></i> {{ total_imgs }}
                 </span>
                 {% endif %}
               </div>
@@ -396,7 +388,6 @@
           Si no ves exactamente lo que buscas en el catálogo, diseñamos desde cero tu identidad visual, papelería comercial, packaging o piezas para campañas.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="/#contacto" class="btn-pillar btn-blue">Solicitar cotización personalizada</a>
           <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, busco un diseño gráfico personalizado para mi negocio.' | urlencode }}"
              target="_blank" rel="noopener" class="btn-whatsapp">
             <i class="fa-brands fa-whatsapp text-lg"></i> Consultar por WhatsApp
@@ -419,59 +410,64 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - ESTILO BEHANCE) -->
+  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - SPLIT BEHANCE EN ESCRITORIO) -->
   <!-- ========================================================================= -->
   <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
-    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-6">
-      
-      <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+    <div id="modal-outer-box" class="relative w-full max-w-6xl max-h-[92vh] lg:h-[86vh] overflow-y-auto lg:overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Botón cerrar flotante -->
+      <button onclick="closeModal()" type="button" class="fixed lg:absolute top-5 right-5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-sky/50 transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Cabecera / Datos del proyecto -->
-      <div class="space-y-4 pr-10">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+      <!-- COLUMNA IZQUIERDA: Visor visual estilo Behance -->
+      <div id="modal-scroll-box" class="lg:col-span-8 lg:h-full lg:overflow-y-auto bg-ink/60 p-4 sm:p-6 order-2 lg:order-1">
+        <div id="modal-image-container" class="w-full max-w-xl mx-auto space-y-4">
+          <div id="modal-gallery-stack" class="space-y-4"></div>
+          <div id="modal-carousels-wrap" class="hidden space-y-5"></div>
+          <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
         </div>
+      </div>
 
-        <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper">Nombre del Trabajo</h2>
-
-        <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
-          <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
-          <div>
-            <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
-            <div id="modal-tools" class="mt-1 flex flex-wrap gap-1.5"></div>
+      <!-- COLUMNA DERECHA: Información del proyecto (fija al lado en escritorio) -->
+      <aside class="lg:col-span-4 lg:h-full lg:overflow-y-auto border-b lg:border-b-0 lg:border-l border-line bg-surface p-5 sm:p-7 flex flex-col justify-between gap-6 order-1 lg:order-2">
+        <div class="space-y-4 pr-8 lg:pr-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
+            <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
           </div>
-          <div>
-            <span class="block uppercase tracking-wider text-[10px]">Presupuesto:</span>
-            <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
+
+          <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper leading-tight">Nombre del Trabajo</h2>
+
+          <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
+            <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
+          </div>
+
+          <div class="space-y-3 text-xs text-mute">
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
+              <div id="modal-tools" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Presupuesto:</span>
+              <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Presentación vertical estilo Behance (una imagen debajo de otra) -->
-      <div id="modal-image-container" class="w-full space-y-3">
-        <div id="modal-gallery-stack" class="space-y-3"></div>
-        <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
-      </div>
-
-      <!-- Acciones del Modal -->
-      <div class="pt-5 border-t border-line flex flex-wrap gap-3">
-        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
-        </a>
-        <button type="button" onclick="closeModal()"
-                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
-          Cerrar
-        </button>
-      </div>
+        <!-- Acciones del Modal -->
+        <div class="pt-4 border-t border-line flex flex-col gap-2.5">
+          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+             class="btn-whatsapp w-full justify-center py-3 text-xs uppercase tracking-wider font-bold">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
+          </a>
+          <button type="button" onclick="closeModal()"
+                  class="w-full rounded-full border border-line px-5 py-2.5 text-xs font-semibold text-mute hover:text-white transition">
+            Volver al catálogo
+          </button>
+        </div>
+      </aside>
     </div>
   </div>
 
@@ -598,11 +594,11 @@
         if (placeholder) placeholder.classList.add('hidden');
         galleryList.forEach(function (src, idx) {
           var wrap = document.createElement('div');
-          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950';
+          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center';
           var elImg = document.createElement('img');
           elImg.src = src;
           elImg.alt = (proj.name || 'Diseño') + ' — vista ' + (idx + 1);
-          elImg.className = 'w-full h-auto block object-contain';
+          elImg.className = 'w-auto max-w-full max-h-[76vh] h-auto block object-contain mx-auto';
           elImg.loading = idx === 0 ? 'eager' : 'lazy';
           wrap.appendChild(elImg);
           stack.appendChild(wrap);
@@ -634,11 +630,168 @@
         waBtn.rel = 'noopener noreferrer';
       }
 
+      var carouselsWrap = document.getElementById('modal-carousels-wrap');
+      var carouselsList = Array.isArray(proj.carousels) ? proj.carousels : [];
+      if (carouselsWrap) {
+        carouselsWrap.innerHTML = '';
+        if (carouselsList.length) {
+          carouselsWrap.classList.remove('hidden');
+          carouselsList.forEach(function (car) {
+            var imgs = Array.isArray(car.images) ? car.images : [];
+            if (!imgs.length) return;
+            var idx = 0;
+
+            var box = document.createElement('div');
+            box.className = 'rounded-2xl border border-sky/25 bg-ink/50 p-4 space-y-3';
+
+            var header = document.createElement('div');
+            header.className = 'flex items-center justify-between gap-2';
+            var hTitle = document.createElement('h4');
+            hTitle.className = 'text-xs font-bold uppercase tracking-widest text-sky flex items-center gap-2';
+            hTitle.innerHTML = '<i class="fa-solid fa-layer-group"></i>';
+            var tSpan = document.createElement('span');
+            tSpan.textContent = car.title || 'Carrusel';
+            hTitle.appendChild(tSpan);
+
+            var counterEl = document.createElement('span');
+            counterEl.className = 'text-[11px] font-semibold text-mute';
+            counterEl.textContent = '1 / ' + imgs.length;
+
+            header.appendChild(hTitle);
+            header.appendChild(counterEl);
+
+            var stage = document.createElement('div');
+            stage.className = 'relative w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center';
+
+            var slideImg = document.createElement('img');
+            slideImg.src = imgs[0];
+            slideImg.alt = (car.title || 'Carrusel') + ' — 1';
+            slideImg.className = 'w-full max-h-[70vh] object-contain block transition-opacity duration-200';
+            stage.appendChild(slideImg);
+
+            var thumbsRow = document.createElement('div');
+            thumbsRow.className = 'flex gap-2 overflow-x-auto pb-1 no-scrollbar';
+
+            function renderSlide(newIdx) {
+              idx = (newIdx + imgs.length) % imgs.length;
+              slideImg.src = imgs[idx];
+              slideImg.alt = (car.title || 'Carrusel') + ' — ' + (idx + 1);
+              counterEl.textContent = (idx + 1) + ' / ' + imgs.length;
+              Array.from(thumbsRow.children).forEach(function (btn, bIdx) {
+                btn.className = 'w-16 h-16 rounded-lg overflow-hidden border-2 shrink-0 transition ' +
+                  (bIdx === idx ? 'border-sky shadow-md' : 'border-white/10 opacity-60 hover:opacity-100');
+              });
+            }
+
+            if (imgs.length > 1) {
+              var prevBtn = document.createElement('button');
+              prevBtn.type = 'button';
+              prevBtn.className = 'absolute left-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+              prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-xs"></i>';
+              prevBtn.onclick = function () { renderSlide(idx - 1); };
+
+              var nextBtn = document.createElement('button');
+              nextBtn.type = 'button';
+              nextBtn.className = 'absolute right-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+              nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-xs"></i>';
+              nextBtn.onclick = function () { renderSlide(idx + 1); };
+
+              stage.appendChild(prevBtn);
+              stage.appendChild(nextBtn);
+
+              imgs.forEach(function (src, sIdx) {
+                var tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                tBtn.onclick = function () { renderSlide(sIdx); };
+                var tImg = document.createElement('img');
+                tImg.src = src;
+                tImg.alt = 'Slide ' + (sIdx + 1);
+                tImg.className = 'w-full h-full object-cover';
+                tBtn.appendChild(tImg);
+                thumbsRow.appendChild(tBtn);
+              });
+              renderSlide(0);
+            }
+
+            box.appendChild(header);
+            box.appendChild(stage);
+            if (imgs.length > 1) box.appendChild(thumbsRow);
+            carouselsWrap.appendChild(box);
+          });
+        } else {
+          carouselsWrap.classList.add('hidden');
+        }
+      }
+
       if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      var scrollBox = document.getElementById('modal-scroll-box');
+      var outerBox = document.getElementById('modal-outer-box');
+      if (scrollBox) scrollBox.scrollTop = 0;
+      if (outerBox) outerBox.scrollTop = 0;
+      initModalGalleryAnimations();
+    }
+
+    var modalGalleryTimelines = [];
+
+    function clearModalGalleryAnimations() {
+      modalGalleryTimelines.forEach(function (tl) {
+        if (tl.scrollTrigger) tl.scrollTrigger.kill();
+        tl.kill();
+      });
+      modalGalleryTimelines = [];
+    }
+
+    function initModalGalleryAnimations() {
+      clearModalGalleryAnimations();
+      if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+      var gsap = window.gsap;
+      var ScrollTrigger = window.ScrollTrigger;
+      var scrollEl = window.innerWidth >= 1024
+        ? document.getElementById('modal-scroll-box')
+        : document.getElementById('modal-outer-box');
+      var stack = document.getElementById('modal-gallery-stack');
+      if (!scrollEl || !stack) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      var cards = stack.querySelectorAll('div');
+      cards.forEach(function (card) {
+        card.style.willChange = 'transform, opacity';
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            scroller: scrollEl,
+            start: 'top 95%',
+            end: 'bottom 5%',
+            scrub: 0.45
+          }
+        });
+        tl.fromTo(
+          card,
+          { scale: 0.93, opacity: 0.15, y: 24 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }
+        )
+        .to(card, { scale: 1, opacity: 1, y: 0, duration: 0.5 })
+        .to(card, { scale: 0.93, opacity: 0.15, y: -20, duration: 0.25, ease: 'power2.in' });
+
+        modalGalleryTimelines.push(tl);
+
+        var imgEl = card.querySelector('img');
+        if (imgEl && !imgEl.complete) {
+          imgEl.addEventListener('load', function () {
+            ScrollTrigger.refresh();
+          }, { once: true });
+        }
+      });
+
+      requestAnimationFrame(function () {
+        ScrollTrigger.refresh();
+      });
     }
 
     function closeModal() {
+      clearModalGalleryAnimations();
       currentActiveModalId = null;
       var modal = document.getElementById('projectModal');
       if (modal) modal.classList.add('hidden');
@@ -654,6 +807,31 @@
         if (e.target === modalEl) closeModal();
       });
     }
+
+    (function () {
+      var stickyBar = document.getElementById('catalogo-diseno');
+      if (!stickyBar) return;
+      function updateStickyState() {
+        var isStuck = stickyBar.getBoundingClientRect().top <= 65 && window.scrollY > 40;
+        stickyBar.classList.toggle('sticky-bar-stuck', isStuck);
+      }
+      window.addEventListener('scroll', updateStickyState, { passive: true });
+      updateStickyState();
+
+      var pillsEl = document.getElementById('filter-pills-scroll');
+      var hintEl = document.getElementById('scroll-hint-bar');
+      if (pillsEl && hintEl) {
+        if (pillsEl.scrollWidth <= pillsEl.clientWidth + 4) {
+          hintEl.classList.add('hidden');
+        }
+        var hideHint = function () {
+          hintEl.classList.add('opacity-0');
+          setTimeout(function () { hintEl.classList.add('hidden'); }, 300);
+        };
+        pillsEl.addEventListener('scroll', hideHint, { once: true, passive: true });
+        pillsEl.addEventListener('touchstart', hideHint, { once: true, passive: true });
+      }
+    })();
   </script>
 </body>
 </html>

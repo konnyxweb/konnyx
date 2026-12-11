@@ -89,6 +89,7 @@ def _build_base_web_projects():
     magna_imgs = _resolve_project_images('magnaviajes', ['magnaviajes'])
     inaica_imgs = _resolve_project_images('inaica', ['inaica', 'galleterainaica'])
     fusion_imgs = _resolve_project_images('fusion', ['fusion', 'fusionconsazon'])
+    eds_imgs = _resolve_project_images('eds-cleaning', ['eds-cleaning', 'edscleaning'])
 
     return [
         {
@@ -545,6 +546,51 @@ def _build_base_web_projects():
             },
             'participation': 'Diseño y desarrollo del sitio gastronómico, estructuración de la oferta de catering, tortas y combos, y enlace directo de pedidos y consultas por WhatsApp.',
         },
+        {
+            'id': 'web-eds-cleaning',
+            'slug': 'eds-cleaning',
+            'name': "Ed's Cleaning",
+            'category': 'Servicios / Mantenimiento y limpieza exterior',
+            'project_type': 'Web corporativa y catálogo de servicios',
+            'short_description': 'Sitio web corporativo para empresa de limpieza exterior residencial y comercial en Melbourne, Australia.',
+            'tech_specs': "Plataforma web desarrollada para presentar los servicios especializados de Ed's Cleaning en Melbourne, Victoria: limpieza de canaletas y bajantes, paneles solares, vidrios en altura, lavado a presión y canales de contacto directo.",
+            'tags': ['SERVICIOS', 'CORPORATIVO', 'DESARROLLO WEB'],
+            'tools': ['SERVICIOS', 'CORPORATIVO', 'DESARROLLO WEB'],
+            'features': [
+                'Presentación corporativa y cobertura en Melbourne',
+                'Catálogo detallado de servicios de limpieza exterior',
+                'Información de certificaciones y seguridad en altura',
+                'Canales de contacto y solicitud de presupuesto',
+                'Diseño adaptado a escritorio y dispositivos móviles',
+            ],
+            'highlights_label': 'Servicios destacados',
+            'highlights': [
+                'Gutter Cleaning & Downpipes',
+                'Solar Panel Cleaning',
+                'Window Cleaning',
+                'After Builders Cleaning',
+                'Soft & Pressure Washing',
+            ],
+            'demo_url': 'https://edscleaning.com.au/',
+            'image_src': eds_imgs[0] if eds_imgs else None,
+            'gallery': eds_imgs,
+            'icon': '</>',
+            'tech_sheet': {
+                'tipo': 'Web corporativa de servicios',
+                'categoria': 'Limpieza exterior y mantenimiento',
+                'plataforma': 'Información no publicada',
+                'arquitectura': 'Sitio web corporativo de servicios locales',
+                'frontend': 'Información no publicada',
+                'backend': 'Información no publicada',
+                'base_datos': 'Información no publicada',
+                'integraciones': 'Canales directos de contacto y cotización',
+                'herramientas': 'Catálogo de servicios y área de cobertura en Melbourne',
+                'optimizacion': 'Información no publicada',
+                'seo_tecnico': 'Información no publicada',
+                'responsive': 'Adaptado para desktop y móvil',
+            },
+            'participation': 'Diseño y estructuración del sitio web corporativo, presentación clara de los servicios de limpieza exterior y optimización de canales de contacto directo.',
+        },
     ]
 
 
@@ -670,25 +716,57 @@ def get_local_diseno_projects():
                 cat_folder = entry.name
                 default_cat_name = CATEGORY_DISPLAY_MAP.get(cat_folder.lower(), cat_folder.replace('-', ' ').title())
 
-                # Agrupar imágenes por subcarpeta de proyecto (ej. logotipos/maiquetia/) o por archivos sueltos numerados
+                # Agrupar imágenes por subcarpeta de proyecto (ej. logotipos/maiquetia/ o social media/monpe/)
                 groups = {}
+                sub_carousels = {}
                 for item in os.scandir(entry.path):
                     if item.is_dir():
                         sub_name = item.name
                         sub_key = sub_name.lower()
-                        for sub_file in os.scandir(item.path):
-                            ext = os.path.splitext(sub_file.name)[1].lower()
-                            if not (sub_file.is_file() and ext in valid_exts):
-                                continue
-                            raw_name = os.path.splitext(sub_file.name)[0]
-                            m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
-                            num_order = int(m.group(2)) if m else None
-                            groups.setdefault(sub_key, []).append({
-                                'file': sub_file,
-                                'raw_name': raw_name,
-                                'num': num_order,
-                                'sub_folder': sub_name,
-                            })
+                        for sub_entry in os.scandir(item.path):
+                            if sub_entry.is_file():
+                                ext = os.path.splitext(sub_entry.name)[1].lower()
+                                if ext not in valid_exts:
+                                    continue
+                                raw_name = os.path.splitext(sub_entry.name)[0]
+                                m = re.match(r'^(.+?)[-_]?(\d+)$', raw_name)
+                                num_order = int(m.group(2)) if m else None
+                                groups.setdefault(sub_key, []).append({
+                                    'file': sub_entry,
+                                    'raw_name': raw_name,
+                                    'num': num_order,
+                                    'sub_folder': sub_name,
+                                })
+                            elif sub_entry.is_dir():
+                                # Subcarpeta anidada (ej. social media/monpe/carrusel1/) -> Carrusel dentro del proyecto
+                                car_name = sub_entry.name
+                                car_items = []
+                                for car_file in os.scandir(sub_entry.path):
+                                    ext = os.path.splitext(car_file.name)[1].lower()
+                                    if not (car_file.is_file() and ext in valid_exts):
+                                        continue
+                                    c_raw = os.path.splitext(car_file.name)[0]
+                                    cm = re.match(r'^(.+?)[-_]?(\d+)$', c_raw)
+                                    c_num = int(cm.group(2)) if cm else None
+                                    car_items.append({
+                                        'file': car_file,
+                                        'num': c_num,
+                                    })
+                                if car_items:
+                                    car_items.sort(key=lambda it: (
+                                        0 if it['num'] is not None else 1,
+                                        it['num'] if it['num'] is not None else 999999,
+                                        it['file'].name.lower()
+                                    ))
+                                    pretty_car = re.sub(r'(\D)(\d+)$', r'\1 \2', car_name.replace('-', ' ').replace('_', ' ')).title()
+                                    sub_carousels.setdefault(sub_key, []).append({
+                                        'title': pretty_car,
+                                        'images': [
+                                            f"/static/diseno/{cat_folder}/{sub_name}/{car_name}/{it['file'].name}"
+                                            for it in car_items
+                                        ],
+                                        'mtime': max(it['file'].stat().st_mtime for it in car_items),
+                                    })
                     elif item.is_file():
                         ext = os.path.splitext(item.name)[1].lower()
                         if ext not in valid_exts:
@@ -805,7 +883,15 @@ def get_local_diseno_projects():
                             pass
 
                     safe_id = f"local-dg-{cat_folder.lower()}-{base_raw.lower()}".replace(' ', '-')
-                    max_mtime = max(it['file'].stat().st_mtime for it in ordered_items)
+                    carousels_list = sorted(
+                        sub_carousels.get(group_key, []),
+                        key=lambda c: c['title'].lower()
+                    )
+                    max_mtime = max(
+                        [it['file'].stat().st_mtime for it in ordered_items] +
+                        [c['mtime'] for c in carousels_list]
+                    )
+                    total_media_count = len(gallery_urls) + sum(len(c['images']) for c in carousels_list)
 
                     projects.append({
                         'id': safe_id,
@@ -819,6 +905,8 @@ def get_local_diseno_projects():
                         'image_src': rel_url,
                         'image_href': rel_url,
                         'gallery': gallery_urls,
+                        'carousels': [{'title': c['title'], 'images': c['images']} for c in carousels_list],
+                        'media_count': total_media_count,
                         'rel_path': rel_url,
                         'catalog_type': 'diseno',
                         'mtime': max_mtime

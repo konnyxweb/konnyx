@@ -164,7 +164,7 @@
       <!-- Botones de Acción Derecha -->
       <div class="flex items-center gap-3">
         
-        <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu sitio web y me gustaría conversar sobre un proyecto.' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -215,7 +215,7 @@
         </li>
 
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
-        <li><a class="btn-primary mt-3 w-full justify-center" href="/#contacto" onclick="setMenu(false)">Hablemos</a></li>
+        <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu sitio web y me gustaría conversar sobre un proyecto.' | urlencode }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a></li>
       </ul>
     </div>
   </header>

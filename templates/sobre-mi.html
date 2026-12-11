@@ -164,7 +164,7 @@
       </ul>
 
       <div class="flex items-center gap-3">
-        <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu página Sobre mí y me gustaría conversar.' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button"
           class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
           aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
@@ -214,7 +214,7 @@
           </a>
         </li>
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
-        <li><a class="btn-primary mt-3 w-full justify-center" href="/#contacto" onclick="setMenu(false)">Hablemos</a>
+        <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu página Sobre mí y me gustaría conversar.' | urlencode }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a>
         </li>
       </ul>
     </div>
@@ -262,7 +262,7 @@
 
           <div data-hero-fade class="flex flex-wrap items-center gap-3.5 pt-2">
             <a href="/desarrollo-web" class="btn-pillar btn-cyan">Conoce mi trabajo →</a>
-            <a href="/#contacto" class="btn-ghost">Hablemos de tu proyecto</a>
+            <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu página Sobre mí y me gustaría conversar sobre un proyecto.' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Hablemos de tu proyecto</a>
           </div>
         </div>
 

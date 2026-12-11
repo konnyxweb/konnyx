@@ -180,7 +180,7 @@
 
       <!-- Botones de Acción Derecha -->
       <div class="flex items-center gap-3">
-        <a href="/#contacto" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <a href="https://wa.me/584241925167?text=Hola%20Konnyx%2C%20vengo%20de%20tu%20cat%C3%A1logo%20de%20Dise%C3%B1o%20Gr%C3%A1fico%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex">Hablemos</a>
         <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden"
                 aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -231,7 +231,7 @@
         </li>
 
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
-        <li><a class="btn-primary mt-3 w-full justify-center" href="/#contacto" onclick="setMenu(false)">Hablemos</a></li>
+        <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/584241925167?text=Hola%20Konnyx%2C%20vengo%20de%20tu%20cat%C3%A1logo%20de%20Dise%C3%B1o%20Gr%C3%A1fico%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a></li>
       </ul>
     </div>
   </header>
@@ -261,38 +261,29 @@
           Explora nuestros trabajos clasificados por categoría: logotipos, tarjetas de presentación, flyers, empaques y redes sociales.
         </p>
 
-        <!-- BUSCADOR EN TIEMPO REAL -->
-        <div data-hero-fade data-gsap="hero-cta" class="mt-10 max-w-3xl">
-          <div class="relative flex items-center rounded-2xl border border-line/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-md focus-within:border-sky focus-within:ring-2 focus-within:ring-sky/30 transition-all">
-            <i class="fa-solid fa-magnifying-glass ml-4 text-mute"></i>
-            <input type="text" id="catalog-search"
-                   oninput="handleSearch(this.value)"
-                   placeholder="Buscar en diseño: logos, tarjetas, flyers, empaque, branding..."
-                   class="w-full bg-transparent px-4 py-3 text-sm text-paper placeholder:text-mute/60 focus:outline-none"
-                   autocomplete="off">
-            <button id="clear-search-btn" onclick="clearSearch()" type="button"
-                    class="hidden rounded-full p-2 text-mute hover:text-white transition-colors"
-                    title="Limpiar búsqueda">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-          <div class="mt-3 flex items-center justify-between text-xs text-mute px-2">
-            <span id="search-results-count">Mostrando 7 trabajos de diseño</span>
-            <span>Usa <i class="fa-regular fa-bookmark text-sky"></i> para cotizar varios artes a la vez</span>
-          </div>
+        <div data-hero-fade data-gsap="hero-cta" class="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-mute">
+          <span id="search-results-count">Mostrando 12 trabajos de diseño</span>
+          <span>Haz clic en cualquier proyecto para ver su galería completa</span>
         </div>
       </div>
     </section>
 
     <!-- ============ BARRA DE FILTROS POR CATEGORÍA ============ -->
-    <section id="catalogo-diseno" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-2 sm:py-3 backdrop-blur-md">
-      <div class="mx-auto max-w-[1600px] px-3 sm:px-6 md:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <section id="catalogo-diseno" class="sticky top-16 z-40 border-y border-line/70 bg-ink/90 py-[13px] sm:py-[17px] backdrop-blur-md transition-all duration-300">
+      <div class="mx-auto max-w-[1600px] px-3 sm:px-6 md:px-8 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
         
+        <div id="scroll-hint-bar" class="flex sm:hidden items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-mute/90 px-0.5 transition-opacity duration-300">
+          <span>Categorías</span>
+          <span class="inline-flex items-center gap-1 text-sky animate-pulse">
+            Desliza <i class="fa-solid fa-arrows-left-right text-[9px]"></i>
+          </span>
+        </div>
+
         <!-- Píldoras de Categorías (1 sola fila deslizable en móvil para no ocupar pantalla) -->
-        <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por categoría">
+        <div id="filter-pills-scroll" class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por categoría">
           <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="all" aria-pressed="true" onclick="filterCategory('all', this)">
-            Todos (7)
+            Todos (12)
           </button>
           
           
@@ -304,6 +295,11 @@
           <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
                   data-category="logotipos" aria-pressed="false" onclick="filterCategory('logotipos', this)">
             Logotipos
+          </button>
+          
+          <button type="button" class="filter-tab px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-line text-mute hover:text-white transition-all whitespace-nowrap shrink-0"
+                  data-category="social media" aria-pressed="false" onclick="filterCategory('social media', this)">
+            Social Media
           </button>
           
         </div>
@@ -333,6 +329,116 @@
         <div id="grid-diseno" class="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" data-reveal data-gsap="grid">
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-logotipos-lujanca"
+                   data-name="lujanca"
+                   data-category="logotipos"
+                   data-specs="diseño profesional para logotipos. archivo de alta resolución listo para entrega/producción."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-logotipos-lujanca')">
+                
+                  <img src="/static/diseno/logotipos/lujanca/lujanca1.png" alt="Lujanca" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Logotipos
+                </span>
+
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 3
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-logotipos-lujanca')">
+                Lujanca
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Diseño profesional para Logotipos. Archivo de alta resolución listo para entrega/producción.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Figma</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-logotipos-lujanca')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-logotipos-recambios"
+                   data-name="recambios roport"
+                   data-category="logotipos"
+                   data-specs="identidad corporativa y logotipo comercial para autopartes y lubricantes."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-logotipos-recambios')">
+                
+                  <img src="/static/diseno/logotipos/recambios/recambios1.png" alt="Recambios Roport" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Logotipos
+                </span>
+
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 5
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-logotipos-recambios')">
+                Recambios Roport
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Identidad corporativa y logotipo comercial para autopartes y lubricantes.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-logotipos-recambios')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
                    data-id="local-dg-logotipos-pintucant"
                    data-name="pintucant"
                    data-category="logotipos"
@@ -352,6 +458,7 @@
                   Logotipos
                 </span>
 
+                
                 
                 <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
                   <i class="fa-regular fa-images text-sky"></i> 4
@@ -407,6 +514,7 @@
                 </span>
 
                 
+                
                 <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
                   <i class="fa-regular fa-images text-sky"></i> 5
                 </span>
@@ -460,6 +568,7 @@
                   Logotipos
                 </span>
 
+                
                 
                 <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
                   <i class="fa-regular fa-images text-sky"></i> 5
@@ -515,6 +624,7 @@
                 </span>
 
                 
+                
               </div>
 
               <!-- Título y descripción -->
@@ -564,6 +674,7 @@
                   Banners
                 </span>
 
+                
                 
               </div>
 
@@ -615,6 +726,7 @@
                 </span>
 
                 
+                
               </div>
 
               <!-- Título y descripción -->
@@ -645,35 +757,40 @@
           </article>
           
           <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
-                   data-id="local-dg-logotipos-recambios-roport"
-                   data-name="recambios roport"
-                   data-category="logotipos"
-                   data-specs="identidad corporativa y logotipo comercial para autopartes y lubricantes."
+                   data-id="local-dg-social-media-trios-comuinicaicones"
+                   data-name="trios comuinicaicones"
+                   data-category="social media"
+                   data-specs="diseño profesional para social media. archivo de alta resolución listo para entrega/producción."
                    data-gsap="card">
             
             <div>
               <!-- Miniatura del trabajo -->
               <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
-                   onclick="openModal('local-dg-logotipos-recambios-roport')">
+                   onclick="openModal('local-dg-social-media-trios-comuinicaicones')">
                 
-                  <img src="/static/diseno/logotipos/recambios-roport.jpg" alt="Recambios Roport" class="thumb-img" loading="lazy">
+                  <img src="/static/diseno/social media/trios-comuinicaicones/trios1.jpg" alt="Trios Comuinicaicones" class="thumb-img" loading="lazy">
                 
 
                 <!-- Badge de carpeta/categoría -->
                 <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
-                  Logotipos
+                  Social Media
                 </span>
 
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 5
+                </span>
                 
               </div>
 
               <!-- Título y descripción -->
               <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
-                  onclick="openModal('local-dg-logotipos-recambios-roport')">
-                Recambios Roport
+                  onclick="openModal('local-dg-social-media-trios-comuinicaicones')">
+                Trios Comuinicaicones
               </h3>
               <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
-                Identidad corporativa y logotipo comercial para autopartes y lubricantes.
+                Diseño profesional para Social Media. Archivo de alta resolución listo para entrega/producción.
               </p>
             </div>
 
@@ -681,13 +798,178 @@
             <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
               <div class="flex flex-wrap gap-1.5">
                 
-                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Illustrator</span>
-                
                   <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">After Effects</span>
                 
               </div>
               <button type="button"
-                      onclick="openModal('local-dg-logotipos-recambios-roport')"
+                      onclick="openModal('local-dg-social-media-trios-comuinicaicones')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-social-media-chicken-house"
+                   data-name="chicken house"
+                   data-category="social media"
+                   data-specs="diseño profesional para social media. archivo de alta resolución listo para entrega/producción."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-social-media-chicken-house')">
+                
+                  <img src="/static/diseno/social media/chicken-house/chicken1.jpg" alt="Chicken House" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Social Media
+                </span>
+
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 4
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-social-media-chicken-house')">
+                Chicken House
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Diseño profesional para Social Media. Archivo de alta resolución listo para entrega/producción.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">After Effects</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-social-media-chicken-house')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-social-media-mobile-sistema"
+                   data-name="mobile sistema"
+                   data-category="social media"
+                   data-specs="diseño profesional para social media. archivo de alta resolución listo para entrega/producción."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-social-media-mobile-sistema')">
+                
+                  <img src="/static/diseno/social media/mobile-sistema/mobile1.jpg" alt="Mobile Sistema" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Social Media
+                </span>
+
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 5
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-social-media-mobile-sistema')">
+                Mobile Sistema
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Diseño profesional para Social Media. Archivo de alta resolución listo para entrega/producción.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">After Effects</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-social-media-mobile-sistema')"
+                      class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
+                Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </article>
+          
+          <article class="catalog-card project relative flex flex-col justify-between rounded-2xl border border-line bg-surface/70 p-3.5 sm:p-4 overflow-hidden group transition-all duration-300 hover:border-sky/40"
+                   data-id="local-dg-social-media-monpe"
+                   data-name="monpe"
+                   data-category="social media"
+                   data-specs="diseño profesional para social media. archivo de alta resolución listo para entrega/producción."
+                   data-gsap="card">
+            
+            <div>
+              <!-- Miniatura del trabajo -->
+              <div class="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 mb-4 cursor-pointer"
+                   onclick="openModal('local-dg-social-media-monpe')">
+                
+                  <img src="/static/diseno/social media/monpe/monpe-post1.jpg" alt="Monpe" class="thumb-img" loading="lazy">
+                
+
+                <!-- Badge de carpeta/categoría -->
+                <span class="absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-ink/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky backdrop-blur-md">
+                  Social Media
+                </span>
+
+                
+                
+                <span class="absolute bottom-2.5 right-2.5 rounded-full border border-white/20 bg-ink/85 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md flex items-center gap-1">
+                  <i class="fa-regular fa-images text-sky"></i> 7
+                </span>
+                
+              </div>
+
+              <!-- Título y descripción -->
+              <h3 class="font-display text-sm sm:text-base font-bold text-paper group-hover:text-sky transition-colors cursor-pointer leading-snug line-clamp-2"
+                  onclick="openModal('local-dg-social-media-monpe')">
+                Monpe
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-mute line-clamp-2">
+                Diseño profesional para Social Media. Archivo de alta resolución listo para entrega/producción.
+              </p>
+            </div>
+
+            <!-- Footer de la tarjeta -->
+            <div class="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">Photoshop</span>
+                
+                  <span class="rounded-full border border-line bg-surface/50 px-2 py-0.5 text-[10px] text-slate-300">After Effects</span>
+                
+              </div>
+              <button type="button"
+                      onclick="openModal('local-dg-social-media-monpe')"
                       class="text-xs font-semibold text-sky hover:underline flex items-center gap-1">
                 Ver ficha <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -707,7 +989,6 @@
           Si no ves exactamente lo que buscas en el catálogo, diseñamos desde cero tu identidad visual, papelería comercial, packaging o piezas para campañas.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="/#contacto" class="btn-pillar btn-blue">Solicitar cotización personalizada</a>
           <a href="https://wa.me/584241925167?text=Hola%20Konnyx%2C%20busco%20un%20dise%C3%B1o%20gr%C3%A1fico%20personalizado%20para%20mi%20negocio."
              target="_blank" rel="noopener" class="btn-whatsapp">
             <i class="fa-brands fa-whatsapp text-lg"></i> Consultar por WhatsApp
@@ -730,65 +1011,70 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - ESTILO BEHANCE) -->
+  <!-- MODAL DE FICHA TÉCNICA (DISEÑO GRÁFICO - SPLIT BEHANCE EN ESCRITORIO) -->
   <!-- ========================================================================= -->
   <div id="projectModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
-    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-6">
-      
-      <!-- Botón cerrar -->
-      <button onclick="closeModal()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white transition-colors" aria-label="Cerrar ventana">
+    <div id="modal-outer-box" class="relative w-full max-w-6xl max-h-[92vh] lg:h-[86vh] overflow-y-auto lg:overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Botón cerrar flotante -->
+      <button onclick="closeModal()" type="button" class="fixed lg:absolute top-5 right-5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-sky/50 transition-colors" aria-label="Cerrar ventana">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
 
-      <!-- Cabecera / Datos del proyecto -->
-      <div class="space-y-4 pr-10">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
-          <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+      <!-- COLUMNA IZQUIERDA: Visor visual estilo Behance -->
+      <div id="modal-scroll-box" class="lg:col-span-8 lg:h-full lg:overflow-y-auto bg-ink/60 p-4 sm:p-6 order-2 lg:order-1">
+        <div id="modal-image-container" class="w-full max-w-xl mx-auto space-y-4">
+          <div id="modal-gallery-stack" class="space-y-4"></div>
+          <div id="modal-carousels-wrap" class="hidden space-y-5"></div>
+          <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
         </div>
+      </div>
 
-        <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper">Nombre del Trabajo</h2>
-
-        <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
-          <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-mute">
-          <div>
-            <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
-            <div id="modal-tools" class="mt-1 flex flex-wrap gap-1.5"></div>
+      <!-- COLUMNA DERECHA: Información del proyecto (fija al lado en escritorio) -->
+      <aside class="lg:col-span-4 lg:h-full lg:overflow-y-auto border-b lg:border-b-0 lg:border-l border-line bg-surface p-5 sm:p-7 flex flex-col justify-between gap-6 order-1 lg:order-2">
+        <div class="space-y-4 pr-8 lg:pr-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
+            <span id="modal-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
           </div>
-          <div>
-            <span class="block uppercase tracking-wider text-[10px]">Presupuesto:</span>
-            <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
+
+          <h2 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-paper leading-tight">Nombre del Trabajo</h2>
+
+          <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
+            <p id="modal-specs" class="text-sm leading-relaxed text-slate-300">Especificaciones técnicas del arte, formato vectorial, resolución y aplicaciones.</p>
+          </div>
+
+          <div class="space-y-3 text-xs text-mute">
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
+              <div id="modal-tools" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Presupuesto:</span>
+              <span id="modal-price" class="text-sm font-bold text-paper">Cotizar</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Presentación vertical estilo Behance (una imagen debajo de otra) -->
-      <div id="modal-image-container" class="w-full space-y-3">
-        <div id="modal-gallery-stack" class="space-y-3"></div>
-        <div id="modal-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
-      </div>
-
-      <!-- Acciones del Modal -->
-      <div class="pt-5 border-t border-line flex flex-wrap gap-3">
-        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
-           class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
-          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
-        </a>
-        <button type="button" onclick="closeModal()"
-                class="rounded-full border border-line px-5 py-3 text-xs font-semibold text-mute hover:text-white transition">
-          Cerrar
-        </button>
-      </div>
+        <!-- Acciones del Modal -->
+        <div class="pt-4 border-t border-line flex flex-col gap-2.5">
+          <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener"
+             class="btn-whatsapp w-full justify-center py-3 text-xs uppercase tracking-wider font-bold">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
+          </a>
+          <button type="button" onclick="closeModal()"
+                  class="w-full rounded-full border border-line px-5 py-2.5 text-xs font-semibold text-mute hover:text-white transition">
+            Volver al catálogo
+          </button>
+        </div>
+      </aside>
     </div>
   </div>
 
   <!-- Datos inyectados desde Flask -->
   <script>
-    window.PROJECTS_DATA = [{"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/pintucant/pintucant1.png", "/static/diseno/logotipos/pintucant/pintucant2.jpg", "/static/diseno/logotipos/pintucant/pintucant3.png", "/static/diseno/logotipos/pintucant/pintucant4.png"], "icon": "Aa", "id": "local-dg-logotipos-pintucant", "image_href": "/static/diseno/logotipos/pintucant/pintucant1.png", "image_src": "/static/diseno/logotipos/pintucant/pintucant1.png", "mtime": 1796858619.6865492, "name": "Pintucant", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/pintucant/pintucant1.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/maiquetia/maiquetia1.png", "/static/diseno/logotipos/maiquetia/maiquetia2.png", "/static/diseno/logotipos/maiquetia/maiquetia4.png", "/static/diseno/logotipos/maiquetia/maiquetia5.png", "/static/diseno/logotipos/maiquetia/Variaciones coloridas del logo Maiquet\u00eda.png"], "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "image_src": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "mtime": 1796855836.567114, "name": "Logotipo Maiquet\u00eda", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "tech_specs": "Dise\u00f1o de imagotipo institucional y manual de identidad visual.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/trattoria/trattoria1.png", "/static/diseno/logotipos/trattoria/trattoria2.png", "/static/diseno/logotipos/trattoria/trattoria3.png", "/static/diseno/logotipos/trattoria/trattoria4.png", "/static/diseno/logotipos/trattoria/trattoria5.png"], "icon": "Aa", "id": "local-dg-logotipos-trattoria", "image_href": "/static/diseno/logotipos/trattoria/trattoria1.png", "image_src": "/static/diseno/logotipos/trattoria/trattoria1.png", "mtime": 1796855564.9372523, "name": "Trattoria Da Lucy", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/trattoria/trattoria1.png", "tech_specs": "Identidad visual gastron\u00f3mica, paleta crom\u00e1tica y manual de marca.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/recambios-01.jpg"], "icon": "\u25c6", "id": "local-dg-banners-recambios-01", "image_href": "/static/diseno/banners/recambios-01.jpg", "image_src": "/static/diseno/banners/recambios-01.jpg", "mtime": 1795612121.8730412, "name": "Recambios Automotrices", "price": "Cotizar", "rel_path": "/static/diseno/banners/recambios-01.jpg", "tech_specs": "Banner publicitario y afiche comercial para lubricantes y repuestos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/pizza-house-helados.jpg"], "icon": "\u25c6", "id": "local-dg-banners-pizza-house-helados", "image_href": "/static/diseno/banners/pizza-house-helados.jpg", "image_src": "/static/diseno/banners/pizza-house-helados.jpg", "mtime": 1795612121.3982165, "name": "Pizza House Helados", "price": "Cotizar", "rel_path": "/static/diseno/banners/pizza-house-helados.jpg", "tech_specs": "Banner promocional publicitario para lanzamiento de productos gastron\u00f3micos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/dulce-bendicion.jpg"], "icon": "\u25c6", "id": "local-dg-banners-dulce-bendicion", "image_href": "/static/diseno/banners/dulce-bendicion.jpg", "image_src": "/static/diseno/banners/dulce-bendicion.jpg", "mtime": 1795612121.0094364, "name": "Dulce Bendici\u00f3n", "price": "Cotizar", "rel_path": "/static/diseno/banners/dulce-bendicion.jpg", "tech_specs": "Banner publicitario de alto impacto y arte promocional para reposter\u00eda fina.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/recambios-roport.jpg"], "icon": "Aa", "id": "local-dg-logotipos-recambios-roport", "image_href": "/static/diseno/logotipos/recambios-roport.jpg", "image_src": "/static/diseno/logotipos/recambios-roport.jpg", "mtime": 1795469411.8484507, "name": "Recambios Roport", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/recambios-roport.jpg", "tech_specs": "Identidad corporativa y logotipo comercial para autopartes y lubricantes.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}];
+    window.PROJECTS_DATA = [{"carousels": [], "catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/lujanca/lujanca1.png", "/static/diseno/logotipos/lujanca/lujanca2.jpg", "/static/diseno/logotipos/lujanca/lujanca3.png"], "icon": "Aa", "id": "local-dg-logotipos-lujanca", "image_href": "/static/diseno/logotipos/lujanca/lujanca1.png", "image_src": "/static/diseno/logotipos/lujanca/lujanca1.png", "media_count": 3, "mtime": 1797019802.0897198, "name": "Lujanca", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/lujanca/lujanca1.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"carousels": [], "catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/recambios/recambios1.png", "/static/diseno/logotipos/recambios/recambios2.png", "/static/diseno/logotipos/recambios/recambios3.png", "/static/diseno/logotipos/recambios/recambios4.jpeg", "/static/diseno/logotipos/recambios/recambios5.jpg"], "icon": "Aa", "id": "local-dg-logotipos-recambios", "image_href": "/static/diseno/logotipos/recambios/recambios1.png", "image_src": "/static/diseno/logotipos/recambios/recambios1.png", "media_count": 5, "mtime": 1796923070.0676613, "name": "Recambios Roport", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/recambios/recambios1.png", "tech_specs": "Identidad corporativa y logotipo comercial para autopartes y lubricantes.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"carousels": [], "catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/pintucant/pintucant1.png", "/static/diseno/logotipos/pintucant/pintucant2.jpg", "/static/diseno/logotipos/pintucant/pintucant3.png", "/static/diseno/logotipos/pintucant/pintucant4.png"], "icon": "Aa", "id": "local-dg-logotipos-pintucant", "image_href": "/static/diseno/logotipos/pintucant/pintucant1.png", "image_src": "/static/diseno/logotipos/pintucant/pintucant1.png", "media_count": 4, "mtime": 1796858619.6865492, "name": "Pintucant", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/pintucant/pintucant1.png", "tech_specs": "Dise\u00f1o profesional para Logotipos. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"carousels": [], "catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/maiquetia/maiquetia1.png", "/static/diseno/logotipos/maiquetia/maiquetia2.png", "/static/diseno/logotipos/maiquetia/maiquetia4.png", "/static/diseno/logotipos/maiquetia/maiquetia5.png", "/static/diseno/logotipos/maiquetia/Variaciones coloridas del logo Maiquet\u00eda.png"], "icon": "Aa", "id": "local-dg-logotipos-maiquetia", "image_href": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "image_src": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "media_count": 5, "mtime": 1796855836.567114, "name": "Logotipo Maiquet\u00eda", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/maiquetia/maiquetia1.png", "tech_specs": "Dise\u00f1o de imagotipo institucional y manual de identidad visual.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Figma"]}, {"carousels": [], "catalog_type": "diseno", "category": "Logotipos", "gallery": ["/static/diseno/logotipos/trattoria/trattoria1.png", "/static/diseno/logotipos/trattoria/trattoria2.png", "/static/diseno/logotipos/trattoria/trattoria3.png", "/static/diseno/logotipos/trattoria/trattoria4.png", "/static/diseno/logotipos/trattoria/trattoria5.png"], "icon": "Aa", "id": "local-dg-logotipos-trattoria", "image_href": "/static/diseno/logotipos/trattoria/trattoria1.png", "image_src": "/static/diseno/logotipos/trattoria/trattoria1.png", "media_count": 5, "mtime": 1796855564.9372523, "name": "Trattoria Da Lucy", "price": "Cotizar", "rel_path": "/static/diseno/logotipos/trattoria/trattoria1.png", "tech_specs": "Identidad visual gastron\u00f3mica, paleta crom\u00e1tica y manual de marca.", "thumb_class": "thumb-1", "tools": ["Illustrator", "Photoshop"]}, {"carousels": [], "catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/recambios-01.jpg"], "icon": "\u25c6", "id": "local-dg-banners-recambios-01", "image_href": "/static/diseno/banners/recambios-01.jpg", "image_src": "/static/diseno/banners/recambios-01.jpg", "media_count": 1, "mtime": 1795612121.8730412, "name": "Recambios Automotrices", "price": "Cotizar", "rel_path": "/static/diseno/banners/recambios-01.jpg", "tech_specs": "Banner publicitario y afiche comercial para lubricantes y repuestos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"carousels": [], "catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/pizza-house-helados.jpg"], "icon": "\u25c6", "id": "local-dg-banners-pizza-house-helados", "image_href": "/static/diseno/banners/pizza-house-helados.jpg", "image_src": "/static/diseno/banners/pizza-house-helados.jpg", "media_count": 1, "mtime": 1795612121.3982165, "name": "Pizza House Helados", "price": "Cotizar", "rel_path": "/static/diseno/banners/pizza-house-helados.jpg", "tech_specs": "Banner promocional publicitario para lanzamiento de productos gastron\u00f3micos.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"carousels": [], "catalog_type": "diseno", "category": "Banners", "gallery": ["/static/diseno/banners/dulce-bendicion.jpg"], "icon": "\u25c6", "id": "local-dg-banners-dulce-bendicion", "image_href": "/static/diseno/banners/dulce-bendicion.jpg", "image_src": "/static/diseno/banners/dulce-bendicion.jpg", "media_count": 1, "mtime": 1795612121.0094364, "name": "Dulce Bendici\u00f3n", "price": "Cotizar", "rel_path": "/static/diseno/banners/dulce-bendicion.jpg", "tech_specs": "Banner publicitario de alto impacto y arte promocional para reposter\u00eda fina.", "thumb_class": "thumb-1", "tools": ["Photoshop", "Illustrator"]}, {"carousels": [], "catalog_type": "diseno", "category": "Social Media", "gallery": ["/static/diseno/social media/trios-comuinicaicones/trios1.jpg", "/static/diseno/social media/trios-comuinicaicones/trios2.jpg", "/static/diseno/social media/trios-comuinicaicones/trios3.jpg", "/static/diseno/social media/trios-comuinicaicones/trios4.jpg", "/static/diseno/social media/trios-comuinicaicones/trios5.jpg"], "icon": "\u25c6", "id": "local-dg-social-media-trios-comuinicaicones", "image_href": "/static/diseno/social media/trios-comuinicaicones/trios1.jpg", "image_src": "/static/diseno/social media/trios-comuinicaicones/trios1.jpg", "media_count": 5, "mtime": 1792578133.914993, "name": "Trios Comuinicaicones", "price": "Cotizar", "rel_path": "/static/diseno/social media/trios-comuinicaicones/trios1.jpg", "tech_specs": "Dise\u00f1o profesional para Social Media. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "After Effects"]}, {"carousels": [], "catalog_type": "diseno", "category": "Social Media", "gallery": ["/static/diseno/social media/chicken-house/chicken1.jpg", "/static/diseno/social media/chicken-house/chicken2.jpg", "/static/diseno/social media/chicken-house/chicken3.jpg", "/static/diseno/social media/chicken-house/chicken4.jpg"], "icon": "\u25c6", "id": "local-dg-social-media-chicken-house", "image_href": "/static/diseno/social media/chicken-house/chicken1.jpg", "image_src": "/static/diseno/social media/chicken-house/chicken1.jpg", "media_count": 4, "mtime": 1790194123.5204494, "name": "Chicken House", "price": "Cotizar", "rel_path": "/static/diseno/social media/chicken-house/chicken1.jpg", "tech_specs": "Dise\u00f1o profesional para Social Media. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "After Effects"]}, {"carousels": [], "catalog_type": "diseno", "category": "Social Media", "gallery": ["/static/diseno/social media/mobile-sistema/mobile1.jpg", "/static/diseno/social media/mobile-sistema/mobile2.jpg", "/static/diseno/social media/mobile-sistema/mobile3.jpg", "/static/diseno/social media/mobile-sistema/mobile4.jpg", "/static/diseno/social media/mobile-sistema/mobile5.jpg"], "icon": "\u25c6", "id": "local-dg-social-media-mobile-sistema", "image_href": "/static/diseno/social media/mobile-sistema/mobile1.jpg", "image_src": "/static/diseno/social media/mobile-sistema/mobile1.jpg", "media_count": 5, "mtime": 1785106338.4425588, "name": "Mobile Sistema", "price": "Cotizar", "rel_path": "/static/diseno/social media/mobile-sistema/mobile1.jpg", "tech_specs": "Dise\u00f1o profesional para Social Media. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "After Effects"]}, {"carousels": [{"images": ["/static/diseno/social media/monpe/carrusel1/monpe-carrusel1.jpg", "/static/diseno/social media/monpe/carrusel1/monpe-carrusel2.jpg", "/static/diseno/social media/monpe/carrusel1/monpe-carrusel3.jpg", "/static/diseno/social media/monpe/carrusel1/monpe-carrusel4.jpg"], "title": "Carrusel 1"}], "catalog_type": "diseno", "category": "Social Media", "gallery": ["/static/diseno/social media/monpe/monpe-post1.jpg", "/static/diseno/social media/monpe/monpe-post2.jpg", "/static/diseno/social media/monpe/monpe-post3.jpg"], "icon": "\u25c6", "id": "local-dg-social-media-monpe", "image_href": "/static/diseno/social media/monpe/monpe-post1.jpg", "image_src": "/static/diseno/social media/monpe/monpe-post1.jpg", "media_count": 7, "mtime": 1774447859.2199733, "name": "Monpe", "price": "Cotizar", "rel_path": "/static/diseno/social media/monpe/monpe-post1.jpg", "tech_specs": "Dise\u00f1o profesional para Social Media. Archivo de alta resoluci\u00f3n listo para entrega/producci\u00f3n.", "thumb_class": "thumb-1", "tools": ["Photoshop", "After Effects"]}];
     window.KONNYX_CONFIG = {"brand_description": "Estudio de dise\u00f1o gr\u00e1fico y desarrollo web. Dise\u00f1amos identidades visuales estrat\u00e9gicas y construimos plataformas web de alto rendimiento y conversi\u00f3n.", "brand_name": "Konnyx", "brand_tagline": "Marcas que se ven y sitios que rinden", "email": "hola@konnyx.com", "instagram": "https://www.instagram.com/konnyxweb", "tiktok": "https://www.tiktok.com/@konnyxweb", "whatsapp_message": "Hola Konnyx, vengo de su sitio web y me gustar\u00eda cotizar un proyecto.", "whatsapp_number": "584241925167"};
   </script>
 
@@ -909,11 +1195,11 @@
         if (placeholder) placeholder.classList.add('hidden');
         galleryList.forEach(function (src, idx) {
           var wrap = document.createElement('div');
-          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950';
+          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center';
           var elImg = document.createElement('img');
           elImg.src = src;
           elImg.alt = (proj.name || 'Diseño') + ' — vista ' + (idx + 1);
-          elImg.className = 'w-full h-auto block object-contain';
+          elImg.className = 'w-auto max-w-full max-h-[76vh] h-auto block object-contain mx-auto';
           elImg.loading = idx === 0 ? 'eager' : 'lazy';
           wrap.appendChild(elImg);
           stack.appendChild(wrap);
@@ -945,11 +1231,168 @@
         waBtn.rel = 'noopener noreferrer';
       }
 
+      var carouselsWrap = document.getElementById('modal-carousels-wrap');
+      var carouselsList = Array.isArray(proj.carousels) ? proj.carousels : [];
+      if (carouselsWrap) {
+        carouselsWrap.innerHTML = '';
+        if (carouselsList.length) {
+          carouselsWrap.classList.remove('hidden');
+          carouselsList.forEach(function (car) {
+            var imgs = Array.isArray(car.images) ? car.images : [];
+            if (!imgs.length) return;
+            var idx = 0;
+
+            var box = document.createElement('div');
+            box.className = 'rounded-2xl border border-sky/25 bg-ink/50 p-4 space-y-3';
+
+            var header = document.createElement('div');
+            header.className = 'flex items-center justify-between gap-2';
+            var hTitle = document.createElement('h4');
+            hTitle.className = 'text-xs font-bold uppercase tracking-widest text-sky flex items-center gap-2';
+            hTitle.innerHTML = '<i class="fa-solid fa-layer-group"></i>';
+            var tSpan = document.createElement('span');
+            tSpan.textContent = car.title || 'Carrusel';
+            hTitle.appendChild(tSpan);
+
+            var counterEl = document.createElement('span');
+            counterEl.className = 'text-[11px] font-semibold text-mute';
+            counterEl.textContent = '1 / ' + imgs.length;
+
+            header.appendChild(hTitle);
+            header.appendChild(counterEl);
+
+            var stage = document.createElement('div');
+            stage.className = 'relative w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center';
+
+            var slideImg = document.createElement('img');
+            slideImg.src = imgs[0];
+            slideImg.alt = (car.title || 'Carrusel') + ' — 1';
+            slideImg.className = 'w-full max-h-[70vh] object-contain block transition-opacity duration-200';
+            stage.appendChild(slideImg);
+
+            var thumbsRow = document.createElement('div');
+            thumbsRow.className = 'flex gap-2 overflow-x-auto pb-1 no-scrollbar';
+
+            function renderSlide(newIdx) {
+              idx = (newIdx + imgs.length) % imgs.length;
+              slideImg.src = imgs[idx];
+              slideImg.alt = (car.title || 'Carrusel') + ' — ' + (idx + 1);
+              counterEl.textContent = (idx + 1) + ' / ' + imgs.length;
+              Array.from(thumbsRow.children).forEach(function (btn, bIdx) {
+                btn.className = 'w-16 h-16 rounded-lg overflow-hidden border-2 shrink-0 transition ' +
+                  (bIdx === idx ? 'border-sky shadow-md' : 'border-white/10 opacity-60 hover:opacity-100');
+              });
+            }
+
+            if (imgs.length > 1) {
+              var prevBtn = document.createElement('button');
+              prevBtn.type = 'button';
+              prevBtn.className = 'absolute left-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+              prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-xs"></i>';
+              prevBtn.onclick = function () { renderSlide(idx - 1); };
+
+              var nextBtn = document.createElement('button');
+              nextBtn.type = 'button';
+              nextBtn.className = 'absolute right-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+              nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-xs"></i>';
+              nextBtn.onclick = function () { renderSlide(idx + 1); };
+
+              stage.appendChild(prevBtn);
+              stage.appendChild(nextBtn);
+
+              imgs.forEach(function (src, sIdx) {
+                var tBtn = document.createElement('button');
+                tBtn.type = 'button';
+                tBtn.onclick = function () { renderSlide(sIdx); };
+                var tImg = document.createElement('img');
+                tImg.src = src;
+                tImg.alt = 'Slide ' + (sIdx + 1);
+                tImg.className = 'w-full h-full object-cover';
+                tBtn.appendChild(tImg);
+                thumbsRow.appendChild(tBtn);
+              });
+              renderSlide(0);
+            }
+
+            box.appendChild(header);
+            box.appendChild(stage);
+            if (imgs.length > 1) box.appendChild(thumbsRow);
+            carouselsWrap.appendChild(box);
+          });
+        } else {
+          carouselsWrap.classList.add('hidden');
+        }
+      }
+
       if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+
+      var scrollBox = document.getElementById('modal-scroll-box');
+      var outerBox = document.getElementById('modal-outer-box');
+      if (scrollBox) scrollBox.scrollTop = 0;
+      if (outerBox) outerBox.scrollTop = 0;
+      initModalGalleryAnimations();
+    }
+
+    var modalGalleryTimelines = [];
+
+    function clearModalGalleryAnimations() {
+      modalGalleryTimelines.forEach(function (tl) {
+        if (tl.scrollTrigger) tl.scrollTrigger.kill();
+        tl.kill();
+      });
+      modalGalleryTimelines = [];
+    }
+
+    function initModalGalleryAnimations() {
+      clearModalGalleryAnimations();
+      if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+      var gsap = window.gsap;
+      var ScrollTrigger = window.ScrollTrigger;
+      var scrollEl = window.innerWidth >= 1024
+        ? document.getElementById('modal-scroll-box')
+        : document.getElementById('modal-outer-box');
+      var stack = document.getElementById('modal-gallery-stack');
+      if (!scrollEl || !stack) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      var cards = stack.querySelectorAll('div');
+      cards.forEach(function (card) {
+        card.style.willChange = 'transform, opacity';
+        var tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            scroller: scrollEl,
+            start: 'top 95%',
+            end: 'bottom 5%',
+            scrub: 0.45
+          }
+        });
+        tl.fromTo(
+          card,
+          { scale: 0.93, opacity: 0.15, y: 24 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }
+        )
+        .to(card, { scale: 1, opacity: 1, y: 0, duration: 0.5 })
+        .to(card, { scale: 0.93, opacity: 0.15, y: -20, duration: 0.25, ease: 'power2.in' });
+
+        modalGalleryTimelines.push(tl);
+
+        var imgEl = card.querySelector('img');
+        if (imgEl && !imgEl.complete) {
+          imgEl.addEventListener('load', function () {
+            ScrollTrigger.refresh();
+          }, { once: true });
+        }
+      });
+
+      requestAnimationFrame(function () {
+        ScrollTrigger.refresh();
+      });
     }
 
     function closeModal() {
+      clearModalGalleryAnimations();
       currentActiveModalId = null;
       var modal = document.getElementById('projectModal');
       if (modal) modal.classList.add('hidden');
@@ -965,6 +1408,31 @@
         if (e.target === modalEl) closeModal();
       });
     }
+
+    (function () {
+      var stickyBar = document.getElementById('catalogo-diseno');
+      if (!stickyBar) return;
+      function updateStickyState() {
+        var isStuck = stickyBar.getBoundingClientRect().top <= 65 && window.scrollY > 40;
+        stickyBar.classList.toggle('sticky-bar-stuck', isStuck);
+      }
+      window.addEventListener('scroll', updateStickyState, { passive: true });
+      updateStickyState();
+
+      var pillsEl = document.getElementById('filter-pills-scroll');
+      var hintEl = document.getElementById('scroll-hint-bar');
+      if (pillsEl && hintEl) {
+        if (pillsEl.scrollWidth <= pillsEl.clientWidth + 4) {
+          hintEl.classList.add('hidden');
+        }
+        var hideHint = function () {
+          hintEl.classList.add('opacity-0');
+          setTimeout(function () { hintEl.classList.add('hidden'); }, 300);
+        };
+        pillsEl.addEventListener('scroll', hideHint, { once: true, passive: true });
+        pillsEl.addEventListener('touchstart', hideHint, { once: true, passive: true });
+      }
+    })();
   </script>
 </body>
 </html>
