@@ -1048,16 +1048,20 @@ def home():
     local_web = get_local_web_projects()
     base_web = _build_base_web_projects()
     reserved_web_imgs = {img for bp in base_web for img in (bp.get('gallery') or [])}
-    all_web = list(base_web)
-    existing_web_names = {p['name'].lower() for p in all_web}
+    ordered_base_web = list(reversed(base_web))
+    base_web_names = {p['name'].lower() for p in ordered_base_web}
+
+    # Lo más nuevo primero (proyectos nuevos subidos en static/web/ corren a los anteriores)
+    all_web = []
     for lp in local_web:
-        if lp.get('image_src') in reserved_web_imgs or lp.get('name', '').lower() in existing_web_names:
+        if lp.get('image_src') in reserved_web_imgs or lp.get('name', '').lower() in base_web_names:
             continue
         all_web.append(lp)
+    all_web.extend(ordered_base_web)
 
-    # Selección aleatoria de 10 trabajos de cada catálogo
-    preview_diseno = random.sample(all_diseno, min(10, len(all_diseno))) if all_diseno else []
-    preview_web = random.sample(all_web, min(10, len(all_web))) if all_web else []
+    # 2 filas en desktop: 10 proyectos de diseño (5x2) y 6 proyectos web (3x2), los más nuevos primero
+    preview_diseno = all_diseno[:10]
+    preview_web = all_web[:6]
 
     return render_template(
         'index.html',

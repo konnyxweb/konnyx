@@ -396,7 +396,7 @@
           data-gsap="grid">
           {% for p in preview_diseno %}
           <li class="project" data-category="diseno" data-gsap="card">
-            <a href="/diseno-grafico" class="project-link group">
+            <button type="button" onclick="openHomeDesignModal('{{ p.id }}')" class="project-link group w-full text-left cursor-pointer">
               <div class="thumb" data-gsap="media">
                 {% if p.image_src %}
                   <img src="{{ p.image_src }}" alt="{{ p.name }}" loading="lazy">
@@ -409,10 +409,14 @@
               <p class="project-cat text-sky">{{ p.category }}</p>
               <h3 class="text-base font-bold text-white group-hover:text-sky transition-colors line-clamp-1">{{ p.name }}</h3>
               <p class="text-xs text-mute line-clamp-2">{{ p.tech_specs }}</p>
-            </a>
+            </button>
           </li>
           {% endfor %}
         </ul>
+
+        <div class="mt-10 flex justify-center">
+          <a href="/diseno-grafico" class="btn-pillar btn-blue">Abrir todo el catálogo de diseño →</a>
+        </div>
       </div>
     </section>
 
@@ -440,7 +444,7 @@
           data-gsap="grid">
           {% for p in preview_web %}
           <li class="project" data-category="web" data-gsap="card">
-            <a href="/desarrollo-web" class="project-link group">
+            <button type="button" onclick="openHomeWebModal('{{ p.id }}')" class="project-link group w-full text-left cursor-pointer">
               <div class="thumb thumb-web" data-gsap="media">
                 {% if p.image_src %}
                   <img src="{{ p.image_src }}" alt="{{ p.name }}" loading="lazy">
@@ -453,10 +457,14 @@
               <p class="project-cat text-cyan">{{ p.category }}</p>
               <h3 class="text-base font-bold text-white group-hover:text-cyan transition-colors line-clamp-1">{{ p.name }}</h3>
               <p class="text-xs text-mute line-clamp-2">{{ p.tech_specs }}</p>
-            </a>
+            </button>
           </li>
           {% endfor %}
         </ul>
+
+        <div class="mt-10 flex justify-center">
+          <a href="/desarrollo-web" class="btn-pillar btn-cyan">Ver todo el catálogo web →</a>
+        </div>
         {% else %}
         <div class="rounded-2xl border border-line/70 bg-surface/40 p-8 sm:p-12 text-center max-w-xl mx-auto space-y-3">
           <div class="h-12 w-12 rounded-xl bg-cyan/10 border border-cyan/30 text-cyan flex items-center justify-center mx-auto text-xl">
@@ -845,6 +853,146 @@
     </div>
   </footer>
 
+  <!-- ========================================================================= -->
+  <!-- MODAL DISEÑO GRÁFICO EN INDEX (SPLIT BEHANCE) -->
+  <!-- ========================================================================= -->
+  <div id="homeDesignModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div id="hd-outer-box" class="relative w-full max-w-6xl max-h-[92vh] lg:h-[86vh] overflow-y-auto lg:overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+      <button onclick="closeHomeModals()" type="button" class="fixed lg:absolute top-5 right-5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-sky/50 transition-colors" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div id="hd-scroll-box" class="lg:col-span-8 lg:h-full lg:overflow-y-auto bg-ink/60 p-4 sm:p-6 order-2 lg:order-1">
+        <div class="w-full max-w-xl mx-auto space-y-4">
+          <div id="hd-gallery-stack" class="space-y-4"></div>
+          <div id="hd-carousels-wrap" class="hidden space-y-5"></div>
+          <div id="hd-placeholder" class="hidden aspect-[16/9] w-full rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center text-5xl font-black text-white/90">Aa</div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 lg:h-full lg:overflow-y-auto border-b lg:border-b-0 lg:border-l border-line bg-surface p-5 sm:p-7 flex flex-col justify-between gap-6 order-1 lg:order-2">
+        <div class="space-y-4 pr-8 lg:pr-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full border border-sky/40 bg-sky/10 px-3 py-0.5 text-xs font-semibold text-sky uppercase tracking-wider">Diseño Gráfico</span>
+            <span id="hd-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-xs text-mute uppercase tracking-wider">Categoría</span>
+          </div>
+          <h2 id="hd-title" class="font-display text-2xl sm:text-3xl font-bold text-paper leading-tight"></h2>
+          <div class="rounded-2xl border border-line/60 bg-ink/50 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-sky mb-1.5">Ficha Técnica & Especificaciones</h4>
+            <p id="hd-specs" class="text-sm leading-relaxed text-slate-300"></p>
+          </div>
+          <div class="space-y-3 text-xs text-mute">
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Herramientas utilizadas:</span>
+              <div id="hd-tools" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <span class="block uppercase tracking-wider text-[10px]">Presupuesto:</span>
+              <span id="hd-price" class="text-sm font-bold text-paper">Cotizar</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-line flex flex-col gap-2.5">
+          <a id="hd-wa-btn" href="#" target="_blank" rel="noopener" class="btn-whatsapp w-full justify-center py-3 text-xs uppercase tracking-wider font-bold">
+            <i class="fa-brands fa-whatsapp text-base"></i> Cotizar este arte por WhatsApp
+          </a>
+          <a href="/diseno-grafico" class="w-full text-center rounded-full border border-sky/35 bg-sky/10 px-5 py-2.5 text-xs font-semibold text-sky hover:bg-sky/20 transition">
+            Ir al catálogo completo de diseño →
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DESARROLLO WEB EN INDEX (FICHA TÉCNICA INTERACTIVA) -->
+  <!-- ========================================================================= -->
+  <div id="homeWebModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md hidden p-3 sm:p-5 transition-all">
+    <div id="hw-scroll-box" class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-line bg-surface p-5 sm:p-8 shadow-2xl space-y-7">
+      <button onclick="closeHomeModals()" type="button" class="sticky top-0 float-right z-20 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink/90 text-mute hover:text-white hover:border-cyan/50 transition-colors" aria-label="Cerrar">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2 pr-10">
+          <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 text-[11px] font-semibold text-cyan uppercase tracking-wider">Desarrollo Web</span>
+          <span id="hw-category" class="rounded-full border border-white/10 bg-ink/60 px-3 py-0.5 text-[11px] text-mute uppercase tracking-wider"></span>
+        </div>
+        <h2 id="hw-title" class="font-display text-2xl sm:text-4xl font-bold text-paper leading-tight"></h2>
+        <p id="hw-short-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl"></p>
+
+        <div class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center">
+          <img id="hw-img" src="" alt="" class="hidden w-full h-full object-cover object-top transition-all duration-300">
+          <div id="hw-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#081022] via-[#0f172a] to-[#0a192f]">
+            <div class="w-14 h-14 rounded-2xl border border-cyan/30 bg-cyan/10 flex items-center justify-center text-cyan text-2xl mb-3">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <p id="hw-placeholder-domain" class="text-sm font-mono text-cyan"></p>
+          </div>
+          <button id="hw-prev-btn" type="button" onclick="stepHomeWebGallery(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+          <button id="hw-next-btn" type="button" onclick="stepHomeWebGallery(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/80 text-white hover:border-cyan transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a id="hw-visit-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-110 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow transition">
+            Visitar sitio web <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" onclick="closeHomeModals()" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-ink/60 hover:border-cyan/50 px-5 py-2.5 text-xs font-semibold text-mute hover:text-white transition">
+            Volver al inicio
+          </button>
+        </div>
+      </div>
+
+      <div id="hw-gallery-wrap" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5"><i class="fa-regular fa-images"></i> Galería Visual</h4>
+          <span id="hw-gallery-counter" class="text-[11px] text-mute"></span>
+        </div>
+        <div id="hw-gallery-thumbs" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div class="rounded-2xl border border-line/60 bg-ink/50 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5"><i class="fa-solid fa-layer-group"></i> Descripción del Proyecto</h4>
+        <p id="hw-specs" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5"><i class="fa-solid fa-list-check"></i> Funcionalidades Visibles</h4>
+        <div id="hw-features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="hw-highlights-wrap" class="hidden rounded-2xl border border-cyan/20 bg-cyan/5 p-4">
+          <span id="hw-highlights-label" class="block text-[11px] font-bold uppercase tracking-wider text-cyan mb-2"></span>
+          <div id="hw-highlights" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan flex items-center gap-1.5"><i class="fa-solid fa-microchip"></i> Ficha Técnica</h4>
+        <div id="hw-tech-sheet" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div id="hw-participation-wrap" class="hidden rounded-2xl border border-line/60 bg-ink/40 p-5">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-cyan mb-2 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i> Mi Participación · Alcance Konnyx</h4>
+        <p id="hw-participation" class="text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <div class="pt-5 border-t border-line flex flex-wrap items-center gap-3">
+        <a id="hw-wa-btn" href="#" target="_blank" rel="noopener" class="btn-whatsapp flex-1 justify-center py-3 text-xs uppercase tracking-wider font-bold">
+          <i class="fa-brands fa-whatsapp text-base"></i> Cotizar proyecto como este
+        </a>
+        <a href="/desarrollo-web" class="rounded-full border border-cyan/35 bg-cyan/10 px-5 py-3 text-xs font-semibold text-cyan hover:bg-cyan/20 transition">
+          Ver todo el catálogo →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datos inyectados desde Flask -->
+  <script>
+    window.HOME_DESIGN_DATA = {{ preview_diseno | tojson }};
+    window.HOME_WEB_DATA = {{ preview_web | tojson }};
+    window.KONNYX_CONFIG = {{ config | tojson }};
+  </script>
+
   <!-- GSAP 3 + ScrollTrigger (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -852,6 +1000,326 @@
   <script src="js/gsap-animations.js"></script>
   <!-- Lógica interactiva principal -->
   <script src="js/main.js"></script>
+
+  <script>
+    var hdTimelines = [];
+    var hwGallery = [];
+    var hwGalleryIdx = 0;
+
+    function clearHomeDesignAnimations() {
+      hdTimelines.forEach(function (tl) {
+        if (tl.scrollTrigger) tl.scrollTrigger.kill();
+        tl.kill();
+      });
+      hdTimelines = [];
+    }
+
+    function initHomeDesignAnimations() {
+      clearHomeDesignAnimations();
+      if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+      var scrollEl = window.innerWidth >= 1024
+        ? document.getElementById('hd-scroll-box')
+        : document.getElementById('hd-outer-box');
+      var stack = document.getElementById('hd-gallery-stack');
+      if (!scrollEl || !stack) return;
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      stack.querySelectorAll('div').forEach(function (card) {
+        card.style.willChange = 'transform, opacity';
+        var tl = window.gsap.timeline({
+          scrollTrigger: { trigger: card, scroller: scrollEl, start: 'top 95%', end: 'bottom 5%', scrub: 0.45 }
+        });
+        tl.fromTo(card, { scale: 0.93, opacity: 0.15, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' })
+          .to(card, { scale: 1, opacity: 1, y: 0, duration: 0.5 })
+          .to(card, { scale: 0.93, opacity: 0.15, y: -20, duration: 0.25, ease: 'power2.in' });
+        hdTimelines.push(tl);
+        var imgEl = card.querySelector('img');
+        if (imgEl && !imgEl.complete) {
+          imgEl.addEventListener('load', function () { window.ScrollTrigger.refresh(); }, { once: true });
+        }
+      });
+      requestAnimationFrame(function () { window.ScrollTrigger.refresh(); });
+    }
+
+    function openHomeDesignModal(id) {
+      var proj = (window.HOME_DESIGN_DATA || []).find(function (p) { return p.id === id; });
+      if (!proj) return;
+      document.getElementById('hd-title').textContent = proj.name || '';
+      document.getElementById('hd-category').textContent = proj.category || '';
+      document.getElementById('hd-specs').textContent = proj.tech_specs || 'Especificaciones técnicas a consultar con Konnyx.';
+      document.getElementById('hd-price').textContent = proj.price || 'Cotizar';
+
+      var stack = document.getElementById('hd-gallery-stack');
+      var placeholder = document.getElementById('hd-placeholder');
+      var galleryList = Array.isArray(proj.gallery) && proj.gallery.length ? proj.gallery : (proj.image_src ? [proj.image_src] : []);
+      stack.innerHTML = '';
+      if (galleryList.length) {
+        placeholder.classList.add('hidden');
+        galleryList.forEach(function (src, idx) {
+          var wrap = document.createElement('div');
+          wrap.className = 'w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-950 flex items-center justify-center';
+          var elImg = document.createElement('img');
+          elImg.src = src;
+          elImg.alt = (proj.name || 'Diseño') + ' — vista ' + (idx + 1);
+          elImg.className = 'w-auto max-w-full max-h-[76vh] h-auto block object-contain mx-auto';
+          elImg.loading = idx === 0 ? 'eager' : 'lazy';
+          wrap.appendChild(elImg);
+          stack.appendChild(wrap);
+        });
+      } else {
+        placeholder.classList.remove('hidden');
+        placeholder.textContent = proj.icon || 'Aa';
+      }
+
+      var carouselsWrap = document.getElementById('hd-carousels-wrap');
+      var carouselsList = Array.isArray(proj.carousels) ? proj.carousels : [];
+      carouselsWrap.innerHTML = '';
+      if (carouselsList.length) {
+        carouselsWrap.classList.remove('hidden');
+        carouselsList.forEach(function (car) {
+          var imgs = Array.isArray(car.images) ? car.images : [];
+          if (!imgs.length) return;
+          var idx = 0;
+          var box = document.createElement('div');
+          box.className = 'rounded-2xl border border-sky/25 bg-ink/50 p-4 space-y-3';
+          var header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2';
+          var hTitle = document.createElement('h4');
+          hTitle.className = 'text-xs font-bold uppercase tracking-widest text-sky flex items-center gap-2';
+          hTitle.innerHTML = '<i class="fa-solid fa-layer-group"></i>';
+          var tSpan = document.createElement('span');
+          tSpan.textContent = car.title || 'Carrusel';
+          hTitle.appendChild(tSpan);
+          var counterEl = document.createElement('span');
+          counterEl.className = 'text-[11px] font-semibold text-mute';
+          counterEl.textContent = '1 / ' + imgs.length;
+          header.appendChild(hTitle);
+          header.appendChild(counterEl);
+
+          var stage = document.createElement('div');
+          stage.className = 'relative w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center';
+          var slideImg = document.createElement('img');
+          slideImg.src = imgs[0];
+          slideImg.className = 'w-full max-h-[70vh] object-contain block';
+          stage.appendChild(slideImg);
+
+          var thumbsRow = document.createElement('div');
+          thumbsRow.className = 'flex gap-2 overflow-x-auto pb-1 no-scrollbar';
+          function renderSlide(newIdx) {
+            idx = (newIdx + imgs.length) % imgs.length;
+            slideImg.src = imgs[idx];
+            counterEl.textContent = (idx + 1) + ' / ' + imgs.length;
+            Array.from(thumbsRow.children).forEach(function (btn, bIdx) {
+              btn.className = 'w-16 h-16 rounded-lg overflow-hidden border-2 shrink-0 transition ' + (bIdx === idx ? 'border-sky shadow-md' : 'border-white/10 opacity-60 hover:opacity-100');
+            });
+          }
+          if (imgs.length > 1) {
+            var prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'absolute left-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+            prevBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-xs"></i>';
+            prevBtn.onclick = function () { renderSlide(idx - 1); };
+            var nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'absolute right-2.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full border border-white/20 bg-ink/85 text-white hover:border-sky transition flex items-center justify-center';
+            nextBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-xs"></i>';
+            nextBtn.onclick = function () { renderSlide(idx + 1); };
+            stage.appendChild(prevBtn);
+            stage.appendChild(nextBtn);
+            imgs.forEach(function (src, sIdx) {
+              var tBtn = document.createElement('button');
+              tBtn.type = 'button';
+              tBtn.onclick = function () { renderSlide(sIdx); };
+              var tImg = document.createElement('img');
+              tImg.src = src;
+              tImg.className = 'w-full h-full object-cover';
+              tBtn.appendChild(tImg);
+              thumbsRow.appendChild(tBtn);
+            });
+            renderSlide(0);
+          }
+          box.appendChild(header);
+          box.appendChild(stage);
+          if (imgs.length > 1) box.appendChild(thumbsRow);
+          carouselsWrap.appendChild(box);
+        });
+      } else {
+        carouselsWrap.classList.add('hidden');
+      }
+
+      var toolsEl = document.getElementById('hd-tools');
+      toolsEl.innerHTML = '';
+      (proj.tools || ['Illustrator', 'Figma']).forEach(function (t) {
+        var sp = document.createElement('span');
+        sp.className = 'rounded-full border border-line bg-surface/50 px-2.5 py-0.5 text-[11px] text-slate-300';
+        sp.textContent = t;
+        toolsEl.appendChild(sp);
+      });
+
+      var waBtn = document.getElementById('hd-wa-btn');
+      var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el diseño "' + proj.name + '" (' + proj.category + ') de su portafolio y quiero cotizarlo.';
+      waBtn.href = 'https://wa.me/' + window.KONNYX_CONFIG.whatsapp_number + '?text=' + encodeURIComponent(msg);
+
+      document.getElementById('homeDesignModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('hd-scroll-box').scrollTop = 0;
+      document.getElementById('hd-outer-box').scrollTop = 0;
+      initHomeDesignAnimations();
+    }
+
+    function renderHomeWebGallery() {
+      var img = document.getElementById('hw-img');
+      var placeholder = document.getElementById('hw-placeholder');
+      var prevBtn = document.getElementById('hw-prev-btn');
+      var nextBtn = document.getElementById('hw-next-btn');
+      var wrap = document.getElementById('hw-gallery-wrap');
+      var thumbs = document.getElementById('hw-gallery-thumbs');
+      var counter = document.getElementById('hw-gallery-counter');
+      if (!hwGallery.length) {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+      placeholder.classList.add('hidden');
+      img.src = hwGallery[hwGalleryIdx];
+      img.classList.remove('hidden');
+      var hasMulti = hwGallery.length > 1;
+      prevBtn.classList.toggle('hidden', !hasMulti);
+      nextBtn.classList.toggle('hidden', !hasMulti);
+      wrap.classList.toggle('hidden', !hasMulti);
+      if (hasMulti) {
+        counter.textContent = (hwGalleryIdx + 1) + ' / ' + hwGallery.length;
+        thumbs.innerHTML = '';
+        hwGallery.forEach(function (src, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.onclick = function () { hwGalleryIdx = idx; renderHomeWebGallery(); };
+          b.className = 'w-24 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition ' + (idx === hwGalleryIdx ? 'border-cyan shadow-md' : 'border-white/10 opacity-65 hover:opacity-100');
+          var ti = document.createElement('img');
+          ti.src = src;
+          ti.className = 'w-full h-full object-cover object-top';
+          b.appendChild(ti);
+          thumbs.appendChild(b);
+        });
+      }
+    }
+
+    function stepHomeWebGallery(delta) {
+      if (!hwGallery.length) return;
+      hwGalleryIdx = (hwGalleryIdx + delta + hwGallery.length) % hwGallery.length;
+      renderHomeWebGallery();
+    }
+
+    function openHomeWebModal(id) {
+      var proj = (window.HOME_WEB_DATA || []).find(function (p) { return p.id === id; });
+      if (!proj) return;
+      document.getElementById('hw-title').textContent = proj.name || '';
+      document.getElementById('hw-category').textContent = proj.category || '';
+      document.getElementById('hw-short-desc').textContent = proj.short_description || '';
+      document.getElementById('hw-specs').textContent = proj.tech_specs || '';
+      document.getElementById('hw-placeholder-domain').textContent = (proj.demo_url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+      var visitBtn = document.getElementById('hw-visit-btn');
+      if (proj.demo_url) { visitBtn.href = proj.demo_url; visitBtn.classList.remove('hidden'); }
+      else { visitBtn.classList.add('hidden'); }
+
+      hwGallery = Array.isArray(proj.gallery) && proj.gallery.length ? proj.gallery : (proj.image_src ? [proj.image_src] : []);
+      hwGalleryIdx = 0;
+      renderHomeWebGallery();
+
+      var featEl = document.getElementById('hw-features');
+      featEl.innerHTML = '';
+      (proj.features || []).forEach(function (feat) {
+        var box = document.createElement('div');
+        box.className = 'flex items-center gap-2.5 rounded-xl border border-line/60 bg-ink/40 px-3.5 py-2.5 text-xs text-slate-200';
+        box.innerHTML = '<i class="fa-solid fa-check text-cyan text-[11px] shrink-0"></i>';
+        var sp = document.createElement('span');
+        sp.textContent = feat;
+        box.appendChild(sp);
+        featEl.appendChild(box);
+      });
+
+      var hlWrap = document.getElementById('hw-highlights-wrap');
+      var hlBox = document.getElementById('hw-highlights');
+      var hls = proj.highlights || [];
+      if (hls.length) {
+        document.getElementById('hw-highlights-label').textContent = proj.highlights_label || 'Destacados';
+        hlBox.innerHTML = '';
+        hls.forEach(function (it) {
+          var s = document.createElement('span');
+          s.className = 'rounded-full border border-cyan/30 bg-ink/70 px-3 py-1 text-xs font-medium text-paper';
+          s.textContent = it;
+          hlBox.appendChild(s);
+        });
+        hlWrap.classList.remove('hidden');
+      } else {
+        hlWrap.classList.add('hidden');
+      }
+
+      var sheetEl = document.getElementById('hw-tech-sheet');
+      var ts = proj.tech_sheet || {};
+      var fields = [
+        ['Tipo de proyecto', ts.tipo || proj.project_type || 'Información no publicada'],
+        ['Categoría', ts.categoria || proj.category || 'Información no publicada'],
+        ['Plataforma', ts.plataforma || 'Información no publicada'],
+        ['Arquitectura', ts.arquitectura || 'Información no publicada'],
+        ['Frontend', ts.frontend || 'Información no publicada'],
+        ['Backend', ts.backend || 'Información no publicada'],
+        ['Base de datos', ts.base_datos || 'Información no publicada'],
+        ['Integraciones', ts.integraciones || 'Información no publicada'],
+        ['Herramientas', ts.herramientas || 'Información no publicada'],
+        ['Optimización', ts.optimizacion || 'Información no publicada'],
+        ['SEO técnico', ts.seo_tecnico || 'Información no publicada'],
+        ['Responsive', ts.responsive || 'Información no publicada']
+      ];
+      sheetEl.innerHTML = '';
+      fields.forEach(function (pair) {
+        var c = document.createElement('div');
+        c.className = 'rounded-xl border border-line/50 bg-ink/35 p-3';
+        var l = document.createElement('span');
+        l.className = 'block text-[10px] font-bold uppercase tracking-wider text-cyan mb-1';
+        l.textContent = pair[0];
+        var v = document.createElement('span');
+        v.className = pair[1] === 'Información no publicada' ? 'text-mute italic' : 'text-paper font-medium';
+        v.textContent = pair[1];
+        c.appendChild(l); c.appendChild(v);
+        sheetEl.appendChild(c);
+      });
+
+      var partWrap = document.getElementById('hw-participation-wrap');
+      if (proj.participation) {
+        document.getElementById('hw-participation').textContent = proj.participation;
+        partWrap.classList.remove('hidden');
+      } else {
+        partWrap.classList.add('hidden');
+      }
+
+      var waBtn = document.getElementById('hw-wa-btn');
+      var msg = 'Hola ' + window.KONNYX_CONFIG.brand_name + ', me interesa el proyecto web "' + proj.name + '" (' + proj.category + ') de su portafolio y quiero cotizar una solución similar.';
+      waBtn.href = 'https://wa.me/' + window.KONNYX_CONFIG.whatsapp_number + '?text=' + encodeURIComponent(msg);
+
+      document.getElementById('homeWebModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('hw-scroll-box').scrollTop = 0;
+    }
+
+    function closeHomeModals() {
+      clearHomeDesignAnimations();
+      document.getElementById('homeDesignModal').classList.add('hidden');
+      document.getElementById('homeWebModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeHomeModals();
+    });
+    ['homeDesignModal', 'homeWebModal'].forEach(function (mid) {
+      var el = document.getElementById(mid);
+      if (el) el.addEventListener('click', function (e) { if (e.target === el) closeHomeModals(); });
+    });
+  </script>
 </body>
 
 </html>
