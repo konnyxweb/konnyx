@@ -821,17 +821,13 @@ def get_local_diseno_projects():
                     ]
                     rel_url = gallery_urls[0]
 
-                    # Determinar herramientas según categoría
+                    # Determinar herramientas según categoría (sin Photoshop, Figma ni After Effects)
                     cat_lower = cat_folder.lower()
-                    tools = ['Illustrator', 'Photoshop']
+                    tools = ['Illustrator']
                     if 'logo' in cat_lower or 'identidad' in cat_lower:
-                        tools = ['Illustrator', 'Figma']
+                        tools = ['Illustrator', 'ChatGPT']
                     elif 'tarjeta' in cat_lower or 'empaque' in cat_lower or 'packaging' in cat_lower:
-                        tools = ['Illustrator', 'InDesign', 'Photoshop']
-                    elif 'redes' in cat_lower or 'social' in cat_lower:
-                        tools = ['Photoshop', 'After Effects']
-                    elif 'flyer' in cat_lower or 'afiche' in cat_lower:
-                        tools = ['Photoshop', 'Illustrator']
+                        tools = ['Illustrator', 'InDesign']
 
                     # Buscar .txt por nombre base (ej. maiquetia.txt) en la categoría o dentro de la subcarpeta
                     txt_candidates = [
@@ -883,6 +879,14 @@ def get_local_diseno_projects():
                             pass
 
                     safe_id = f"local-dg-{cat_folder.lower()}-{base_raw.lower()}".replace(' ', '-')
+                    # Normalizar etiquetas finales: quitar Photoshop, Figma y After Effects; asegurar Illustrator (+ ChatGPT en logos)
+                    blocked_tools = {'photoshop', 'figma', 'after effects'}
+                    clean_tools = [t for t in tools if t.strip().lower() not in blocked_tools]
+                    if not any(t.strip().lower() == 'illustrator' for t in clean_tools):
+                        clean_tools.insert(0, 'Illustrator')
+                    if ('logo' in cat_lower or 'identidad' in cat_lower) and not any(t.strip().lower() == 'chatgpt' for t in clean_tools):
+                        clean_tools.append('ChatGPT')
+                    tools = clean_tools
                     carousels_list = sorted(
                         sub_carousels.get(group_key, []),
                         key=lambda c: c['title'].lower()
