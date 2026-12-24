@@ -160,6 +160,7 @@
           </a>
         </li>
 
+        {% include 'partials/blog_mega_desktop.html' %}
         <li><a class="nav-link hover:text-paper transition-colors" href="/#contacto">Contacto</a></li>
       </ul>
 
@@ -213,6 +214,7 @@
             <span class="h-2 w-2 rounded-full bg-cyan animate-pulse"></span>
           </a>
         </li>
+        {% include 'partials/blog_mega_mobile.html' %}
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
         <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu página Sobre mí y me gustaría conversar.' | urlencode }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a>
         </li>
@@ -757,6 +759,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="/js/gsap-animations.js"></script>
   <script src="/js/main.js"></script>
+  <!-- Efecto temporal de nieve (auto-desactiva el 6 de enero de 2027) -->
+  <script src="/js/snow-temp.js" defer></script>
 </body>
 
 </html>

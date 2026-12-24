@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ post.meta_title or (post.title ~ ' | ' ~ config.brand_name) }}</title>
+  <meta name="description" content="{{ post.meta_description or post.excerpt }}" />
+  {% if post.meta_keywords %}
+  <meta name="keywords" content="{{ post.meta_keywords }}" />
+  {% endif %}
+  <meta name="theme-color" content="#020617" />
+  <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/blog/{{ post.slug }}" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{{ post.meta_title or post.title }}" />
+  <meta property="og:description" content="{{ post.meta_description or post.excerpt }}" />
+  <meta property="og:url" content="{{ request.url_root.rstrip('/') }}/blog/{{ post.slug }}" />
+  {% if post.featured_image %}
+  <meta property="og:image" content="{{ request.url_root.rstrip('/') }}{{ post.featured_image }}" />
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ post.meta_title or post.title }}" />
+  <meta name="twitter:description" content="{{ post.meta_description or post.excerpt }}" />
+
+  <!-- JSON-LD BlogPosting -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ post.title | tojson }},
+    "description": {{ (post.meta_description or post.excerpt) | tojson }},
+    {% if post.featured_image %}
+    "image": {{ (request.url_root.rstrip('/') ~ post.featured_image) | tojson }},
+    {% endif %}
+    "datePublished": {{ post.iso_date | tojson }},
+    "dateModified": {{ post.iso_updated | tojson }},
+    "author": { "@type": "Organization", "name": {{ config.brand_name | tojson }} },
+    "publisher": { "@type": "Organization", "name": {{ config.brand_name | tojson }} }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: '#020617', surface: '#0F172A', line: '#1E293B', paper: '#F8FAFC', mute: '#94A3B8', brand: '#2563EB', sky: '#60A5FA', cyan: '#22D3EE', wa: '#25D366' },
+          fontFamily: { display: ['Inter', 'sans-serif'], sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .blog-prose h2 { font-size: 1.55rem; font-weight: 800; color: #F8FAFC; margin-top: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
+    .blog-prose h3 { font-size: 1.2rem; font-weight: 700; color: #60A5FA; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    .blog-prose p { color: #CBD5E1; line-height: 1.8; margin-bottom: 1.15rem; font-size: 1.02rem; }
+    .blog-prose ul, .blog-prose ol { color: #CBD5E1; margin: 1rem 0 1.25rem 1.4rem; space-y: 0.4rem; list-style: disc; }
+    .blog-prose ol { list-style: decimal; }
+    .blog-prose li { margin-bottom: 0.4rem; line-height: 1.7; }
+    .blog-prose blockquote { border-left: 3px solid #22D3EE; padding: 0.85rem 1.25rem; background: rgba(15,23,42,0.8); border-radius: 0.75rem; color: #E2E8F0; margin: 1.5rem 0; font-style: italic; }
+    .blog-prose a { color: #22D3EE; text-decoration: underline; }
+    .blog-prose code { background: #0F172A; border: 1px solid #1E293B; padding: 0.15rem 0.4rem; border-radius: 0.35rem; font-size: 0.9em; color: #60A5FA; }
+  </style>
+</head>
+
+<body class="bg-ink text-paper font-sans antialiased min-h-screen flex flex-col">
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Principal">
+      <a href="/#inicio" class="flex items-center gap-2"><img src="/static/logo.png" alt="Konnyx" class="h-8 md:h-9 w-auto object-contain" /></a>
+      <ul class="hidden items-center gap-6 text-sm font-medium text-mute md:flex">
+        <li><a class="nav-link hover:text-paper" href="/#diseno-grafico">Servicios</a></li>
+        <li><a class="nav-link hover:text-paper" href="/sobre-mi">Sobre mí</a></li>
+        {% include 'partials/blog_mega_desktop.html' %}
+        <li><a class="nav-link text-sky font-semibold" href="/catalogo">Crea tu Catálogo Digital</a></li>
+      </ul>
+      <a href="https://wa.me/{{ config.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Hablemos</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 pt-28 pb-20">
+    <article class="mx-auto max-w-[740px] px-5">
+      <!-- Breadcrumb -->
+      <nav class="text-xs text-mute mb-6 flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-paper">Inicio</a><span>/</span>
+        <a href="/blog" class="hover:text-paper">Blog</a><span>/</span>
+        <a href="/blog?categoria={{ post.category | urlencode }}" class="text-sky hover:underline">{{ post.category }}</a><span>/</span>
+        <span class="text-paper truncate max-w-[220px]">{{ post.title }}</span>
+      </nav>
+
+      {% if not post.is_published %}
+      <div class="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300">
+        Vista previa de borrador (solo visible para el administrador)
+      </div>
+      {% endif %}
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-mute mb-4">
+        <span class="rounded-full border border-cyan/40 bg-cyan/10 px-3 py-0.5 font-semibold text-cyan uppercase tracking-wider">{{ post.category }}</span>
+        <span><i class="fa-regular fa-calendar mr-1 text-sky"></i>{{ post.display_date }}</span>
+        <span>•</span>
+        <span><i class="fa-regular fa-clock mr-1 text-cyan"></i>{{ post.reading_time }} min de lectura</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-paper leading-[1.1] tracking-tight">
+        {{ post.title }}
+      </h1>
+
+      {% if post.excerpt %}
+      <p class="mt-4 text-base sm:text-lg text-mute leading-relaxed">{{ post.excerpt }}</p>
+      {% endif %}
+
+      {% if post.featured_image %}
+      <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-surface">
+        <img src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" class="w-full h-auto max-h-[440px] object-cover" />
+      </div>
+      {% endif %}
+
+      <!-- Cuerpo del artículo -->
+      <div class="blog-prose mt-10">
+        {{ rendered_content | safe }}
+      </div>
+
+      {% if post.tag_list %}
+      <div class="mt-10 pt-6 border-t border-line flex flex-wrap gap-2">
+        {% for t in post.tag_list %}
+        <span class="rounded-full border border-line bg-surface px-3 py-1 text-xs text-mute">#{{ t }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- CTA Principal -->
+      <div class="mt-12 rounded-3xl border border-cyan/30 bg-gradient-to-br from-brand/15 via-surface to-cyan/10 p-6 sm:p-8 text-center space-y-4">
+        <h2 class="font-display text-2xl font-bold text-paper">¿Aplicamos esto en tu negocio?</h2>
+        <p class="text-sm text-mute max-w-lg mx-auto">Cuéntanos tu idea y construyamos juntos tu identidad visual, sitio web o catálogo digital.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ ('Hola Konnyx, leí "' ~ post.title ~ '" en tu blog y quiero consultar por un proyecto.') | urlencode }}"
+             target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-xs">
+            <i class="fa-brands fa-whatsapp text-base"></i> Hablemos por WhatsApp
+          </a>
+          <a href="/blog" class="btn-ghost text-xs">← Volver al Blog</a>
+        </div>
+      </div>
+    </article>
+
+    {% if related_posts %}
+    <section class="mx-auto max-w-6xl px-5 mt-20 pt-12 border-t border-line">
+      <h2 class="font-display text-2xl font-bold text-paper mb-6">Artículos relacionados</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {% for rp in related_posts %}
+        <a href="/blog/{{ rp.slug }}" class="rounded-2xl border border-line bg-surface/80 p-5 hover:border-cyan/50 transition block space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-cyan">{{ rp.category }}</span>
+          <h3 class="font-display text-base font-bold text-paper line-clamp-2">{{ rp.title }}</h3>
+          <span class="block text-[11px] text-mute">{{ rp.display_date }} · {{ rp.reading_time }} min</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="border-t border-line mt-auto">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-mute md:flex-row md:px-8">
+      <p>© 2026 {{ config.brand_name }}. Todos los derechos reservados.</p>
+      <a href="/blog" class="hover:text-paper">Explorar Blog</a>
+    </div>
+  </footer>
+  <!-- Efecto temporal de nieve (auto-desactiva el 6 de enero de 2027) -->
+  <script src="/js/snow-temp.js" defer></script>
+</body>
+</html>

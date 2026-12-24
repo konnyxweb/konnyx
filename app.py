@@ -6,8 +6,9 @@ import re
 import unicodedata
 import time
 from datetime import datetime
-from flask import Flask, render_template, jsonify, send_from_directory, request, redirect, flash, url_for
+from flask import Flask, render_template, jsonify, send_from_directory, request, redirect, flash, url_for, Response
 from werkzeug.utils import secure_filename
+from extensions import db, migrate, csrf
 
 # ==============================================================================
 # KONNYX — Plataforma Web Oficial + Catálogos de Diseño Gráfico y Desarrollo Web
@@ -41,6 +42,36 @@ CONFIG = {
     'instagram': 'https://www.instagram.com/konnyxweb',
     'tiktok': 'https://www.tiktok.com/@konnyxweb'
 }
+
+# --- BASE DE DATOS & BLUEPRINT BLOG ---
+_db_url = os.environ.get('DATABASE_URL', '').strip()
+if _db_url.startswith('postgres://'):
+    _db_url = _db_url.replace('postgres://', 'postgresql://', 1)
+if not _db_url:
+    os.makedirs(os.path.join(base_dir, 'instance'), exist_ok=True)
+    _db_url = 'sqlite:///' + os.path.join(base_dir, 'instance', 'konnyx_blog.db')
+
+app.config['SQLALCHEMY_DATABASE_URI'] = _db_url
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['KONNYX_CONFIG'] = CONFIG
+
+db.init_app(app)
+migrate.init_app(app, db)
+csrf.init_app(app)
+
+from blueprints.blog import blog_bp  # noqa: E402
+from blueprints.blog.models import Post  # noqa: E402
+from blueprints.blog.services import get_blog_menu_data, get_home_blog_posts  # noqa: E402
+
+app.register_blueprint(blog_bp)
+
+with app.app_context():
+    db.create_all()
+
+
+@app.context_processor
+def inject_blog_menu():
+    return {'blog_menu': get_blog_menu_data()}
 
 
 # ==============================================================================
@@ -1071,7 +1102,8 @@ def home():
         'index.html',
         config=CONFIG,
         preview_diseno=preview_diseno,
-        preview_web=preview_web
+        preview_web=preview_web,
+        blog_posts=get_home_blog_posts(3)
     )
 
 
@@ -1173,6 +1205,7 @@ def admin():
 
 
 @app.route('/admin/upload', methods=['POST'])
+@csrf.exempt
 def admin_upload():
     """Procesa la subida de un nuevo trabajo con su foto y metadatos a static/."""
     try:
@@ -1219,6 +1252,7 @@ def admin_upload():
 
 
 @app.route('/admin/delete', methods=['POST'])
+@csrf.exempt
 def admin_delete():
     """Elimina una foto y su archivo de metadatos desde el admin."""
     try:
@@ -1250,6 +1284,36 @@ def api_web():
     local_projects = get_local_web_projects()
     projects = local_projects if local_projects else list(BASE_WEB_PROJECTS)
     return jsonify({'status': 'success', 'projects': projects})
+
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    base_url = request.url_root.rstrip('/')
+    if not base_url or 'localhost' in base_url or '127.0.0.1' in base_url:
+        base_url = os.environ.get('SITE_URL', 'https://konnyx.com').rstrip('/')
+
+    static_pages = [
+        ('/', 'weekly', '1.0'),
+        ('/diseno-grafico', 'weekly', '0.9'),
+        ('/desarrollo-web', 'weekly', '0.9'),
+        ('/catalogo', 'weekly', '0.8'),
+        ('/sobre-mi', 'monthly', '0.8'),
+        ('/blog', 'daily', '0.9'),
+    ]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, freq, prio in static_pages:
+        lines.append(f'  <url><loc>{base_url}{path}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>')
+
+    posts = Post.query.filter_by(is_published=True).order_by(Post.published_at.desc()).all()
+    for p in posts:
+        lastmod = (p.updated_at or p.published_at or p.created_at).strftime('%Y-%m-%d')
+        lines.append(
+            f'  <url><loc>{base_url}/blog/{p.slug}</loc><lastmod>{lastmod}</lastmod>'
+            f'<changefreq>monthly</changefreq><priority>0.8</priority></url>'
+        )
+    lines.append('</urlset>')
+    return Response('\n'.join(lines), mimetype='application/xml')
 
 
 @app.route('/static/<path:filename>')

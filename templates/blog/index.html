@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ3PRM8P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog — {{ config.brand_name }} | Diseño Gráfico, Desarrollo Web &amp; Estrategia Digital</title>
+  <meta name="description" content="Artículos, guías y recursos sobre diseño gráfico, branding, desarrollo web, catálogos digitales e inteligencia artificial aplicada." />
+  <meta name="theme-color" content="#020617" />
+  <link rel="canonical" href="https://konnyx.com/blog" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <link rel="apple-touch-icon" href="/static/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#020617', surface: '#0F172A', line: '#1E293B', paper: '#F8FAFC',
+            mute: '#94A3B8', brand: '#2563EB', sky: '#60A5FA', ice: '#93C5FD', cyan: '#22D3EE', wa: '#25D366'
+          },
+          fontFamily: { display: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'], sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="bg-ink text-paper font-sans antialiased min-h-screen flex flex-col">
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8" aria-label="Principal">
+      <a href="/#inicio" class="flex items-center gap-2"><img src="/static/logo.png" alt="Konnyx" class="h-8 md:h-9 w-auto object-contain" /></a>
+      <ul class="hidden items-center gap-6 lg:gap-7 text-sm font-medium text-mute md:flex">
+        <li><a class="nav-link hover:text-paper transition-colors" href="/#diseno-grafico">Servicios</a></li>
+        <li><a class="nav-link hover:text-paper transition-colors" href="/sobre-mi">Sobre mí</a></li>
+        <li><a class="nav-link hover:text-paper transition-colors" href="/diseno-grafico">Diseño</a></li>
+        <li><a class="nav-link hover:text-paper transition-colors" href="/desarrollo-web">Web</a></li>
+        {% include 'partials/blog_mega_desktop.html' %}
+        <li><a class="nav-link inline-flex items-center gap-2 text-sky hover:text-white font-semibold" href="/catalogo"><span class="h-2 w-2 rounded-full bg-cyan animate-pulse"></span><span>Crea tu Catálogo Digital</span></a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu Blog y me gustaría consultar por un proyecto.' | urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-primary hidden md:inline-flex">Hablemos</a>
+        <button id="menu-toggle" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line md:hidden" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path id="icon-open" d="M4 8h16M4 16h16" /><path id="icon-close" d="M6 6l12 12M18 6L6 18" class="hidden" /></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 text-base font-medium">
+        <li><a class="mobile-link" href="/#diseno-grafico" onclick="setMenu(false)">Servicios</a></li>
+        <li><a class="mobile-link" href="/sobre-mi" onclick="setMenu(false)">Sobre mí</a></li>
+        <li><a class="mobile-link" href="/diseno-grafico" onclick="setMenu(false)">Catálogo Diseño Gráfico</a></li>
+        <li><a class="mobile-link" href="/desarrollo-web" onclick="setMenu(false)">Catálogo Desarrollo Web</a></li>
+        {% include 'partials/blog_mega_mobile.html' %}
+        <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-24">
+    <!-- HERO DEL BLOG -->
+    <section class="relative isolate overflow-hidden py-14 md:py-20 border-b border-line/70">
+      <div class="pointer-events-none absolute -left-20 top-0 -z-10 h-72 w-72 rounded-full bg-brand/30 blur-[110px]"></div>
+      <div class="pointer-events-none absolute -right-20 bottom-0 -z-10 h-72 w-72 rounded-full bg-cyan/20 blur-[110px]"></div>
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <nav class="text-xs text-mute mb-4 flex items-center gap-2" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-paper">Inicio</a><span>/</span><span class="text-cyan font-semibold">Blog</span>
+        </nav>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-paper">
+          Blog &amp; <span class="grad-text">Recursos Digitales.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-base sm:text-lg text-mute leading-relaxed">
+          Guías prácticas sobre diseño gráfico, desarrollo web, catálogos digitales e inteligencia artificial aplicada a negocios.
+        </p>
+
+        <!-- Buscador -->
+        <form method="get" action="/blog" class="mt-8 max-w-2xl flex items-center rounded-2xl border border-line bg-surface/90 p-1.5 shadow-xl focus-within:border-cyan transition">
+          {% if current_category %}<input type="hidden" name="categoria" value="{{ current_category }}" />{% endif %}
+          <i class="fa-solid fa-magnifying-glass ml-4 text-mute"></i>
+          <input type="text" name="q" value="{{ search_query }}" placeholder="Buscar artículos por título, tema o palabra clave..."
+                 class="w-full bg-transparent px-4 py-2.5 text-sm text-paper placeholder:text-mute/60 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-brand to-cyan px-5 py-2 text-xs font-bold text-white hover:brightness-110 transition">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FILTROS POR CATEGORÍA -->
+    <section class="border-b border-line/70 bg-surface/40 py-3.5">
+      <div class="mx-auto max-w-7xl px-5 md:px-8 flex flex-wrap items-center gap-2">
+        <a href="/blog{% if search_query %}?q={{ search_query | urlencode }}{% endif %}"
+           class="px-4 py-1.5 rounded-full text-xs font-semibold border transition {{ 'bg-brand text-white border-sky/50' if not current_category else 'border-line text-mute hover:text-white' }}">
+          Todos
+        </a>
+        {% for c in categories %}
+        <a href="/blog?categoria={{ c.name | urlencode }}{% if search_query %}&q={{ search_query | urlencode }}{% endif %}"
+           class="px-4 py-1.5 rounded-full text-xs font-semibold border transition {{ 'bg-brand text-white border-sky/50' if current_category == c.name else 'border-line text-mute hover:text-white' }}">
+          {{ c.name }} ({{ c.count }})
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- GRID DE ARTÍCULOS -->
+    <section class="py-14 md:py-20">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        {% if posts %}
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {% for p in posts %}
+          <article class="rounded-2xl border border-line bg-surface/80 overflow-hidden flex flex-col justify-between group hover:border-cyan/50 transition-all duration-300">
+            <div>
+              <a href="/blog/{{ p.slug }}" class="block relative aspect-[16/10] w-full overflow-hidden bg-ink border-b border-line/60">
+                {% if p.featured_image %}
+                <img src="{{ p.featured_image }}" alt="{{ p.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-brand/20 via-surface to-cyan/15 flex items-center justify-center text-3xl text-cyan/80">
+                  <i class="fa-solid fa-newspaper"></i>
+                </div>
+                {% endif %}
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  {{ p.category }}
+                </span>
+                {% if p.is_featured %}
+                <span class="absolute top-3 right-3 rounded-full bg-brand/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Destacado</span>
+                {% endif %}
+              </a>
+
+              <div class="p-5 space-y-2.5">
+                <div class="flex items-center gap-3 text-[11px] text-mute">
+                  <span><i class="fa-regular fa-calendar text-sky mr-1"></i>{{ p.display_date }}</span>
+                  <span>•</span>
+                  <span><i class="fa-regular fa-clock text-cyan mr-1"></i>{{ p.reading_time }} min lectura</span>
+                </div>
+                <h2 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors leading-snug line-clamp-2">
+                  <a href="/blog/{{ p.slug }}">{{ p.title }}</a>
+                </h2>
+                <p class="text-xs text-mute leading-relaxed line-clamp-3">{{ p.excerpt }}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-line/60 flex items-center justify-between">
+              <a href="/blog/{{ p.slug }}" class="text-xs font-bold text-cyan hover:underline inline-flex items-center gap-1.5">
+                Leer artículo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <!-- Paginación -->
+        {% if pagination.pages > 1 %}
+        <div class="mt-12 flex items-center justify-center gap-2">
+          {% if pagination.has_prev %}
+          <a href="/blog?page={{ pagination.prev_num }}{% if current_category %}&categoria={{ current_category | urlencode }}{% endif %}{% if search_query %}&q={{ search_query | urlencode }}{% endif %}"
+             class="px-4 py-2 rounded-full border border-line text-xs font-semibold text-mute hover:text-white">← Anterior</a>
+          {% endif %}
+          <span class="px-4 py-2 text-xs text-mute">Página {{ pagination.page }} de {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+          <a href="/blog?page={{ pagination.next_num }}{% if current_category %}&categoria={{ current_category | urlencode }}{% endif %}{% if search_query %}&q={{ search_query | urlencode }}{% endif %}"
+             class="px-4 py-2 rounded-full border border-line text-xs font-semibold text-mute hover:text-white">Siguiente →</a>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="py-16 text-center max-w-lg mx-auto rounded-3xl border border-line bg-surface/50 p-8 space-y-4">
+          <div class="h-14 w-14 mx-auto rounded-2xl bg-cyan/10 border border-cyan/30 text-cyan flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <h2 class="text-xl font-bold text-paper">No hay artículos que coincidan</h2>
+          <p class="text-xs text-mute">Prueba con otra búsqueda o explora todas las categorías disponibles.</p>
+          <a href="/blog" class="btn-ghost text-xs py-2 px-5 inline-flex">Ver todos los artículos</a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line mt-auto">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-mute md:flex-row md:px-8">
+      <p>© <span id="year">2026</span> {{ config.brand_name }}. Todos los derechos reservados.</p>
+      <ul class="flex items-center gap-6">
+        <li><a class="hover:text-paper" href="/blog/admin"><i class="fa-solid fa-pen-to-square text-cyan mr-1"></i>Admin Blog</a></li>
+        <li><a class="hover:text-paper" href="/#inicio">Inicio</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    var toggle = document.getElementById('menu-toggle');
+    var menu = document.getElementById('mobile-menu');
+    function setMenu(open) {
+      if (!toggle || !menu) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+    }
+    if (toggle) toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+  </script>
+  <!-- Efecto temporal de nieve (auto-desactiva el 6 de enero de 2027) -->
+  <script src="/js/snow-temp.js" defer></script>
+</body>
+</html>

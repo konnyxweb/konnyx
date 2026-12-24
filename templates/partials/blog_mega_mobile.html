@@ -1,0 +1,22 @@
+<!-- ACORDEÓN MÓVIL: BLOG -->
+<li class="pt-1 pb-1">
+  <button type="button" onclick="var p=document.getElementById('mobile-blog-acc'); var ic=document.getElementById('mobile-blog-ic'); if(p){p.classList.toggle('hidden');} if(ic){ic.classList.toggle('rotate-180');}"
+          class="w-full flex items-center justify-between px-3 py-2 text-sm font-semibold text-paper hover:text-cyan transition-colors">
+    <span>Blog</span>
+    <i id="mobile-blog-ic" class="fa-solid fa-chevron-down text-xs text-mute transition-transform duration-200"></i>
+  </button>
+  <div id="mobile-blog-acc" class="hidden mt-1 space-y-1 pl-3 border-l-2 border-line ml-3">
+    <a class="block rounded-xl px-3 py-1.5 text-xs font-semibold text-cyan hover:bg-cyan/10" href="/blog" onclick="setMenu(false)">
+      Explorar todo el Blog →
+    </a>
+    {% if blog_menu and blog_menu.categories %}
+      {% for c in blog_menu.categories[:5] %}
+      <a class="flex items-center justify-between rounded-xl px-3 py-1.5 text-xs text-mute hover:text-paper hover:bg-white/[0.04]"
+         href="/blog?categoria={{ c.name | urlencode }}" onclick="setMenu(false)">
+        <span>{{ c.name }}</span>
+        <span class="text-[10px]">{{ c.count }}</span>
+      </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</li>

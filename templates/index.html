@@ -158,6 +158,7 @@
           </a>
         </li>
 
+        {% include 'partials/blog_mega_desktop.html' %}
         <li><a class="nav-link hover:text-paper transition-colors" href="/#contacto">Contacto</a></li>
       </ul>
 
@@ -214,6 +215,7 @@
           </a>
         </li>
 
+        {% include 'partials/blog_mega_mobile.html' %}
         <li><a class="mobile-link" href="/#contacto" onclick="setMenu(false)">Contacto</a></li>
         <li><a class="btn-primary mt-3 w-full justify-center" href="https://wa.me/{{ config.whatsapp_number }}?text={{ 'Hola Konnyx, vengo de tu sitio web y me gustaría conversar sobre un proyecto.' | urlencode }}" target="_blank" rel="noopener noreferrer" onclick="setMenu(false)">Hablemos</a></li>
       </ul>
@@ -743,6 +745,70 @@
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ============ ÚLTIMOS ARTÍCULOS DEL BLOG ============ -->
+    <section id="blog-home" class="border-t border-line bg-surface/20 py-24 md:py-32" aria-labelledby="blog-home-title" data-gsap="section">
+      <div class="mx-auto max-w-[1600px] px-4 sm:px-6 md:px-8">
+        <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl" data-reveal data-gsap="block">
+            <p class="eyebrow text-cyan" data-gsap="eyebrow">Contenido &amp; Estrategia</p>
+            <h2 id="blog-home-title" class="section-title" data-gsap="title">Desde nuestro Blog.</h2>
+            <p class="mt-4 text-lg text-mute" data-gsap="text">Guías prácticas sobre diseño gráfico, desarrollo web, catálogos digitales e inteligencia artificial aplicada.</p>
+          </div>
+          <div class="self-start md:self-end">
+            <a href="/blog" class="btn-pillar btn-cyan text-xs py-2.5 px-5">Ver todos los artículos →</a>
+          </div>
+        </div>
+
+        {% if blog_posts %}
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-gsap="grid">
+          {% for bp in blog_posts %}
+          <article class="rounded-2xl border border-line bg-surface/80 overflow-hidden flex flex-col justify-between group hover:border-cyan/50 transition-all duration-300" data-gsap="card">
+            <div>
+              <a href="/blog/{{ bp.slug }}" class="block relative aspect-[16/10] w-full overflow-hidden bg-ink border-b border-line/60">
+                {% if bp.featured_image %}
+                <img src="{{ bp.featured_image }}" alt="{{ bp.title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-brand/20 via-surface to-cyan/15 flex items-center justify-center text-3xl text-cyan/80">
+                  <i class="fa-solid fa-newspaper"></i>
+                </div>
+                {% endif %}
+                <span class="absolute top-3 left-3 rounded-full border border-white/15 bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-cyan backdrop-blur-md">
+                  {{ bp.category }}
+                </span>
+              </a>
+              <div class="p-5 space-y-2.5">
+                <div class="flex items-center gap-3 text-[11px] text-mute">
+                  <span><i class="fa-regular fa-calendar text-sky mr-1"></i>{{ bp.display_date }}</span>
+                  <span>•</span>
+                  <span><i class="fa-regular fa-clock text-cyan mr-1"></i>{{ bp.reading_time }} min</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-paper group-hover:text-cyan transition-colors leading-snug line-clamp-2">
+                  <a href="/blog/{{ bp.slug }}">{{ bp.title }}</a>
+                </h3>
+                <p class="text-xs text-mute leading-relaxed line-clamp-2">{{ bp.excerpt }}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-3 border-t border-line/60">
+              <a href="/blog/{{ bp.slug }}" class="text-xs font-bold text-cyan hover:underline inline-flex items-center gap-1.5">
+                Leer artículo <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="rounded-2xl border border-line/70 bg-surface/40 p-8 sm:p-10 text-center max-w-xl mx-auto space-y-3">
+          <div class="h-12 w-12 rounded-xl bg-cyan/10 border border-cyan/30 text-cyan flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-newspaper"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Próximamente nuevos artículos</h3>
+          <p class="text-xs text-mute leading-relaxed">Estamos preparando guías y casos prácticos sobre diseño, web e IA.</p>
+          <a href="/blog" class="btn-ghost text-xs py-2 px-4 inline-flex">Ir al Blog</a>
+        </div>
+        {% endif %}
       </div>
     </section>
 
@@ -1320,6 +1386,8 @@
       if (el) el.addEventListener('click', function (e) { if (e.target === el) closeHomeModals(); });
     });
   </script>
+  <!-- Efecto temporal de nieve (auto-desactiva el 6 de enero de 2027) -->
+  <script src="/js/snow-temp.js" defer></script>
 </body>
 
 </html>
