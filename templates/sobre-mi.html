@@ -10,23 +10,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sobre mí — {{ config.brand_name }} | Diseñador Gráfico, Diseñador Web y Desarrollo Web WordPress</title>
+  <title>Sobre mí — {{ config.brand_name }} | Diseño Gráfico, Web y WordPress</title>
   <meta name="description"
-    content="Detrás de Konnyx: Técnico Superior Universitario en Informática con más de 15 años de experiencia como diseñador gráfico, diseñador web, desarrollo web WordPress, aplicaciones en Python y Flask e inteligencia artificial aplicada." />
+    content="TSU en Informática con +15 años como diseñador gráfico y web. Experiencia en WordPress, Illustrator, Python/Flask e inteligencia artificial aplicada." />
   <meta name="keywords"
     content="Diseñador gráfico, Diseñador web, Desarrollo web WordPress, Diseño web, Konnyx, Python Flask, inteligencia artificial aplicada" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#020617" />
-  <link rel="canonical" href="https://konnyx.com/sobre-mi" />
+  <link rel="canonical" href="{{ config.site_url }}/sobre-mi" />
   <link rel="icon" type="image/png" href="/static/favicon.png" />
   <link rel="apple-touch-icon" href="/static/favicon.png" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Sobre mí — Konnyx | Diseño, tecnología e inteligencia creativa" />
   <meta property="og:description"
     content="Más de 15 años combinando diseño gráfico, diseño web, WordPress, Python/Flask e inteligencia artificial." />
-  <meta property="og:url" content="https://konnyx.com/sobre-mi" />
+  <meta property="og:url" content="{{ config.site_url }}/sobre-mi" />
+  <meta property="og:image" content="{{ config.site_url }}/static/sobre-mi.png" />
   <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sobre mí — Konnyx | Diseño Gráfico, Web y WordPress" />
+  <meta name="twitter:description" content="TSU en Informática con +15 años combinando diseño gráfico, WordPress, Python/Flask e IA." />
+  <meta name="twitter:image" content="{{ config.site_url }}/static/sobre-mi.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Konnyx",
+    "url": "{{ config.site_url }}/sobre-mi",
+    "image": "{{ config.site_url }}/static/sobre-mi.png",
+    "jobTitle": "Diseñador Gráfico y Desarrollador Web",
+    "knowsAbout": ["Diseño gráfico", "Adobe Illustrator", "Adobe Photoshop", "WordPress", "HTML", "CSS", "Python", "Flask", "Inteligencia artificial aplicada"]
+  }
+  </script>
 
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />

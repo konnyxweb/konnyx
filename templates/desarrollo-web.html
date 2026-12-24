@@ -9,8 +9,36 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Desarrollo Web — {{ config.brand_name }}</title>
-  <meta name="description" content="Catálogo digital de desarrollo web de Konnyx: landing pages de alta conversión, e-commerce, sitios corporativos y aplicaciones web con fichas técnicas interactivas.">
+  <title>Portafolio de Desarrollo Web y E-commerce | {{ config.brand_name }}</title>
+  <meta name="description" content="Portafolio web de Konnyx: sitios corporativos, landing pages y e-commerce rápidos con fichas técnicas interactivas y SEO técnico.">
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ config.site_url }}/desarrollo-web" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portafolio de Desarrollo Web y E-commerce | Konnyx" />
+  <meta property="og:description" content="Sitios corporativos, landing pages y plataformas digitales con fichas técnicas interactivas." />
+  <meta property="og:url" content="{{ config.site_url }}/desarrollo-web" />
+  <meta property="og:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portafolio de Desarrollo Web y E-commerce | Konnyx" />
+  <meta name="twitter:description" content="Sitios corporativos, landing pages y plataformas digitales de alto rendimiento." />
+  <meta name="twitter:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Portafolio de Desarrollo Web — Konnyx",
+    "url": "{{ config.site_url }}/desarrollo-web",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ config.site_url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Desarrollo Web", "item": "{{ config.site_url }}/desarrollo-web" }
+      ]
+    }
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="/static/favicon.png" />
   <link rel="apple-touch-icon" href="/static/favicon.png" />

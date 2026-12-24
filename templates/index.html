@@ -14,7 +14,8 @@
   <meta name="description"
     content="Konnyx une estrategia visual y desarrollo web: identidad de marca, piezas gráficas, sitios a medida, landing pages y e-commerce rápidos y bien posicionados." />
   <meta name="theme-color" content="#020617" />
-  <link rel="canonical" href="https://konnyx.com/" />
+  <link rel="canonical" href="{{ config.site_url }}/" />
+  <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/png" href="/static/favicon.png" />
   <link rel="apple-touch-icon" href="/static/favicon.png" />
 
@@ -22,10 +23,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Konnyx — Diseño gráfico y desarrollo web" />
   <meta property="og:description" content="Identidad visual y sitios web a medida, de la idea a la entrega." />
-  <meta property="og:url" content="https://konnyx.com/" />
+  <meta property="og:url" content="{{ config.site_url }}/" />
+  <meta property="og:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
   <meta property="og:locale" content="es_ES" />
-  <!-- Agrega assets/img/og-cover.jpg (1200x630) y descomenta:
-  <meta property="og:image" content="https://konnyx.com/assets/img/og-cover.jpg" /> -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Konnyx — Diseño gráfico y desarrollo web a medida" />
+  <meta name="twitter:description" content="Identidad visual, branding, sitios web rápidos y catálogos digitales a medida." />
+  <meta name="twitter:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
 
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -228,7 +232,7 @@
     <section id="inicio" class="relative isolate overflow-hidden pt-32 pb-20 md:pt-44 md:pb-32" data-gsap="section">
       <!-- Imagen de fondo debajo del degradado del header -->
       <div class="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
-        <img data-hero-zoom-out src="/static/hero-bg.jpg" alt="" class="w-full h-full object-cover object-right-top opacity-85 will-change-transform">
+        <img data-hero-zoom-out src="/static/hero-bg.jpg" alt="" fetchpriority="high" class="w-full h-full object-cover object-right-top opacity-85 will-change-transform">
         <div class="absolute inset-0 bg-gradient-to-r from-[#020617]/75 via-[#020617]/35 to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-[#020617]/30"></div>
       </div>

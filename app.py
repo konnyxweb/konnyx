@@ -40,7 +40,8 @@ CONFIG = {
     'whatsapp_message': 'Hola Konnyx, vengo de su sitio web y me gustaría cotizar un proyecto.',
     'email': 'hola@konnyx.com',
     'instagram': 'https://www.instagram.com/konnyxweb',
-    'tiktok': 'https://www.tiktok.com/@konnyxweb'
+    'tiktok': 'https://www.tiktok.com/@konnyxweb',
+    'site_url': os.environ.get('SITE_URL', 'https://konnyx.com').rstrip('/')
 }
 
 # --- BASE DE DATOS & BLUEPRINT BLOG ---
@@ -1284,6 +1285,25 @@ def api_web():
     local_projects = get_local_web_projects()
     projects = local_projects if local_projects else list(BASE_WEB_PROJECTS)
     return jsonify({'status': 'success', 'projects': projects})
+
+
+@app.route('/robots.txt')
+def robots_txt():
+    site_url = CONFIG['site_url']
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        "Disallow: /blog/admin\n"
+        "Disallow: /api/\n"
+        f"\nSitemap: {site_url}/sitemap.xml\n"
+    )
+    return Response(content, mimetype='text/plain')
+
+
+@app.route('/favicon.ico')
+def favicon_ico():
+    return send_from_directory(os.path.join(base_dir, 'static'), 'favicon.png', mimetype='image/png')
 
 
 @app.route('/sitemap.xml')

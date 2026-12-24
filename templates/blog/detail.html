@@ -15,36 +15,50 @@
   {% if post.meta_keywords %}
   <meta name="keywords" content="{{ post.meta_keywords }}" />
   {% endif %}
+  <meta name="robots" content="{{ 'index, follow' if post.is_published else 'noindex, nofollow' }}" />
   <meta name="theme-color" content="#020617" />
-  <link rel="canonical" href="{{ request.url_root.rstrip('/') }}/blog/{{ post.slug }}" />
+  <link rel="canonical" href="{{ config.site_url }}/blog/{{ post.slug }}" />
   <link rel="icon" type="image/png" href="/static/favicon.png" />
 
   <!-- Open Graph & Twitter Cards -->
   <meta property="og:type" content="article" />
   <meta property="og:title" content="{{ post.meta_title or post.title }}" />
   <meta property="og:description" content="{{ post.meta_description or post.excerpt }}" />
-  <meta property="og:url" content="{{ request.url_root.rstrip('/') }}/blog/{{ post.slug }}" />
+  <meta property="og:url" content="{{ config.site_url }}/blog/{{ post.slug }}" />
   {% if post.featured_image %}
-  <meta property="og:image" content="{{ request.url_root.rstrip('/') }}{{ post.featured_image }}" />
+  <meta property="og:image" content="{{ config.site_url }}{{ post.featured_image }}" />
+  <meta name="twitter:image" content="{{ config.site_url }}{{ post.featured_image }}" />
   {% endif %}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ post.meta_title or post.title }}" />
   <meta name="twitter:description" content="{{ post.meta_description or post.excerpt }}" />
 
-  <!-- JSON-LD BlogPosting -->
+  <!-- JSON-LD BlogPosting & BreadcrumbList -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": {{ post.title | tojson }},
     "description": {{ (post.meta_description or post.excerpt) | tojson }},
+    "mainEntityOfPage": {{ (config.site_url ~ '/blog/' ~ post.slug) | tojson }},
     {% if post.featured_image %}
-    "image": {{ (request.url_root.rstrip('/') ~ post.featured_image) | tojson }},
+    "image": {{ (config.site_url ~ post.featured_image) | tojson }},
     {% endif %}
     "datePublished": {{ post.iso_date | tojson }},
     "dateModified": {{ post.iso_updated | tojson }},
     "author": { "@type": "Organization", "name": {{ config.brand_name | tojson }} },
     "publisher": { "@type": "Organization", "name": {{ config.brand_name | tojson }} }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ config.site_url }}/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ config.site_url }}/blog" },
+      { "@type": "ListItem", "position": 3, "name": {{ post.title | tojson }}, "item": "{{ config.site_url }}/blog/{{ post.slug }}" }
+    ]
   }
   </script>
 

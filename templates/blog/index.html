@@ -10,10 +10,37 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Blog — {{ config.brand_name }} | Diseño Gráfico, Desarrollo Web &amp; Estrategia Digital</title>
+  <title>Blog de Diseño Gráfico, Desarrollo Web e IA | {{ config.brand_name }}</title>
   <meta name="description" content="Artículos, guías y recursos sobre diseño gráfico, branding, desarrollo web, catálogos digitales e inteligencia artificial aplicada." />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#020617" />
-  <link rel="canonical" href="https://konnyx.com/blog" />
+  <link rel="canonical" href="{{ config.site_url }}/blog" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog de Diseño Gráfico, Desarrollo Web e IA | Konnyx" />
+  <meta property="og:description" content="Guías prácticas sobre diseño gráfico, desarrollo web, catálogos digitales e IA aplicada." />
+  <meta property="og:url" content="{{ config.site_url }}/blog" />
+  <meta property="og:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog de Diseño Gráfico, Desarrollo Web e IA | Konnyx" />
+  <meta name="twitter:description" content="Guías prácticas sobre diseño gráfico, desarrollo web e inteligencia artificial." />
+  <meta name="twitter:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Blog — Konnyx",
+    "url": "{{ config.site_url }}/blog",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ config.site_url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ config.site_url }}/blog" }
+      ]
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="/static/favicon.png" />
   <link rel="apple-touch-icon" href="/static/favicon.png" />
 

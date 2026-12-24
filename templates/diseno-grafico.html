@@ -9,8 +9,36 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Diseño Gráfico — {{ config.brand_name }}</title>
-  <meta name="description" content="Catálogo digital de diseño gráfico de Konnyx: identidades visuales, logotipos, tarjetas de presentación, flyers, empaques y redes sociales.">
+  <title>Portafolio de Diseño Gráfico y Branding | {{ config.brand_name }}</title>
+  <meta name="description" content="Portafolio de diseño gráfico de Konnyx: logotipos, identidades visuales, empaques, tarjetas y piezas publicitarias listas para producción.">
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ config.site_url }}/diseno-grafico" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portafolio de Diseño Gráfico y Branding | Konnyx" />
+  <meta property="og:description" content="Logotipos, identidades visuales, empaques, tarjetas y flyers diseñados por Konnyx." />
+  <meta property="og:url" content="{{ config.site_url }}/diseno-grafico" />
+  <meta property="og:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Portafolio de Diseño Gráfico y Branding | Konnyx" />
+  <meta name="twitter:description" content="Identidades visuales, logotipos, empaques y piezas publicitarias por Konnyx." />
+  <meta name="twitter:image" content="{{ config.site_url }}/static/hero-bg.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Portafolio de Diseño Gráfico — Konnyx",
+    "url": "{{ config.site_url }}/diseno-grafico",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ config.site_url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Diseño Gráfico", "item": "{{ config.site_url }}/diseno-grafico" }
+      ]
+    }
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="/static/favicon.png" />
   <link rel="apple-touch-icon" href="/static/favicon.png" />
