@@ -8,7 +8,7 @@ from sqlalchemy import func
 from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash, generate_password_hash
 from extensions import db
-from .models import Post
+from .models import Post, BlogCategory
 
 ALLOWED_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp', '.gif'}
 
@@ -132,3 +132,41 @@ def get_home_blog_posts(limit=3):
         )
     except Exception:
         return []
+
+
+DEFAULT_BLOG_CATEGORIES = [
+    'Diseño Gráfico',
+    'Desarrollo Web',
+    'Catálogo Digital',
+    'Inteligencia Artificial',
+    'SEO & Marketing',
+    'Branding',
+]
+
+
+def ensure_default_blog_categories():
+    """Crea la tabla si no existe y sincroniza categorías base y las usadas en posts."""
+    db.create_all()
+    existing_names = {c.name.lower() for c in BlogCategory.query.all()}
+    to_add = []
+    if not existing_names:
+        to_add.extend(DEFAULT_BLOG_CATEGORIES)
+    for (cat_name,) in db.session.query(Post.category).distinct().all():
+        if cat_name and cat_name.strip():
+            to_add.append(cat_name.strip())
+
+    changed = False
+    for name in to_add:
+        if name.lower() not in existing_names:
+            slug = slugify_text(name)
+            if not BlogCategory.query.filter_by(slug=slug).first():
+                db.session.add(BlogCategory(name=name, slug=slug))
+                existing_names.add(name.lower())
+                changed = True
+    if changed:
+        db.session.commit()
+
+
+def get_all_blog_categories():
+    ensure_default_blog_categories()
+    return BlogCategory.query.order_by(BlogCategory.name.asc()).all()

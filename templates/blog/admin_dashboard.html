@@ -48,6 +48,34 @@
       </div>
     </div>
 
+    <div id="categorias" class="rounded-2xl border border-line bg-surface p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-cyan">Categorías del Blog</h2>
+          <p class="text-xs text-mute">Crea categorías nuevas para elegirlas desde la lista al redactar artículos.</p>
+        </div>
+        <form method="post" action="/blog/admin/categories/new" class="flex items-center gap-2">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="text" name="name" required placeholder="Nueva categoría..."
+                 class="rounded-full border border-line bg-ink px-4 py-1.5 text-xs text-paper focus:border-cyan focus:outline-none" />
+          <button type="submit" class="rounded-full bg-gradient-to-r from-brand to-cyan px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap">+ Crear</button>
+        </form>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {% for c in categories %}
+        <span class="inline-flex items-center gap-2 rounded-full border border-line bg-ink/70 px-3 py-1 text-xs font-medium text-paper">
+          <span>{{ c.name }}</span>
+          <form method="post" action="/blog/admin/categories/delete/{{ c.id }}" class="inline" onsubmit="return confirm('¿Eliminar la categoría {{ c.name }}?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="text-mute hover:text-red-400 leading-none" title="Eliminar">&times;</button>
+          </form>
+        </span>
+        {% else %}
+        <span class="text-xs text-mute">No hay categorías creadas aún.</span>
+        {% endfor %}
+      </div>
+    </div>
+
     <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
       <table class="w-full text-left text-sm">
         <thead class="border-b border-line text-xs uppercase text-mute bg-ink/50">

@@ -8,6 +8,22 @@ def _utcnow():
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+class BlogCategory(db.Model):
+    __tablename__ = 'blog_categories'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), unique=True, nullable=False)
+    slug = db.Column(db.String(120), unique=True, index=True, nullable=False)
+    created_at = db.Column(db.DateTime, default=_utcnow)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'slug': self.slug,
+        }
+
+
 class Post(db.Model):
     __tablename__ = 'blog_posts'
 

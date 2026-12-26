@@ -36,9 +36,23 @@
                    class="w-full rounded-xl border border-line bg-ink px-4 py-2.5 text-sm text-paper focus:border-cyan focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-mute mb-1">Categoría</label>
-            <input type="text" name="category" value="{{ post.category if post else 'Diseño Gráfico' }}"
-                   class="w-full rounded-xl border border-line bg-ink px-4 py-2.5 text-sm text-paper focus:border-cyan focus:outline-none" />
+            <label class="block text-xs font-semibold text-mute mb-1">Categoría *</label>
+            <div class="flex items-center gap-2">
+              <select id="category-select" name="category" required
+                      class="w-full rounded-xl border border-line bg-ink px-3.5 py-2.5 text-sm text-paper focus:border-cyan focus:outline-none">
+                {% for c in categories %}
+                <option value="{{ c.name }}" {% if (post and post.category == c.name) or (not post and loop.first) %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+              <button type="button" onclick="toggleQuickCategory()" title="Crear nueva categoría"
+                      class="shrink-0 rounded-xl border border-cyan/40 bg-cyan/10 px-3 py-2.5 text-xs font-bold text-cyan hover:bg-cyan/20 transition">+ Nueva</button>
+            </div>
+            <div id="quick-cat-wrap" class="hidden mt-2 flex items-center gap-2">
+              <input type="text" id="quick-cat-name" placeholder="Nombre de la nueva categoría"
+                     class="w-full rounded-xl border border-line bg-ink px-3 py-1.5 text-xs text-paper focus:border-cyan focus:outline-none" />
+              <button type="button" onclick="createQuickCategory()"
+                      class="rounded-xl bg-gradient-to-r from-brand to-cyan px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap">Agregar</button>
+            </div>
           </div>
         </div>
         <div>
@@ -118,6 +132,42 @@
       }
     }
     refreshPreview();
+
+    function toggleQuickCategory() {
+      var wrap = document.getElementById('quick-cat-wrap');
+      if (!wrap) return;
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('quick-cat-name').focus();
+      }
+    }
+
+    async function createQuickCategory() {
+      var input = document.getElementById('quick-cat-name');
+      var name = (input.value || '').trim();
+      if (!name) return;
+      var res = await fetch('/blog/admin/categories/new', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+        body: JSON.stringify({ name: name })
+      });
+      var data = await res.json();
+      if (data && data.success && data.category) {
+        var select = document.getElementById('category-select');
+        var existingOpt = Array.from(select.options).find(function (o) { return o.value === data.category.name; });
+        if (!existingOpt) {
+          var opt = document.createElement('option');
+          opt.value = data.category.name;
+          opt.textContent = data.category.name;
+          select.appendChild(opt);
+        }
+        select.value = data.category.name;
+        input.value = '';
+        document.getElementById('quick-cat-wrap').classList.add('hidden');
+      } else {
+        alert((data && data.error) || 'No se pudo crear la categoría.');
+      }
+    }
   </script>
 </body>
 </html>

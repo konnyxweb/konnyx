@@ -7,10 +7,10 @@ from flask import (
 from sqlalchemy import or_, func
 from extensions import db
 from . import blog_bp
-from .models import Post
+from .models import Post, BlogCategory
 from .services import (
     ensure_unique_slug, render_markdown_safe, save_blog_image,
-    verify_admin_credentials
+    verify_admin_credentials, get_all_blog_categories, slugify_text
 )
 
 
@@ -152,15 +152,58 @@ def admin_logout():
 @blog_admin_required
 def admin_dashboard():
     posts = Post.query.order_by(Post.updated_at.desc(), Post.id.desc()).all()
+    categories = get_all_blog_categories()
     published_count = sum(1 for p in posts if p.is_published)
     featured_count = sum(1 for p in posts if p.is_featured)
     return render_template(
         'blog/admin_dashboard.html',
         config=_get_config(),
         posts=posts,
+        categories=categories,
         published_count=published_count,
         featured_count=featured_count,
     )
+
+
+@blog_bp.route('/admin/categories/new', methods=['POST'])
+@blog_admin_required
+def admin_create_category():
+    is_json = request.is_json
+    raw_name = (request.get_json(silent=True) or {}).get('name', '') if is_json else request.form.get('name', '')
+    name = (raw_name or '').strip()
+    if not name:
+        if is_json:
+            return jsonify({'success': False, 'error': 'El nombre de la categoría es obligatorio.'}), 400
+        flash('El nombre de la categoría es obligatorio.', 'error')
+        return redirect(url_for('blog.admin_dashboard'))
+
+    slug = slugify_text(name)
+    existing = BlogCategory.query.filter(
+        or_(func.lower(BlogCategory.name) == name.lower(), BlogCategory.slug == slug)
+    ).first()
+    if existing:
+        if is_json:
+            return jsonify({'success': True, 'category': existing.to_dict(), 'existed': True})
+        flash(f'La categoría "{existing.name}" ya existe.', 'error')
+        return redirect(url_for('blog.admin_dashboard'))
+
+    cat = BlogCategory(name=name, slug=slug)
+    db.session.add(cat)
+    db.session.commit()
+    if is_json:
+        return jsonify({'success': True, 'category': cat.to_dict()})
+    flash(f'Categoría "{cat.name}" creada correctamente.', 'success')
+    return redirect(url_for('blog.admin_dashboard'))
+
+
+@blog_bp.route('/admin/categories/delete/<int:cat_id>', methods=['POST'])
+@blog_admin_required
+def admin_delete_category(cat_id):
+    cat = BlogCategory.query.get_or_404(cat_id)
+    db.session.delete(cat)
+    db.session.commit()
+    flash(f'Categoría "{cat.name}" eliminada.', 'success')
+    return redirect(url_for('blog.admin_dashboard'))
 
 
 @blog_bp.route('/admin/new', methods=['GET', 'POST'])
@@ -168,7 +211,7 @@ def admin_dashboard():
 def admin_create():
     if request.method == 'POST':
         return _save_post_form(post=None)
-    return render_template('blog/admin_form.html', config=_get_config(), post=None)
+    return render_template('blog/admin_form.html', config=_get_config(), post=None, categories=get_all_blog_categories())
 
 
 @blog_bp.route('/admin/edit/<int:post_id>', methods=['GET', 'POST'])
@@ -177,7 +220,7 @@ def admin_edit(post_id):
     post = Post.query.get_or_404(post_id)
     if request.method == 'POST':
         return _save_post_form(post=post)
-    return render_template('blog/admin_form.html', config=_get_config(), post=post)
+    return render_template('blog/admin_form.html', config=_get_config(), post=post, categories=get_all_blog_categories())
 
 
 def _save_post_form(post=None):
